@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { HashRouter, NavLink, Route, Routes, useNavigate } from 'react-router-dom'
 import { LayoutDashboard, Sparkles, Briefcase, Building2, KanbanSquare, UserRound, FileText, ScrollText, FolderKanban,
-  PenLine, ClipboardCheck, MessagesSquare, CalendarCheck, Wrench, Clock, Settings as Cog, Search, Menu, ChevronDown, Radar, Compass } from 'lucide-react'
+  PenLine, ClipboardCheck, MessagesSquare, CalendarCheck, Wrench, Clock, Settings as Cog, Search, Menu, Radar, Compass } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
+import { Logo } from './components/Logo'
 import Dashboard from './pages/Dashboard'
 import Recommend from './pages/Recommend'
 import Jobs from './pages/Jobs'
@@ -10,6 +11,8 @@ import Companies from './pages/Companies'
 import Applications from './pages/Applications'
 import Career from './pages/Career'
 import Documents from './pages/Documents'
+import Resumes from './pages/Resumes'
+import ResumeEditor from './pages/ResumeEditor'
 import CoverLetters from './pages/CoverLetters'
 import Interview from './pages/Interview'
 import Tasks from './pages/Tasks'
@@ -19,7 +22,7 @@ import Skills from './pages/Skills'
 import Explore from './pages/Explore'
 import Collected from './pages/Collected'
 import Batch from './pages/Batch'
-import { useCollection } from './lib/store'
+import { useCollection, useDoc } from './lib/store'
 import type { Company, Job } from './lib/types'
 
 type NavItem = readonly [string, string, LucideIcon]
@@ -59,51 +62,53 @@ function Search_() {
 
 function Shell() {
   const [open, setOpen] = useState(false)
-  const navCls = ({ isActive }: { isActive: boolean }) => `rounded-lg px-3 py-2 text-[15px] font-semibold transition-colors ${isActive ? 'text-brand' : 'text-ink hover:bg-bg'}`
+  const [ui] = useDoc<{ scale: number }>('ui', { scale: 100 })
+  useEffect(() => { document.documentElement.style.fontSize = `${ui.scale}%` }, [ui.scale])
+  const nav = (
+    <nav className="space-y-7">
+      {NAV_GROUPS.map((g) => (
+        <div key={g.label || 'home'}>
+          {g.label && <div className="mb-2 px-3 text-xs font-bold tracking-wide text-[#98a2b3]">{g.label}</div>}
+          <div className="space-y-0.5">
+            {g.items.map(([to, label, Icon]) => (
+              <NavLink key={to} to={to} end={to === '/'} onClick={() => setOpen(false)}
+                className={({ isActive }) => `flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-semibold transition-colors ${isActive ? 'bg-brand-soft text-brand' : 'text-[#475467] hover:bg-bg'}`}>
+                <Icon size={19} strokeWidth={2.1} />{label}
+              </NavLink>))}
+          </div>
+        </div>))}
+    </nav>
+  )
   return (
     <div className="min-h-screen bg-white">
-      <header className="sticky top-0 z-30 border-b border-line bg-white">
-        <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-2 px-5">
-          <button className="mr-1 cursor-pointer lg:hidden" aria-label="메뉴" onClick={() => setOpen(true)}><Menu size={22} /></button>
-          <NavLink to="/" className="mr-4 shrink-0 text-xl font-extrabold tracking-tight">career<span className="text-brand">.</span></NavLink>
-          <nav className="hidden items-center lg:flex">
-            {NAV_GROUPS.map((g) => g.items.length === 1 ? (
-              <NavLink key={g.items[0][0]} to={g.items[0][0]} end className={navCls}>{g.label || '홈'}</NavLink>
-            ) : (
-              <div key={g.label} className="group relative">
-                <button className="flex cursor-pointer items-center gap-0.5 rounded-lg px-3 py-2 text-[15px] font-semibold hover:bg-bg">{g.label}<ChevronDown size={14} /></button>
-                <div className="invisible absolute left-0 top-full z-40 min-w-48 pt-1 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                  <div className="rounded-xl border border-line bg-white p-1.5 shadow-lg">
-                    {g.items.map(([to, label, Icon]) => (
-                      <NavLink key={to} to={to} className={({ isActive }) => `flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium ${isActive ? 'bg-brand-soft text-brand' : 'hover:bg-bg'}`}><Icon size={16} />{label}</NavLink>))}
-                  </div>
-                </div>
-              </div>))}
-          </nav>
-          <div className="ml-auto w-full max-w-[280px]"><Search_ /></div>
-        </div>
-      </header>
+      <aside className="fixed inset-y-0 left-0 hidden w-[248px] overflow-y-auto border-r border-line bg-white px-4 py-6 lg:block">
+        <NavLink to="/" className="mb-9 block px-3"><Logo /></NavLink>
+        {nav}
+      </aside>
       {open && (
         <div className="fixed inset-0 z-50 bg-black/40 lg:hidden" onClick={() => setOpen(false)}>
-          <aside className="h-full w-72 overflow-y-auto bg-white p-5" onClick={(e) => e.stopPropagation()}>
-            {NAV_GROUPS.map((g) => (
-              <div key={g.label || 'home'} className="mb-5">
-                {g.label && <div className="mb-1 px-3 text-xs font-semibold text-sub">{g.label}</div>}
-                {g.items.map(([to, label, Icon]) => (
-                  <NavLink key={to} to={to} end={to === '/'} onClick={() => setOpen(false)}
-                    className={({ isActive }) => `flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] font-medium ${isActive ? 'bg-brand-soft text-brand' : ''}`}><Icon size={18} />{label}</NavLink>))}
-              </div>))}
+          <aside className="h-full w-72 overflow-y-auto bg-white px-4 py-6" onClick={(e) => e.stopPropagation()}>
+            <div className="mb-8 px-3"><Logo /></div>{nav}
           </aside>
         </div>)}
-      <main className="mx-auto max-w-[1200px] px-5 pb-24 pt-8 md:pt-10">
-        <Routes>
+      <div className="lg:pl-[248px]">
+        <header className="sticky top-0 z-30 border-b border-line bg-white/95 backdrop-blur">
+          <div className="mx-auto flex h-16 max-w-[1120px] items-center gap-3 px-5 md:px-8">
+            <button className="cursor-pointer lg:hidden" aria-label="메뉴" onClick={() => setOpen(true)}><Menu size={22} /></button>
+            <div className="lg:hidden"><Logo /></div>
+            <div className="ml-auto w-full max-w-[360px]"><Search_ /></div>
+          </div>
+        </header>
+        <main className="mx-auto max-w-[1120px] px-5 pb-24 pt-8 md:px-8 md:pt-10">
+          <Routes>
             <Route path="/" element={<Dashboard />} />
             <Route path="/recommend" element={<Recommend />} />
             <Route path="/jobs" element={<Jobs />} />
             <Route path="/companies" element={<Companies />} />
             <Route path="/applications" element={<Applications />} />
             <Route path="/career" element={<Career />} />
-            <Route path="/resume" element={<Documents kind="resume" />} />
+            <Route path="/resume" element={<Resumes />} />
+            <Route path="/resume/:id" element={<ResumeEditor />} />
             <Route path="/career-desc" element={<Documents kind="career-desc" />} />
             <Route path="/portfolio" element={<Placeholder title="포트폴리오" stage="4단계" items={['프로젝트별 슬라이드 구성 (16:9)', '기업별 프로젝트 선정·순서 변경', 'HTML/PDF/PPTX 내보내기']} />} />
             <Route path="/cover-letters" element={<CoverLetters />} />
@@ -117,7 +122,8 @@ function Shell() {
             <Route path="/explore/:id" element={<Explore />} />
             <Route path="/settings" element={<Settings />} />
           </Routes>
-      </main>
+        </main>
+      </div>
     </div>
   )
 }

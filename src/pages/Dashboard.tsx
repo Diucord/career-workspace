@@ -2,11 +2,12 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronRight, Check, Plus, FileText, MessagesSquare } from 'lucide-react'
 import { Badge, Btn, CompanyThumb, dday, today } from '../components/ui'
+import { JobCard } from '../components/JobCard'
 import { useCollection, useDoc } from '../lib/store'
 import { techMatch } from '../lib/match'
 import { usePublicData } from '../lib/publicData'
 import { SELF_QA } from '../lib/seed'
-import { STAGES, type Application, type DocItem, type Employment, type InterviewQ, type Job, type Profile, type Project, type Task } from '../lib/types'
+import { STAGES, type Application, type DocItem, type Resume, type Employment, type InterviewQ, type Job, type Profile, type Project, type Task } from '../lib/types'
 
 const PLANNED = ['지원 검토', '서류 준비 중', '지원 예정']
 const DONE = ['최종 합격', '불합격', '지원 철회']
@@ -30,6 +31,7 @@ export default function Dashboard() {
   const apps = useCollection<Application>('applications').items
   const tasks = useCollection<Task>('tasks').items
   const docs = useCollection<DocItem>('documents').items
+  const resumes = useCollection<Resume>('resumes').items
   const projects = useCollection<Project>('projects').items
   const emps = useCollection<Employment>('employments').items
   const qs = useCollection<InterviewQ>('interviewQs').items
@@ -46,7 +48,10 @@ export default function Dashboard() {
     .map((j) => ({ j, m: techMatch(j, projects) })).filter((x) => x.m.score !== null)
     .sort((a, b) => (b.m.score ?? 0) - (a.m.score ?? 0)).slice(0, 6)
   const soon = open.filter((j) => !j.alwaysOpen && j.deadline && (dday(j.deadline) ?? 99) <= 7).sort((a, b) => a.deadline.localeCompare(b.deadline))
-  const drafts = docs.filter((d) => d.status !== '제출 완료').slice(-4).reverse()
+  const drafts = [
+    ...resumes.filter((r) => r.status !== '제출 완료').map((r) => ({ id: r.id, title: r.title, status: r.status, date: r.updatedAt, to: `/resume/${r.id}` })),
+    ...docs.filter((d) => d.kind === 'career-desc' && d.status !== '제출 완료').map((d) => ({ id: d.id, title: d.title, status: d.status, date: d.createdAt, to: '/career-desc' })),
+  ].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4)
   const ongoing = apps.filter((a) => !DONE.includes(a.stage))
   const planned = apps.filter((a) => PLANNED.includes(a.stage))
   const applied = apps.filter((a) => !PLANNED.includes(a.stage))
@@ -58,7 +63,7 @@ export default function Dashboard() {
 
   const steps: [string, boolean, string][] = [
     ['기본정보 입력', !!profile.name, '/career'], ['재직 정보 입력', emps.length > 0, '/career'], ['프로젝트 입력', projects.length > 0, '/career'],
-    ['관심 공고 등록', jobs.length > 0, '/jobs'], ['이력서 저장', docs.some((d) => d.kind === 'resume'), '/resume'],
+    ['관심 공고 등록', jobs.length > 0, '/jobs'], ['이력서 저장', resumes.length > 0, '/resume'],
   ]
   const stepDone = steps.filter((s) => s[1]).length
 
@@ -110,14 +115,10 @@ export default function Dashboard() {
 
       <Section title="새로 수집된 공고" to="/collected">
         {collected.length === 0 ? <Hint>수집된 한국 근무 공고가 없어요. 방산·대기업은 <Link to="/explore" className="font-semibold text-brand">기업 탐색</Link>에서 채용 페이지를 확인하세요.</Hint> : (
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {collected.map(({ j, m }) => (
-              <a key={j.id} href={j.url} target="_blank" rel="noreferrer" className="rounded-2xl border border-line p-5 transition hover:border-brand hover:shadow-md">
-                <div className="flex items-center justify-between"><CompanyThumb name={j.company} size={40} />{m.score !== null && projects.length > 0 && <span className="text-xl font-bold text-brand">{m.score}%</span>}</div>
-                <div className="mt-3 flex items-center gap-1.5 text-sm text-sub">{j.company}{defenseIds.has(j.companyId) && <Badge tone="red">방산</Badge>}</div>
-                <div className="mt-0.5 line-clamp-2 font-semibold leading-snug">{j.title}</div>
-                <div className="mt-2 text-xs text-sub">{j.location} · 수집 {j.firstSeen}</div>
-              </a>))}
+              <JobCard key={j.id} company={j.company} title={j.title} href={j.url} meta={`${j.location} · 수집 ${j.firstSeen}`} tags={j.techStack} matched={m.matched}
+                score={projects.length > 0 ? m.score : null} defense={defenseIds.has(j.companyId)} />))}
           </div>)}
       </Section>
 
@@ -125,9 +126,9 @@ export default function Dashboard() {
         <Section title="작성 중인 서류" to="/resume">
           {drafts.length === 0 ? <Hint>저장된 서류가 없어요. <Link to="/resume" className="font-semibold text-brand">이력서 만들기</Link></Hint> : (
             <div className="space-y-3">{drafts.map((d) => (
-              <Link key={d.id} to={d.kind === 'resume' ? '/resume' : '/career-desc'} className="flex items-center gap-4 rounded-2xl border border-line p-4 hover:border-brand">
+              <Link key={d.id} to={d.to} className="flex items-center gap-4 rounded-2xl border border-line p-4 hover:border-brand">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-soft text-brand"><FileText size={20} /></div>
-                <div className="min-w-0 flex-1"><div className="truncate font-semibold">{d.title}</div><div className="text-xs text-sub">{d.createdAt} 저장</div></div>
+                <div className="min-w-0 flex-1"><div className="truncate font-semibold">{d.title}</div><div className="text-xs text-sub">{d.date} 수정</div></div>
                 <Badge tone={d.status === '보완 필요' ? 'amber' : 'blue'}>{d.status}</Badge>
               </Link>))}</div>)}
         </Section>

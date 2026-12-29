@@ -37,6 +37,11 @@ export interface DocItem extends Id {
   kind: 'resume' | 'career-desc'; title: string; company: string
   status: string; content: string; createdAt: string
 }
+export interface Resume extends Id {
+  title: string; company: string; jobTitle: string; status: '작성 중' | '작성 완료' | '제출 완료'
+  summary: string; projectIds: string[]; includeEdu: boolean; includeExtras: boolean
+  fontSize: number; updatedAt: string; snapshot: string
+}
 export interface CoverLetter extends Id {
   company: string; question: string; limit: number; answer: string; updatedAt: string
 }

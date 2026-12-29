@@ -1,15 +1,22 @@
 import { useRef, useState } from 'react'
 import { Download, Upload, Trash2 } from 'lucide-react'
 import { PageHeader, Card, Btn } from '../components/ui'
-import { exportAll, importAll, clearAll } from '../lib/store'
+import { exportAll, importAll, clearAll, useDoc } from '../lib/store'
 
 export default function Settings() {
   const file = useRef<HTMLInputElement>(null)
   const [msg, setMsg] = useState('')
+  const [ui, setUi] = useDoc<{ scale: number }>('ui', { scale: 100 })
   return (
     <div>
       <PageHeader title="환경 설정" />
-      <Card className="mb-4">
+      <Card className="mb-5">
+        <h3 className="font-bold">화면 글자 크기</h3>
+        <p className="mt-1 text-sm text-sub">앱 전체의 글자와 여백이 함께 커지거나 작아집니다. 이력서 글자 크기는 이력서 편집 화면에서 따로 조절해요.</p>
+        <div className="mt-4 flex gap-2">{[[90, '작게'], [100, '보통'], [112, '크게'], [125, '아주 크게']].map(([v, l]) => (
+          <Btn key={v} kind={ui.scale === v ? 'primary' : 'ghost'} onClick={() => setUi({ scale: v as number })}>{l}</Btn>))}</div>
+      </Card>
+      <Card className="mb-5">
         <h3 className="font-bold">백업·복원</h3>
         <p className="mt-1 text-sm text-sub">데이터는 이 브라우저(localStorage)에만 저장됩니다. 브라우저 데이터를 지우면 사라지므로 주기적으로 백업하세요. 백업 파일에는 개인정보가 들어 있으니 GitHub에 올리지 마세요.</p>
         <div className="mt-3 flex gap-2">
