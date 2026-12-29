@@ -10,3 +10,6 @@ career-workspace-backup-*.json
 *.docx
 *.pptx
 *.pdf
+
+# 개인 경력 원본·가져오기 파일
+local/

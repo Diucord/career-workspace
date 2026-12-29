@@ -30,7 +30,7 @@ const extraFields: FieldSpec[] = [
   { key: 'date', label: '일자', type: 'month' }, { key: 'description', label: '설명', type: 'textarea' },
 ]
 
-const period = (s: string, e: string, cur?: boolean) => `${s || '?'} ~ ${cur ? '현재' : e || '?'}`
+const period = (s: string, e: string, cur?: boolean) => (!s && !e && !cur) ? '기간은 개요 참고' : `${s || '?'} ~ ${cur ? '현재' : e || '?'}`
 
 export default function Career() {
   const [tab, setTab] = useState<(typeof TABS)[number]>('기본정보')
