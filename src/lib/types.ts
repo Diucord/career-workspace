@@ -9,7 +9,7 @@ export interface Employment extends Id {
 export interface Project extends Id {
   name: string; company: string; start: string; end: string; role: string
   techStack: string[]; summary: string; contribution: string
-  problem: string; solution: string; achievements: string; evidence: string; isPublic: boolean
+  problem: string; solution: string; achievements: string; lesson?: string; evidence: string; isPublic: boolean
 }
 export interface Education extends Id {
   school: string; major: string; degree: string; start: string; end: string

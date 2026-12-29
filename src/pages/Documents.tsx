@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Printer, Copy, Save, Lock, Trash2, RefreshCw, Pencil, Download } from 'lucide-react'
 import { PageHeader, Card, Badge, Btn, Empty, Modal, inputCls, today } from '../components/ui'
+import { checkStructure } from '../lib/skills/structure'
 import { MiniMarkdown } from '../components/MiniMarkdown'
 import { useCollection, useDoc } from '../lib/store'
 import type { DocItem, Education, Employment, Extra, Profile, Project } from '../lib/types'
@@ -52,7 +53,7 @@ function pushProject(L: string[], p: Project) {
   L.push('', `### ${p.name}`, `${per(p.start, p.end)}${p.role ? ' · ' + p.role : ''}`)
   const sec = (h: string, t: string) => t && L.push('', `**${h}**`, t)
   sec('프로젝트 개요', p.summary); sec('담당 역할 및 기여', p.contribution); sec('기술적 문제', p.problem)
-  sec('설계·구현 및 의사결정', p.solution); sec('성과', p.achievements)
+  sec('설계·구현 및 의사결정', p.solution); sec('성과', p.achievements); sec('레슨런', p.lesson ?? '')
   if (p.techStack.length) L.push('', `**사용 기술**: ${p.techStack.join(', ')}`)
   sec('증빙', p.evidence)
 }
@@ -75,6 +76,7 @@ export default function Documents({ kind }: { kind: 'resume' | 'career-desc' }) 
   const md = useMemo(() => build(kind, profile, [...emps].sort((a, b) => (b.start || '').localeCompare(a.start || '')),
     [...chosen].sort((a, b) => (b.start || '').localeCompare(a.start || '')), edu, extras), [kind, profile, emps, chosen, edu, extras])
   const text = draft ?? md
+  const structure = useMemo(() => checkStructure(projects, profile), [projects, profile])
   const download = (name: string, body: string) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], { type: 'text/markdown' })); a.download = name; a.click() }
   const mine = docs.items.filter((d) => d.kind === kind)
   const empty = !emps.length && !projects.length
@@ -100,6 +102,11 @@ export default function Documents({ kind }: { kind: 'resume' | 'career-desc' }) 
                 </label>
               ))}
               <label className="mt-2 flex items-center gap-2 text-sm"><input type="checkbox" checked={onlyPublic} onChange={(e) => setOnlyPublic(e.target.checked)} />공개 가능 프로젝트만</label>
+            </Card>
+            <Card>
+              <div className="mb-1 text-sm font-semibold">구조 점검</div>
+              <p className="text-sm text-sub">{structure.warnCount === 0 ? '문제·해결·성과 구조에서 비어 있는 칸이 없습니다.' : `보완이 필요한 항목 ${structure.warnCount}건`}</p>
+              <Link to="/skills" className="mt-2 inline-block text-sm font-semibold text-brand">자세히 보기 →</Link>
             </Card>
             <Card>
               <div className="mb-2 text-sm font-semibold">스냅샷 저장</div>

@@ -1,3 +1,4 @@
+import { RESUME_PROMPT, STRATEGY_PROMPT } from './prompts'
 export interface SkillDef {
   id: string; key: string; name: string; description: string
   kind: 'rule' | 'llm'; implemented: boolean; version: string; enabled: boolean; prompt: string
@@ -13,10 +14,11 @@ export const SKILL_SEEDS: Seed[] = [
   s('job_parser', '채용 공고 정규화', '붙여넣은 공고 텍스트에서 업무·자격·우대·기술 스택·마감일을 규칙으로 추출 (채용 공고 > 공고 붙여넣기)', 'rule', true),
   s('job_matcher', '직무 매칭', '커리어 마스터와 공고 비교', 'llm'),
   s('job_recommender', '맞춤 공고 추천', '매칭 결과 기반 추천', 'rule'),
-  s('company_strategy', '기업별 지원 전략', '인재상·공고와 경력 연결', 'llm'),
+  s('company_strategy', '기업별 지원 전략', '인재상·공고와 경력 연결. 외부 AI용 프롬프트 템플릿 제공', 'llm', false, STRATEGY_PROMPT),
   s('career_extractor', '경력 데이터 추출', '기존 이력서·경력기술서에서 구조화 추출', 'llm'),
   s('career_validator', '마스터 데이터 검증', '입력 데이터 충돌·누락 검사', 'rule'),
-  s('resume_generator', '이력서 생성', '현재는 규칙 기반 구성(이력서 메뉴). LLM 요약은 미구현', 'rule'),
+  s('resume_generator', '이력서 생성', '규칙 기반 구성은 이력서 메뉴에서 동작. 아래 프롬프트는 공고·인재상·내 경험을 채워 외부 AI에 붙여 넣는 템플릿', 'rule', false, RESUME_PROMPT),
+  s('resume_structure_checker', '이력서 구조 검수', '프로젝트가 [문제 정의 → 해결 과정 → 성과·레슨런] 구조인지, 기여 범위와 성과 근거가 있는지 규칙으로 점검', 'rule', true),
   s('career_description_generator', '경력기술서 생성', '현재는 규칙 기반 구성(경력기술서 메뉴)', 'rule'),
   s('portfolio_generator', '포트폴리오 구성', '슬라이드 구성', 'llm'),
   s('cover_letter_generator', '자기소개서 생성', '문항별 답변 생성·첨삭', 'llm'),

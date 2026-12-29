@@ -1,10 +1,14 @@
 import { useState } from 'react'
 import { PageHeader, Card, Badge, Btn, Empty, Modal, inputCls, Tabs } from '../components/ui'
+import { StructureReport } from '../components/StructureReport'
+import { fillPrompt } from '../lib/skills/prompts'
+import type { Company, Job, Project } from '../lib/types'
 import { AiTellReport } from '../components/AiTellReport'
 import { useCollection } from '../lib/store'
 import type { SkillDef } from '../lib/skills/registry'
 
 const FILTERS = ['전체', '사용 가능', '규칙 기반', 'LLM 필요'] as const
+const TEMPLATE_KEYS = ['resume_generator', 'company_strategy']
 const bump = (v: string) => { const p = v.split('.').map(Number); p[2] = (p[2] || 0) + 1; return p.join('.') }
 
 export default function Skills() {
@@ -12,6 +16,12 @@ export default function Skills() {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>('전체')
   const [sel, setSel] = useState<SkillDef | null>(null)
   const [sample, setSample] = useState('')
+  const jobs = useCollection<Job>('jobs').items
+  const companies = useCollection<Company>('companies').items
+  const projects = useCollection<Project>('projects').items
+  const [jobId, setJobId] = useState('')
+  const [includePrivate, setIncludePrivate] = useState(false)
+  const [copied, setCopied] = useState(false)
 
   const list = items.filter((s) => filter === '전체' ? true : filter === '사용 가능' ? s.implemented
     : filter === '규칙 기반' ? s.kind === 'rule' : s.kind === 'llm')
@@ -37,7 +47,7 @@ export default function Skills() {
                   <input type="checkbox" checked={s.enabled} disabled={!s.implemented} onChange={(e) => update(s.id, { enabled: e.target.checked })} />활성
                 </label>
               </div>
-              <div className="mt-3 flex gap-2"><Btn onClick={() => setSel(s)}>{s.implemented ? '테스트 · 설정' : '설정'}</Btn></div>
+              <div className="mt-3 flex gap-2"><Btn onClick={() => setSel(s)}>{s.implemented ? '실행 · 설정' : TEMPLATE_KEYS.includes(s.key) ? '프롬프트' : '설정'}</Btn></div>
             </Card>
           ))}
         </div>
@@ -47,18 +57,34 @@ export default function Skills() {
           <div className="space-y-4">
             <label className="block text-sm"><span className="mb-1 block font-medium text-sub">설명</span>
               <textarea className={inputCls} rows={2} value={cur.description} onChange={(e) => update(cur.id, { description: e.target.value })} /></label>
-            {cur.kind === 'llm' && (
-              <label className="block text-sm"><span className="mb-1 block font-medium text-sub">프롬프트 (LLM 연동 시 사용)</span>
-                <textarea className={inputCls} rows={5} value={cur.prompt} onChange={(e) => update(cur.id, { prompt: e.target.value })} /></label>)}
+            {(cur.kind === 'llm' || TEMPLATE_KEYS.includes(cur.key)) && (
+              <label className="block text-sm"><span className="mb-1 block font-medium text-sub">프롬프트 템플릿 ({'{{JD}} {{TALENT}} {{EXPERIENCES}}'} 자리에 데이터가 채워집니다)</span>
+                <textarea className={inputCls} rows={cur.prompt.length > 300 ? 12 : 5} value={cur.prompt} onChange={(e) => update(cur.id, { prompt: e.target.value })} /></label>)}
             <div className="flex items-center gap-2 text-sm text-sub">버전 v{cur.version}
               <Btn onClick={() => update(cur.id, { version: bump(cur.version) })}>패치 버전 올리기</Btn></div>
+            {TEMPLATE_KEYS.includes(cur.key) && (() => {
+              const job = jobs.find((j) => j.id === jobId)
+              const filled = fillPrompt(cur.prompt, { job, company: companies.find((c) => c.name === job?.company), projects, includePrivate })
+              return (
+                <div className="space-y-3 rounded-2xl bg-bg p-4">
+                  <div className="text-sm font-semibold">채워서 복사</div>
+                  <select className={inputCls} value={jobId} onChange={(e) => setJobId(e.target.value)}>
+                    <option value="">지원 공고 선택</option>{jobs.map((j) => <option key={j.id} value={j.id}>{j.company} · {j.title}</option>)}
+                  </select>
+                  <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={includePrivate} onChange={(e) => setIncludePrivate(e.target.checked)} />비공개 프로젝트도 포함</label>
+                  <p className="text-xs text-amber-700">복사한 내용을 외부 AI 서비스에 붙여 넣으면 해당 서비스로 전송됩니다. 회사 내부 수치·고객사명은 '00'으로 가린 뒤 사용하세요. 이 앱은 직접 전송하지 않습니다.</p>
+                  <textarea readOnly className={inputCls + ' font-mono text-xs'} rows={8} value={filled} />
+                  <Btn kind="primary" disabled={!job} onClick={async () => { await navigator.clipboard.writeText(filled); setCopied(true); setTimeout(() => setCopied(false), 1500) }}>{copied ? '복사됨' : '프롬프트 복사'}</Btn>
+                </div>)
+            })()}
+            {cur.key === 'resume_structure_checker' && <StructureReport />}
             {cur.key === 'ai_tell_checker' ? (
               <div>
                 <div className="mb-1 text-sm font-medium text-sub">테스트 실행</div>
                 <textarea className={inputCls} rows={6} placeholder="검사할 자기소개서·포트폴리오 문장을 붙여 넣으세요" value={sample} onChange={(e) => setSample(e.target.value)} />
                 <div className="mt-3"><AiTellReport text={sample} /></div>
               </div>
-            ) : !cur.implemented && <p className="rounded-lg bg-bg p-3 text-sm text-sub">아직 실행 코드가 없습니다. LLM 연동(서버 측 키 관리) 이후 구현됩니다.</p>}
+            ) : !cur.implemented && !TEMPLATE_KEYS.includes(cur.key) && <p className="rounded-lg bg-bg p-3 text-sm text-sub">아직 실행 코드가 없습니다. LLM 연동(서버 측 키 관리) 이후 구현됩니다.</p>}
           </div>
         </Modal>
       )}

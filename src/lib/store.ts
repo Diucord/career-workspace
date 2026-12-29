@@ -18,7 +18,7 @@ function load<T>(key: string, fallback: T): T {
         const merged = SKILL_SEEDS.map((s) => {
           const old = have.find((x) => x.id === s.key) as Record<string, unknown> | undefined
           const base = { id: s.key, ...s, version: '1.0.0', enabled: s.implemented, prompt: s.prompt ?? '' }
-          return old ? { ...base, ...old, implemented: s.implemented, kind: s.kind, key: s.key, enabled: s.implemented ? (old.enabled ?? true) : false } : base
+          return old ? { ...base, ...old, prompt: (old.prompt as string) || base.prompt, implemented: s.implemented, kind: s.kind, key: s.key, enabled: s.implemented ? (old.enabled ?? true) : false } : base
         })
         v = merged
       }

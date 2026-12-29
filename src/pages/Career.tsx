@@ -46,6 +46,7 @@ export default function Career() {
     { key: 'problem', label: '기술적 문제', type: 'textarea' },
     { key: 'solution', label: '설계·구현 방향과 의사결정', type: 'textarea' },
     { key: 'achievements', label: '성과 (측정 기준과 함께)', type: 'textarea' },
+    { key: 'lesson', label: '레슨런 (배운 점, 이후 달라진 것)', type: 'textarea', rows: 2 },
     { key: 'evidence', label: '증빙 (링크·산출물)', type: 'textarea', rows: 2 },
     { key: 'isPublic', label: '공개용 포트폴리오에 포함 가능', type: 'checkbox' },
   ]
@@ -67,7 +68,7 @@ export default function Career() {
       )}
       {tab === '프로젝트' && (
         <CollectionManager<Project> storeKey="projects" label="프로젝트" fields={projFields}
-          blank={{ name: '', company: '', start: '', end: '', role: '', techStack: [], summary: '', contribution: '', problem: '', solution: '', achievements: '', evidence: '', isPublic: true }}
+          blank={{ name: '', company: '', start: '', end: '', role: '', techStack: [], summary: '', contribution: '', problem: '', solution: '', achievements: '', lesson: '', evidence: '', isPublic: true }}
           sort={(a, b) => (b.start || '').localeCompare(a.start || '')}
           render={(p) => (<>
             <div className="flex flex-wrap items-center gap-2"><b>{p.name}</b>{!p.isPublic && <Badge tone="amber">비공개</Badge>}</div>
