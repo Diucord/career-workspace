@@ -1,22 +1,578 @@
 [
-  {"id":"hanwha-aerospace","name":"한화에어로스페이스","tags":["방산","대기업"],"homepage":"https://www.hanwhaaerospace.com/","careersUrl":"https://www.hanwhaaerospace.com/kor/careers/recruit.do","applyUrl":"https://www.hanwhain.com/","talentUrl":"https://www.hanwhaaerospace.com/kor/careers/talent.do","watchUrl":"https://www.hanwhaaerospace.com/kor/careers/recruit.do","jobSource":null},
-  {"id":"hanwha-systems","name":"한화시스템","tags":["방산","대기업"],"homepage":"https://www.hanwhasystems.com/","careersUrl":"https://www.hanwhasystems.com/kr/recruit/recruit3.do","applyUrl":"https://www.hanwhain.com/","talentUrl":"https://www.hanwhasystems.com/kr/recruit/recruit1.do","watchUrl":"https://www.hanwhasystems.com/kr/recruit/recruit3.do","jobSource":null},
-  {"id":"lig-da","name":"LIG디펜스&에어로스페이스 (구 LIG넥스원)","tags":["방산","대기업"],"homepage":"https://www.ligdefenseaerospace.com/","careersUrl":"https://www.ligdefenseaerospace.com/people/jobs.do","applyUrl":"https://ligdna.recruiter.co.kr/career/story","talentUrl":"https://www.ligdefenseaerospace.com/people/talent.do","watchUrl":"https://www.ligdefenseaerospace.com/people/jobs.do","jobSource":null},
-  {"id":"hanwha-ocean","name":"한화오션","tags":["방산","대기업"],"homepage":"https://www.hanwhaocean.com/","careersUrl":"https://www.hanwhaocean.com/careers/ri/","applyUrl":"https://recruit-hanwhaocean.com","talentUrl":"https://www.hanwhaocean.com/careers/tal/","watchUrl":"https://www.hanwhaocean.com/careers/ri/","jobSource":null},
-  {"id":"kai","name":"한국항공우주산업 (KAI)","tags":["방산","대기업"],"homepage":"https://www.koreaaero.com/","careersUrl":"","applyUrl":"","talentUrl":"","watchUrl":"","jobSource":null},
-  {"id":"hyundai-rotem","name":"현대로템","tags":["방산","대기업"],"homepage":"https://www.hyundai-rotem.co.kr/","careersUrl":"","applyUrl":"","talentUrl":"","watchUrl":"","jobSource":null},
-  {"id":"add","name":"국방과학연구소 (ADD)","tags":["방산","공공·연구기관"],"homepage":"https://www.add.re.kr/","careersUrl":"","applyUrl":"","talentUrl":"","watchUrl":"","jobSource":null},
-  {"id":"anduril","name":"Anduril","tags":["방산","외국계"],"homepage":"https://www.anduril.com/","careersUrl":"https://www.anduril.com/careers","applyUrl":"","talentUrl":"","watchUrl":"","jobSource":{"type":"greenhouse","board":"andurilindustries"}},
-  {"id":"palantir","name":"Palantir","tags":["방산","외국계"],"homepage":"https://www.palantir.com/","careersUrl":"https://www.palantir.com/careers/","applyUrl":"","talentUrl":"","watchUrl":"","jobSource":{"type":"lever","board":"palantir"}},
-  {"id":"samsung","name":"삼성전자","tags":["대기업"],"homepage":"https://www.samsung.com/sec/","careersUrl":"https://www.samsungcareers.com/hr/","applyUrl":"https://www.samsungcareers.com/","talentUrl":"","watchUrl":"","jobSource":null},
-  {"id":"sk","name":"SK (SK주식회사)","tags":["대기업"],"homepage":"https://www.sk.co.kr/","careersUrl":"https://www.skcareers.com/","applyUrl":"https://www.skcareers.com/","talentUrl":"https://www.sk.co.kr/ko/careers/person.jsp","watchUrl":"","jobSource":null},
-  {"id":"lg","name":"LG","tags":["대기업"],"homepage":"https://www.lg.co.kr/","careersUrl":"http://careers.lg.com","applyUrl":"http://careers.lg.com","talentUrl":"","watchUrl":"","jobSource":null},
-  {"id":"hyundai-motor","name":"현대자동차","tags":["대기업"],"homepage":"https://www.hyundai.com/kr/ko","careersUrl":"https://talent.hyundai.com/","applyUrl":"https://talent.hyundai.com/","talentUrl":"","watchUrl":"","jobSource":null},
-  {"id":"naver","name":"네이버","tags":["대기업"],"homepage":"https://www.navercorp.com/","careersUrl":"https://recruit.navercorp.com/rcrt/list.do","applyUrl":"https://recruit.navercorp.com/","talentUrl":"","watchUrl":"","jobSource":null,"note":"공고 목록이 접근 권한 검증(CSRF)을 요구해 자동 수집하지 않습니다."},
-  {"id":"kakao","name":"카카오","tags":["대기업"],"homepage":"https://www.kakaocorp.com/","careersUrl":"https://careers.kakao.com/jobs","applyUrl":"https://careers.kakao.com/","talentUrl":"","watchUrl":"","jobSource":null},
-  {"id":"kt","name":"KT","tags":["대기업"],"homepage":"https://corp.kt.com/","careersUrl":"https://recruit.kt.com/","applyUrl":"https://recruit.kt.com/","talentUrl":"","watchUrl":"","jobSource":null},
-  {"id":"coupang","name":"쿠팡","tags":["대기업"],"homepage":"https://www.aboutcoupang.com/","careersUrl":"https://www.coupang.jobs/kr/","applyUrl":"https://www.coupang.jobs/kr/","talentUrl":"","watchUrl":"","jobSource":null},
-  {"id":"anthropic","name":"Anthropic","tags":["외국계"],"homepage":"https://www.anthropic.com/","careersUrl":"https://www.anthropic.com/careers","applyUrl":"","talentUrl":"","watchUrl":"","jobSource":{"type":"greenhouse","board":"anthropic"}},
-  {"id":"openai","name":"OpenAI","tags":["외국계"],"homepage":"https://openai.com/","careersUrl":"https://openai.com/careers/","applyUrl":"","talentUrl":"","watchUrl":"","jobSource":{"type":"ashby","board":"openai"}},
-  {"id":"amazon","name":"Amazon (한국)","tags":["외국계","대기업"],"homepage":"https://www.aboutamazon.com/","careersUrl":"https://www.amazon.jobs/en/search?country=KOR","applyUrl":"","talentUrl":"","watchUrl":"","jobSource":{"type":"amazon","country":"KOR"}}
+ {
+  "id": "hanwha-aerospace",
+  "name": "한화에어로스페이스",
+  "tags": [
+   "방산",
+   "대기업"
+  ],
+  "homepage": "https://www.hanwhaaerospace.com/",
+  "careersUrl": "https://www.hanwhaaerospace.com/kor/careers/recruit.do",
+  "applyUrl": "https://www.hanwhain.com/",
+  "talentUrl": "https://www.hanwhaaerospace.com/kor/careers/talent.do",
+  "watchUrl": "https://www.hanwhaaerospace.com/kor/careers/recruit.do",
+  "jobSource": null
+ },
+ {
+  "id": "hanwha-systems",
+  "name": "한화시스템",
+  "tags": [
+   "방산",
+   "대기업"
+  ],
+  "homepage": "https://www.hanwhasystems.com/",
+  "careersUrl": "https://www.hanwhasystems.com/kr/recruit/recruit3.do",
+  "applyUrl": "https://www.hanwhain.com/",
+  "talentUrl": "https://www.hanwhasystems.com/kr/recruit/recruit1.do",
+  "watchUrl": "https://www.hanwhasystems.com/kr/recruit/recruit3.do",
+  "jobSource": null
+ },
+ {
+  "id": "lig-da",
+  "name": "LIG디펜스&에어로스페이스 (구 LIG넥스원)",
+  "tags": [
+   "방산",
+   "대기업"
+  ],
+  "homepage": "https://www.ligdefenseaerospace.com/",
+  "careersUrl": "https://www.ligdefenseaerospace.com/people/jobs.do",
+  "applyUrl": "https://ligdna.recruiter.co.kr/career/story",
+  "talentUrl": "https://www.ligdefenseaerospace.com/people/talent.do",
+  "watchUrl": "https://www.ligdefenseaerospace.com/people/jobs.do",
+  "jobSource": null
+ },
+ {
+  "id": "hanwha-ocean",
+  "name": "한화오션",
+  "tags": [
+   "방산",
+   "대기업"
+  ],
+  "homepage": "https://www.hanwhaocean.com/",
+  "careersUrl": "https://www.hanwhaocean.com/careers/ri/",
+  "applyUrl": "https://recruit-hanwhaocean.com",
+  "talentUrl": "https://www.hanwhaocean.com/careers/tal/",
+  "watchUrl": "https://www.hanwhaocean.com/careers/ri/",
+  "jobSource": null
+ },
+ {
+  "id": "kai",
+  "name": "한국항공우주산업 (KAI)",
+  "tags": [
+   "방산",
+   "대기업"
+  ],
+  "homepage": "https://www.koreaaero.com/",
+  "careersUrl": "",
+  "applyUrl": "",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": null
+ },
+ {
+  "id": "hyundai-rotem",
+  "name": "현대로템",
+  "tags": [
+   "방산",
+   "대기업"
+  ],
+  "homepage": "https://www.hyundai-rotem.co.kr/",
+  "careersUrl": "",
+  "applyUrl": "",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": null
+ },
+ {
+  "id": "add",
+  "name": "국방과학연구소 (ADD)",
+  "tags": [
+   "방산",
+   "공공·연구기관"
+  ],
+  "homepage": "https://www.add.re.kr/",
+  "careersUrl": "",
+  "applyUrl": "",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": null
+ },
+ {
+  "id": "anduril",
+  "name": "Anduril",
+  "tags": [
+   "방산",
+   "외국계"
+  ],
+  "homepage": "https://www.anduril.com/",
+  "careersUrl": "https://www.anduril.com/careers",
+  "applyUrl": "",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": {
+   "type": "greenhouse",
+   "board": "andurilindustries"
+  }
+ },
+ {
+  "id": "palantir",
+  "name": "Palantir",
+  "tags": [
+   "방산",
+   "외국계"
+  ],
+  "homepage": "https://www.palantir.com/",
+  "careersUrl": "https://www.palantir.com/careers/",
+  "applyUrl": "",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": {
+   "type": "lever",
+   "board": "palantir"
+  }
+ },
+ {
+  "id": "samsung",
+  "name": "삼성전자",
+  "tags": [
+   "대기업"
+  ],
+  "homepage": "https://www.samsung.com/sec/",
+  "careersUrl": "https://www.samsungcareers.com/hr/",
+  "applyUrl": "https://www.samsungcareers.com/",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": null
+ },
+ {
+  "id": "sk",
+  "name": "SK (SK주식회사)",
+  "tags": [
+   "대기업"
+  ],
+  "homepage": "https://www.sk.co.kr/",
+  "careersUrl": "https://www.skcareers.com/",
+  "applyUrl": "https://www.skcareers.com/",
+  "talentUrl": "https://www.sk.co.kr/ko/careers/person.jsp",
+  "watchUrl": "",
+  "jobSource": null
+ },
+ {
+  "id": "lg",
+  "name": "LG",
+  "tags": [
+   "대기업"
+  ],
+  "homepage": "https://www.lg.co.kr/",
+  "careersUrl": "http://careers.lg.com",
+  "applyUrl": "http://careers.lg.com",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": null
+ },
+ {
+  "id": "hyundai-motor",
+  "name": "현대자동차",
+  "tags": [
+   "대기업"
+  ],
+  "homepage": "https://www.hyundai.com/kr/ko",
+  "careersUrl": "https://talent.hyundai.com/",
+  "applyUrl": "https://talent.hyundai.com/",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": null
+ },
+ {
+  "id": "naver",
+  "name": "네이버",
+  "tags": [
+   "대기업"
+  ],
+  "homepage": "https://www.navercorp.com/",
+  "careersUrl": "https://recruit.navercorp.com/rcrt/list.do",
+  "applyUrl": "https://recruit.navercorp.com/",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": null,
+  "note": "공고 목록이 접근 권한 검증(CSRF)을 요구해 자동 수집하지 않습니다."
+ },
+ {
+  "id": "kakao",
+  "name": "카카오",
+  "tags": [
+   "대기업"
+  ],
+  "homepage": "https://www.kakaocorp.com/",
+  "careersUrl": "https://careers.kakao.com/jobs",
+  "applyUrl": "https://careers.kakao.com/",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": null
+ },
+ {
+  "id": "kt",
+  "name": "KT",
+  "tags": [
+   "대기업"
+  ],
+  "homepage": "https://corp.kt.com/",
+  "careersUrl": "https://recruit.kt.com/",
+  "applyUrl": "https://recruit.kt.com/",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": null
+ },
+ {
+  "id": "coupang",
+  "name": "쿠팡",
+  "tags": [
+   "대기업"
+  ],
+  "homepage": "https://www.aboutcoupang.com/",
+  "careersUrl": "https://www.coupang.jobs/kr/",
+  "applyUrl": "https://www.coupang.jobs/kr/",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": null
+ },
+ {
+  "id": "anthropic",
+  "name": "Anthropic",
+  "tags": [
+   "외국계"
+  ],
+  "homepage": "https://www.anthropic.com/",
+  "careersUrl": "https://www.anthropic.com/careers",
+  "applyUrl": "",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": {
+   "type": "greenhouse",
+   "board": "anthropic"
+  }
+ },
+ {
+  "id": "openai",
+  "name": "OpenAI",
+  "tags": [
+   "외국계"
+  ],
+  "homepage": "https://openai.com/",
+  "careersUrl": "https://openai.com/careers/",
+  "applyUrl": "",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": {
+   "type": "ashby",
+   "board": "openai"
+  }
+ },
+ {
+  "id": "amazon",
+  "name": "Amazon (한국)",
+  "tags": [
+   "외국계",
+   "대기업"
+  ],
+  "homepage": "https://www.aboutamazon.com/",
+  "careersUrl": "https://www.amazon.jobs/en/search?country=KOR",
+  "applyUrl": "",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": {
+   "type": "amazon",
+   "country": "KOR"
+  }
+ },
+ {
+  "id": "daangn",
+  "name": "당근",
+  "tags": [
+   "국내 IT"
+  ],
+  "homepage": "https://www.daangn.com/",
+  "careersUrl": "https://job-boards.greenhouse.io/daangn",
+  "applyUrl": "",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": {
+   "type": "greenhouse",
+   "board": "daangn"
+  }
+ },
+ {
+  "id": "furiosaai",
+  "name": "퓨리오사AI",
+  "tags": [
+   "국내 IT"
+  ],
+  "homepage": "https://furiosa.ai/",
+  "careersUrl": "https://job-boards.greenhouse.io/furiosaai",
+  "applyUrl": "",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": {
+   "type": "greenhouse",
+   "board": "furiosaai"
+  }
+ },
+ {
+  "id": "moloco",
+  "name": "몰로코",
+  "tags": [
+   "국내 IT",
+   "외국계"
+  ],
+  "homepage": "https://www.moloco.com/",
+  "careersUrl": "https://job-boards.greenhouse.io/moloco",
+  "applyUrl": "",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": {
+   "type": "greenhouse",
+   "board": "moloco"
+  }
+ },
+ {
+  "id": "krafton",
+  "name": "크래프톤",
+  "tags": [
+   "대기업"
+  ],
+  "homepage": "https://www.krafton.com/",
+  "careersUrl": "https://job-boards.greenhouse.io/krafton",
+  "applyUrl": "",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": {
+   "type": "greenhouse",
+   "board": "krafton"
+  }
+ },
+ {
+  "id": "sendbird",
+  "name": "센드버드",
+  "tags": [
+   "국내 IT",
+   "외국계"
+  ],
+  "homepage": "https://sendbird.com/",
+  "careersUrl": "https://job-boards.greenhouse.io/sendbird",
+  "applyUrl": "",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": {
+   "type": "greenhouse",
+   "board": "sendbird"
+  }
+ },
+ {
+  "id": "databricks",
+  "name": "Databricks",
+  "tags": [
+   "외국계"
+  ],
+  "homepage": "https://www.databricks.com/",
+  "careersUrl": "https://job-boards.greenhouse.io/databricks",
+  "applyUrl": "",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": {
+   "type": "greenhouse",
+   "board": "databricks"
+  }
+ },
+ {
+  "id": "datadog",
+  "name": "Datadog",
+  "tags": [
+   "외국계"
+  ],
+  "homepage": "https://www.datadoghq.com/",
+  "careersUrl": "https://job-boards.greenhouse.io/datadog",
+  "applyUrl": "",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": {
+   "type": "greenhouse",
+   "board": "datadog"
+  }
+ },
+ {
+  "id": "snowflake",
+  "name": "Snowflake",
+  "tags": [
+   "외국계"
+  ],
+  "homepage": "https://www.snowflake.com/",
+  "careersUrl": "https://jobs.ashbyhq.com/snowflake",
+  "applyUrl": "",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": {
+   "type": "ashby",
+   "board": "snowflake"
+  }
+ },
+ {
+  "id": "notion",
+  "name": "Notion",
+  "tags": [
+   "외국계"
+  ],
+  "homepage": "https://www.notion.com/",
+  "careersUrl": "https://jobs.ashbyhq.com/notion",
+  "applyUrl": "",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": {
+   "type": "ashby",
+   "board": "notion"
+  }
+ },
+ {
+  "id": "figma",
+  "name": "Figma",
+  "tags": [
+   "외국계"
+  ],
+  "homepage": "https://www.figma.com/",
+  "careersUrl": "https://job-boards.greenhouse.io/figma",
+  "applyUrl": "",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": {
+   "type": "greenhouse",
+   "board": "figma"
+  }
+ },
+ {
+  "id": "gitlab",
+  "name": "GitLab",
+  "tags": [
+   "외국계"
+  ],
+  "homepage": "https://about.gitlab.com/",
+  "careersUrl": "https://job-boards.greenhouse.io/gitlab",
+  "applyUrl": "",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": {
+   "type": "greenhouse",
+   "board": "gitlab"
+  }
+ },
+ {
+  "id": "mongodb",
+  "name": "MongoDB",
+  "tags": [
+   "외국계"
+  ],
+  "homepage": "https://www.mongodb.com/",
+  "careersUrl": "https://job-boards.greenhouse.io/mongodb",
+  "applyUrl": "",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": {
+   "type": "greenhouse",
+   "board": "mongodb"
+  }
+ },
+ {
+  "id": "elastic",
+  "name": "Elastic",
+  "tags": [
+   "외국계"
+  ],
+  "homepage": "https://www.elastic.co/",
+  "careersUrl": "https://job-boards.greenhouse.io/elastic",
+  "applyUrl": "",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": {
+   "type": "greenhouse",
+   "board": "elastic"
+  }
+ },
+ {
+  "id": "cohere",
+  "name": "Cohere",
+  "tags": [
+   "외국계"
+  ],
+  "homepage": "https://cohere.com/",
+  "careersUrl": "https://jobs.ashbyhq.com/cohere",
+  "applyUrl": "",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": {
+   "type": "ashby",
+   "board": "cohere"
+  }
+ },
+ {
+  "id": "harvey",
+  "name": "Harvey",
+  "tags": [
+   "외국계"
+  ],
+  "homepage": "https://www.harvey.ai/",
+  "careersUrl": "https://jobs.ashbyhq.com/harvey",
+  "applyUrl": "",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": {
+   "type": "ashby",
+   "board": "harvey"
+  }
+ },
+ {
+  "id": "sierra",
+  "name": "Sierra",
+  "tags": [
+   "외국계"
+  ],
+  "homepage": "https://sierra.ai/",
+  "careersUrl": "https://jobs.ashbyhq.com/sierra",
+  "applyUrl": "",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": {
+   "type": "ashby",
+   "board": "sierra"
+  }
+ },
+ {
+  "id": "elevenlabs",
+  "name": "ElevenLabs",
+  "tags": [
+   "외국계"
+  ],
+  "homepage": "https://elevenlabs.io/",
+  "careersUrl": "https://jobs.ashbyhq.com/elevenlabs",
+  "applyUrl": "",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": {
+   "type": "ashby",
+   "board": "elevenlabs"
+  }
+ },
+ {
+  "id": "airbnb",
+  "name": "Airbnb",
+  "tags": [
+   "외국계"
+  ],
+  "homepage": "https://www.airbnb.com/",
+  "careersUrl": "https://job-boards.greenhouse.io/airbnb",
+  "applyUrl": "",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": {
+   "type": "greenhouse",
+   "board": "airbnb"
+  }
+ }
 ]

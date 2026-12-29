@@ -7,7 +7,7 @@ import { useCollection } from '../lib/store'
 import { techMatch } from '../lib/match'
 import type { Company, Job, Project } from '../lib/types'
 
-const TABS = ['전체', '방산', '대기업', '외국계'] as const
+const TABS = ['전체', '방산', '대기업', '외국계', '국내 IT'] as const
 
 export default function Explore() {
   const data = usePublicData()

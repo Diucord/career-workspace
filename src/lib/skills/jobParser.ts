@@ -9,7 +9,7 @@ const SECTION: [keyof Job, RegExp][] = [
   ['duties', /(주요\s*업무|담당\s*업무|하는\s*일|Responsibilities)/i],
   ['required', /(자격\s*요건|지원\s*자격|필수\s*요건|Requirements|Qualifications)/i],
   ['preferred', /(우대\s*사항|우대\s*조건|Preferred|Nice to have)/i],
-  ['stages', /(전형\s*절차|채용\s*절차|제출\s*서류|Process)/i],
+  ['stages', /(전형\s*절차|채용\s*절차|제출\s*서류|합류\s*여정|Process)/i],
 ]
 
 export function parseJobText(raw: string): Partial<Job> {
@@ -23,6 +23,7 @@ export function parseJobText(raw: string): Partial<Job> {
   for (const l of lines) {
     const head = l.length < 30 ? SECTION.find(([, re]) => re.test(l)) : undefined
     if (/^(근무\s*지|근무\s*지역|마감|접수|고용\s*형태|경력)\s*[:：]/.test(l)) { cur = null; continue }
+    if (!head && l.length < 20 && /(혜택|복지|근무\s*조건|기업\s*정보|회사\s*소개|태그|지원\s*전\s*확인)/.test(l)) { cur = null; continue }
     if (head) { cur = head[0]; buf[cur] = buf[cur] ?? []; continue }
     if (cur && l) buf[cur]!.push(l)
   }

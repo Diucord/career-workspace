@@ -269,5 +269,241 @@
   ],
   "talentUrl": "",
   "watchUrl": ""
+ },
+ {
+  "applyUrl": "",
+  "autoJobs": true,
+  "careersUrl": "https://job-boards.greenhouse.io/daangn",
+  "homepage": "https://www.daangn.com/",
+  "id": "daangn",
+  "name": "당근",
+  "tags": [
+   "국내 IT"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "",
+  "autoJobs": true,
+  "careersUrl": "https://job-boards.greenhouse.io/furiosaai",
+  "homepage": "https://furiosa.ai/",
+  "id": "furiosaai",
+  "name": "퓨리오사AI",
+  "tags": [
+   "국내 IT"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "",
+  "autoJobs": true,
+  "careersUrl": "https://job-boards.greenhouse.io/moloco",
+  "homepage": "https://www.moloco.com/",
+  "id": "moloco",
+  "name": "몰로코",
+  "tags": [
+   "국내 IT",
+   "외국계"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "",
+  "autoJobs": true,
+  "careersUrl": "https://job-boards.greenhouse.io/krafton",
+  "homepage": "https://www.krafton.com/",
+  "id": "krafton",
+  "name": "크래프톤",
+  "tags": [
+   "대기업"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "",
+  "autoJobs": true,
+  "careersUrl": "https://job-boards.greenhouse.io/sendbird",
+  "homepage": "https://sendbird.com/",
+  "id": "sendbird",
+  "name": "센드버드",
+  "tags": [
+   "국내 IT",
+   "외국계"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "",
+  "autoJobs": true,
+  "careersUrl": "https://job-boards.greenhouse.io/databricks",
+  "homepage": "https://www.databricks.com/",
+  "id": "databricks",
+  "name": "Databricks",
+  "tags": [
+   "외국계"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "",
+  "autoJobs": true,
+  "careersUrl": "https://job-boards.greenhouse.io/datadog",
+  "homepage": "https://www.datadoghq.com/",
+  "id": "datadog",
+  "name": "Datadog",
+  "tags": [
+   "외국계"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "",
+  "autoJobs": true,
+  "careersUrl": "https://jobs.ashbyhq.com/snowflake",
+  "homepage": "https://www.snowflake.com/",
+  "id": "snowflake",
+  "name": "Snowflake",
+  "tags": [
+   "외국계"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "",
+  "autoJobs": true,
+  "careersUrl": "https://jobs.ashbyhq.com/notion",
+  "homepage": "https://www.notion.com/",
+  "id": "notion",
+  "name": "Notion",
+  "tags": [
+   "외국계"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "",
+  "autoJobs": true,
+  "careersUrl": "https://job-boards.greenhouse.io/figma",
+  "homepage": "https://www.figma.com/",
+  "id": "figma",
+  "name": "Figma",
+  "tags": [
+   "외국계"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "",
+  "autoJobs": true,
+  "careersUrl": "https://job-boards.greenhouse.io/gitlab",
+  "homepage": "https://about.gitlab.com/",
+  "id": "gitlab",
+  "name": "GitLab",
+  "tags": [
+   "외국계"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "",
+  "autoJobs": true,
+  "careersUrl": "https://job-boards.greenhouse.io/mongodb",
+  "homepage": "https://www.mongodb.com/",
+  "id": "mongodb",
+  "name": "MongoDB",
+  "tags": [
+   "외국계"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "",
+  "autoJobs": true,
+  "careersUrl": "https://job-boards.greenhouse.io/elastic",
+  "homepage": "https://www.elastic.co/",
+  "id": "elastic",
+  "name": "Elastic",
+  "tags": [
+   "외국계"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "",
+  "autoJobs": true,
+  "careersUrl": "https://jobs.ashbyhq.com/cohere",
+  "homepage": "https://cohere.com/",
+  "id": "cohere",
+  "name": "Cohere",
+  "tags": [
+   "외국계"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "",
+  "autoJobs": true,
+  "careersUrl": "https://jobs.ashbyhq.com/harvey",
+  "homepage": "https://www.harvey.ai/",
+  "id": "harvey",
+  "name": "Harvey",
+  "tags": [
+   "외국계"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "",
+  "autoJobs": true,
+  "careersUrl": "https://jobs.ashbyhq.com/sierra",
+  "homepage": "https://sierra.ai/",
+  "id": "sierra",
+  "name": "Sierra",
+  "tags": [
+   "외국계"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "",
+  "autoJobs": true,
+  "careersUrl": "https://jobs.ashbyhq.com/elevenlabs",
+  "homepage": "https://elevenlabs.io/",
+  "id": "elevenlabs",
+  "name": "ElevenLabs",
+  "tags": [
+   "외국계"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "",
+  "autoJobs": true,
+  "careersUrl": "https://job-boards.greenhouse.io/airbnb",
+  "homepage": "https://www.airbnb.com/",
+  "id": "airbnb",
+  "name": "Airbnb",
+  "tags": [
+   "외국계"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
  }
 ]
