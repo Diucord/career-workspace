@@ -195,12 +195,13 @@ def main():
     if only in ('all', 'watch'): watch, w_st = collect_watch(companies, watch)
     if only in ('all', 'jobs'): jobs, j_st, stats = collect_jobs(companies, jobs)
     public = [{k: v for k, v in c.items() if k != 'jobSource'} | {'autoJobs': bool(c.get('jobSource'))} for c in companies]
-    changed = [save_if_changed('companies.json', public), save_if_changed('talent.json', talent), save_if_changed('watch.json', watch), save_if_changed('jobs.json', jobs)]
+    for name, payload in [("companies.json", public), ("talent.json", talent), ("watch.json", watch), ("jobs.json", jobs)]:
+        save_if_changed(name, payload)
     batch = load('batch.json', {'runs': []})
     run = {'at': NOW.isoformat(timespec='seconds'), 'seconds': round(time.time() - started, 1), 'mode': only, 'jobs': j_st, 'talent': t_st, 'watch': w_st,
            'totals': {**stats, 'open': sum(1 for j in jobs if j['status'] == 'open'), 'kr': sum(1 for j in jobs if j['status'] == 'open' and j['kr'])}}
     batch['runs'] = ([run] + batch['runs'])[:14]; batch['last'] = run
-    if any(changed): save_if_changed('batch.json', batch)   # 데이터 변화가 없는 날은 커밋 노이즈를 만들지 않음
+    save_if_changed('batch.json', batch)   # 실행 기록은 매번 남겨 '예약 실행 중단'을 화면에서 구분할 수 있게 한다
     print(json.dumps(run, ensure_ascii=False, indent=1))
 
 if __name__ == '__main__':
