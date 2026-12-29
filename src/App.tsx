@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { HashRouter, NavLink, Route, Routes, useNavigate } from 'react-router-dom'
 import { LayoutDashboard, Sparkles, Briefcase, Building2, KanbanSquare, UserRound, FileText, ScrollText, FolderKanban,
-  PenLine, ClipboardCheck, MessagesSquare, CalendarCheck, Wrench, Clock, Settings as Cog, Search, Menu } from 'lucide-react'
+  PenLine, ClipboardCheck, MessagesSquare, CalendarCheck, Wrench, Clock, Settings as Cog, Search, Menu, ChevronDown } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 import Dashboard from './pages/Dashboard'
 import Recommend from './pages/Recommend'
 import Jobs from './pages/Jobs'
@@ -18,14 +19,15 @@ import Skills from './pages/Skills'
 import { useCollection } from './lib/store'
 import type { Company, Job } from './lib/types'
 
-const NAV_GROUPS = [
+type NavItem = readonly [string, string, LucideIcon]
+const NAV_GROUPS: { label: string; items: readonly NavItem[] }[] = [
   { label: '', items: [['/', '대시보드', LayoutDashboard]] },
   { label: '채용', items: [['/recommend', '맞춤 추천 공고', Sparkles], ['/jobs', '채용 공고', Briefcase], ['/companies', '회사 마스터', Building2], ['/applications', '지원 현황', KanbanSquare]] },
   { label: '내 커리어', items: [['/career', '커리어 마스터', UserRound]] },
   { label: '지원 서류', items: [['/resume', '이력서', FileText], ['/career-desc', '경력기술서', ScrollText], ['/portfolio', '포트폴리오', FolderKanban], ['/cover-letters', '자기소개서', PenLine], ['/review', 'HR 서류 평가·첨삭', ClipboardCheck]] },
   { label: '준비', items: [['/interview', '면접 준비', MessagesSquare], ['/tasks', '일정 및 할 일', CalendarCheck]] },
   { label: '시스템', items: [['/skills', '스킬 관리', Wrench], ['/batch', '배치 관리', Clock], ['/settings', '환경 설정', Cog]] },
-] as const
+]
 
 function Search_() {
   const [q, setQ] = useState('')
@@ -37,10 +39,10 @@ function Search_() {
     ...companies.filter((c) => c.name.toLowerCase().includes(q.toLowerCase())).slice(0, 5).map((c) => ({ k: 'c' + c.id, t: c.name, to: '/companies', tag: '회사' })),
   ] : []
   return (
-    <div className="relative w-full max-w-md">
+    <div className="relative w-full">
       <Search size={16} className="absolute left-3.5 top-3 text-sub" />
       <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="공고·회사 검색"
-        className="w-full rounded-xl bg-white py-2.5 pl-10 pr-4 text-sm outline-none focus:ring-4 focus:ring-brand-soft" />
+        className="w-full rounded-full bg-bg py-2.5 pl-10 pr-4 text-sm outline-none focus:ring-4 focus:ring-brand-soft" />
       {hits.length > 0 && (
         <div className="absolute z-40 mt-1 w-full rounded-xl border border-line bg-white p-1 shadow-lg">
           {hits.map((h) => (
@@ -54,32 +56,44 @@ function Search_() {
 
 function Shell() {
   const [open, setOpen] = useState(false)
+  const navCls = ({ isActive }: { isActive: boolean }) => `rounded-lg px-3 py-2 text-[15px] font-semibold transition-colors ${isActive ? 'text-brand' : 'text-ink hover:bg-bg'}`
   return (
-    <div className="flex min-h-screen">
-      <aside className={`fixed inset-y-0 left-0 z-30 w-64 shrink-0 overflow-y-auto bg-white px-4 py-5 transition-transform lg:static lg:translate-x-0 ${open ? 'translate-x-0' : '-translate-x-full'}`}>
-        <div className="mb-8 px-3 text-xl font-bold tracking-tight">Career <span className="text-brand">Workspace</span></div>
-        <nav className="space-y-6">
-          {NAV_GROUPS.map((g) => (
-            <div key={g.label || 'home'}>
-              {g.label && <div className="mb-1.5 px-3 text-xs font-semibold text-[#8b95a1]">{g.label}</div>}
-              <div className="space-y-1">
+    <div className="min-h-screen bg-white">
+      <header className="sticky top-0 z-30 border-b border-line bg-white">
+        <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-2 px-5">
+          <button className="mr-1 cursor-pointer lg:hidden" aria-label="메뉴" onClick={() => setOpen(true)}><Menu size={22} /></button>
+          <NavLink to="/" className="mr-4 shrink-0 text-xl font-extrabold tracking-tight">career<span className="text-brand">.</span></NavLink>
+          <nav className="hidden items-center lg:flex">
+            {NAV_GROUPS.map((g) => g.items.length === 1 ? (
+              <NavLink key={g.items[0][0]} to={g.items[0][0]} end className={navCls}>{g.label || '홈'}</NavLink>
+            ) : (
+              <div key={g.label} className="group relative">
+                <button className="flex cursor-pointer items-center gap-0.5 rounded-lg px-3 py-2 text-[15px] font-semibold hover:bg-bg">{g.label}<ChevronDown size={14} /></button>
+                <div className="invisible absolute left-0 top-full z-40 min-w-48 pt-1 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                  <div className="rounded-xl border border-line bg-white p-1.5 shadow-lg">
+                    {g.items.map(([to, label, Icon]) => (
+                      <NavLink key={to} to={to} className={({ isActive }) => `flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium ${isActive ? 'bg-brand-soft text-brand' : 'hover:bg-bg'}`}><Icon size={16} />{label}</NavLink>))}
+                  </div>
+                </div>
+              </div>))}
+          </nav>
+          <div className="ml-auto w-full max-w-[280px]"><Search_ /></div>
+        </div>
+      </header>
+      {open && (
+        <div className="fixed inset-0 z-50 bg-black/40 lg:hidden" onClick={() => setOpen(false)}>
+          <aside className="h-full w-72 overflow-y-auto bg-white p-5" onClick={(e) => e.stopPropagation()}>
+            {NAV_GROUPS.map((g) => (
+              <div key={g.label || 'home'} className="mb-5">
+                {g.label && <div className="mb-1 px-3 text-xs font-semibold text-sub">{g.label}</div>}
                 {g.items.map(([to, label, Icon]) => (
                   <NavLink key={to} to={to} end={to === '/'} onClick={() => setOpen(false)}
-                    className={({ isActive }) => `flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-medium transition-colors ${isActive ? 'bg-brand-soft text-brand-dark' : 'text-[#4e5968] hover:bg-bg'}`}>
-                    <Icon size={18} />{label}
-                  </NavLink>))}
-              </div>
-            </div>))}
-        </nav>
-      </aside>
-      {open && <div className="fixed inset-0 z-20 bg-black/30 lg:hidden" onClick={() => setOpen(false)} />}
-      <div className="min-w-0 flex-1">
-        <header className="sticky top-0 z-10 flex items-center gap-3 bg-bg/80 px-6 py-4 backdrop-blur">
-          <button className="cursor-pointer lg:hidden" aria-label="메뉴" onClick={() => setOpen(true)}><Menu size={22} /></button>
-          <Search_ />
-        </header>
-        <main className="mx-auto max-w-5xl px-5 pb-20 pt-6 md:px-10 md:pt-10">
-          <Routes>
+                    className={({ isActive }) => `flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] font-medium ${isActive ? 'bg-brand-soft text-brand' : ''}`}><Icon size={18} />{label}</NavLink>))}
+              </div>))}
+          </aside>
+        </div>)}
+      <main className="mx-auto max-w-[1200px] px-5 pb-24 pt-8 md:pt-10">
+        <Routes>
             <Route path="/" element={<Dashboard />} />
             <Route path="/recommend" element={<Recommend />} />
             <Route path="/jobs" element={<Jobs />} />
@@ -97,8 +111,7 @@ function Shell() {
             <Route path="/batch" element={<Placeholder title="배치 관리" stage="2단계" items={['GitHub Actions 매일 07:00 KST 공고 수집', '실행 로그, 수집처별 오류, 수동 실행']} />} />
             <Route path="/settings" element={<Settings />} />
           </Routes>
-        </main>
-      </div>
+      </main>
     </div>
   )
 }

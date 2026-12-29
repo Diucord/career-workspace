@@ -2,14 +2,14 @@ import type { ReactNode } from 'react'
 import { X } from 'lucide-react'
 
 export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`rounded-3xl bg-white p-6 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_4px_16px_rgba(16,24,40,0.04)] ${className}`}>{children}</div>
+  return <div className={`rounded-2xl border border-line bg-white p-6 ${className}`}>{children}</div>
 }
 
 type BtnProps = React.ButtonHTMLAttributes<HTMLButtonElement> & { kind?: 'primary' | 'ghost' | 'danger' }
 export function Btn({ kind = 'ghost', className = '', ...p }: BtnProps) {
   const base = 'inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors disabled:opacity-40 cursor-pointer'
   const k = kind === 'primary' ? 'bg-brand text-white hover:bg-brand-dark'
-    : kind === 'danger' ? 'text-red-600 hover:bg-red-50' : 'bg-bg text-ink hover:bg-[#e8ebef]'
+    : kind === 'danger' ? 'text-red-600 hover:bg-red-50' : 'bg-bg text-ink hover:bg-[#eceef2]'
   return <button type="button" className={`${base} ${k} ${className}`} {...p} />
 }
 
@@ -25,7 +25,7 @@ export function PageHeader({ title, desc, actions }: { title: string; desc?: str
   return (
     <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 className="text-[28px] font-bold tracking-tight">{title}</h1>
+        <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
         {desc && <p className="mt-2 text-[15px] text-sub">{desc}</p>}
       </div>
       <div className="flex gap-2">{actions}</div>
@@ -34,7 +34,7 @@ export function PageHeader({ title, desc, actions }: { title: string; desc?: str
 }
 
 export function Empty({ children }: { children: ReactNode }) {
-  return <div className="rounded-3xl bg-white/70 p-14 leading-relaxed text-center text-sm text-sub">{children}</div>
+  return <div className="rounded-2xl bg-bg p-14 leading-relaxed text-center text-sm text-sub">{children}</div>
 }
 
 export function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
@@ -58,7 +58,7 @@ export function Tabs<T extends string>({ tabs, value, onChange }: { tabs: readon
     <div className="mb-6 flex flex-wrap gap-2">
       {tabs.map((t) => (
         <button key={t} onClick={() => onChange(t)}
-          className={`cursor-pointer rounded-full px-4 py-2 text-sm font-semibold transition-colors ${t === value ? 'bg-ink text-white' : 'bg-white text-sub hover:bg-[#e8ebef] hover:text-ink'}`}>
+          className={`cursor-pointer rounded-full px-4 py-2 text-sm font-semibold transition-colors ${t === value ? 'bg-ink text-white' : 'bg-bg text-sub hover:bg-[#eceef2] hover:text-ink'}`}>
           {t}
         </button>
       ))}
@@ -71,4 +71,15 @@ export function dday(date: string): number | null {
   if (!date) return null
   const d = new Date(date + 'T23:59:59')
   return Math.ceil((d.getTime() - Date.now()) / 86400000)
+}
+
+const THUMB = ['#3366ff', '#00a86b', '#f5a524', '#e5484d', '#7c5cfc', '#0ea5e9', '#14b8a6', '#ec4899']
+export function CompanyThumb({ name, size = 44 }: { name: string; size?: number }) {
+  const h = [...name].reduce((a, c) => a + c.charCodeAt(0), 0)
+  return (
+    <div className="flex shrink-0 items-center justify-center rounded-xl font-bold text-white"
+      style={{ width: size, height: size, background: THUMB[h % THUMB.length], fontSize: size * 0.42 }}>
+      {(name.trim()[0] ?? '?').toUpperCase()}
+    </div>
+  )
 }

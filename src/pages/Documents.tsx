@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Printer, Copy, Save, Lock, Trash2, RefreshCw, Pencil, Download } from 'lucide-react'
 import { PageHeader, Card, Badge, Btn, Empty, Modal, inputCls, today } from '../components/ui'
+import { MiniMarkdown } from '../components/MiniMarkdown'
 import { useCollection, useDoc } from '../lib/store'
 import type { DocItem, Education, Employment, Extra, Profile, Project } from '../lib/types'
 
@@ -112,7 +113,7 @@ export default function Documents({ kind }: { kind: 'resume' | 'career-desc' }) 
             {draft !== null ? <>
               <div className="no-print mb-2 text-xs text-sub">편집 중 — "마스터에서 다시 생성"을 누르면 편집 내용이 사라집니다.</div>
               <textarea className={inputCls + ' min-h-[480px] font-mono'} value={draft} onChange={(e) => setDraft(e.target.value)} />
-            </> : <pre className="whitespace-pre-wrap break-words font-sans text-[15px] leading-8">{md}</pre>}
+            </> : <MiniMarkdown text={md} />}
           </Card>
         </div>
       )}

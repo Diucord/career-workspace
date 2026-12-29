@@ -2,17 +2,17 @@
 
 @theme {
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, "Segoe UI", sans-serif;
-  --color-brand: #3182f6;
-  --color-brand-dark: #1b64da;
-  --color-brand-soft: #e8f3ff;
-  --color-ink: #191f28;
+  --color-brand: #3366ff;
+  --color-brand-dark: #2650d9;
+  --color-brand-soft: #eef2ff;
+  --color-ink: #1b1c1d;
   --color-sub: #6b7684;
-  --color-line: #eceff3;
-  --color-bg: #f2f4f6;
+  --color-line: #e1e2e3;
+  --color-bg: #f5f6f8;
 }
 
 html { -webkit-font-smoothing: antialiased; letter-spacing: -0.01em; }
-body { background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); }
+body { background: #fff; color: var(--color-ink); font-family: var(--font-sans); }
 @media print {
   aside, header, .no-print { display: none !important; }
   html { -webkit-font-smoothing: antialiased; letter-spacing: -0.01em; }
