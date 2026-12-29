@@ -1,6 +1,6 @@
 {
  "last": {
-  "at": "2026-12-30T01:00:40+09:00",
+  "at": "2026-12-30T01:06:00+09:00",
   "jobs": {
    "amazon": {
     "count": 5,
@@ -23,19 +23,113 @@
     "ok": true
    }
   },
-  "mode": "jobs",
-  "seconds": 37.6,
-  "talent": {},
+  "mode": "all",
+  "seconds": 48.1,
+  "talent": {
+   "hanwha-aerospace": {
+    "ok": true
+   },
+   "hanwha-ocean": {
+    "ok": true
+   },
+   "hanwha-systems": {
+    "ok": true
+   },
+   "lig-da": {
+    "ok": true
+   },
+   "sk": {
+    "ok": true
+   }
+  },
   "totals": {
    "changed": 0,
    "closed": 0,
    "kr": 20,
-   "new": 516,
+   "new": 0,
    "open": 516
   },
-  "watch": {}
+  "watch": {
+   "hanwha-aerospace": {
+    "ok": true
+   },
+   "hanwha-ocean": {
+    "ok": true
+   },
+   "hanwha-systems": {
+    "ok": true
+   },
+   "lig-da": {
+    "ok": true
+   }
+  }
  },
  "runs": [
+  {
+   "at": "2026-12-30T01:06:00+09:00",
+   "jobs": {
+    "amazon": {
+     "count": 5,
+     "ok": true
+    },
+    "anduril": {
+     "count": 135,
+     "ok": true
+    },
+    "anthropic": {
+     "count": 109,
+     "ok": true
+    },
+    "openai": {
+     "count": 191,
+     "ok": true
+    },
+    "palantir": {
+     "count": 76,
+     "ok": true
+    }
+   },
+   "mode": "all",
+   "seconds": 48.1,
+   "talent": {
+    "hanwha-aerospace": {
+     "ok": true
+    },
+    "hanwha-ocean": {
+     "ok": true
+    },
+    "hanwha-systems": {
+     "ok": true
+    },
+    "lig-da": {
+     "ok": true
+    },
+    "sk": {
+     "ok": true
+    }
+   },
+   "totals": {
+    "changed": 0,
+    "closed": 0,
+    "kr": 20,
+    "new": 0,
+    "open": 516
+   },
+   "watch": {
+    "hanwha-aerospace": {
+     "ok": true
+    },
+    "hanwha-ocean": {
+     "ok": true
+    },
+    "hanwha-systems": {
+     "ok": true
+    },
+    "lig-da": {
+     "ok": true
+    }
+   }
+  },
   {
    "at": "2026-12-30T01:00:40+09:00",
    "jobs": {
