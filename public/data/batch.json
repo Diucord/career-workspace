@@ -1,113 +1,73 @@
 {
  "last": {
-  "at": "2026-12-30T01:11:31+09:00",
-  "jobs": {
-   "airbnb": {
-    "count": 18,
+  "at": "2026-12-30T01:49:50+09:00",
+  "jobs": {},
+  "mode": "talent",
+  "seconds": 7.6,
+  "talent": {
+   "hanwha-aerospace": {
     "ok": true
    },
-   "amazon": {
-    "count": 5,
+   "hanwha-ocean": {
     "ok": true
    },
-   "anduril": {
-    "count": 135,
+   "hanwha-systems": {
     "ok": true
    },
-   "anthropic": {
-    "count": 109,
+   "kai": {
     "ok": true
    },
-   "cohere": {
-    "count": 25,
+   "lig-da": {
     "ok": true
    },
-   "daangn": {
-    "count": 18,
-    "ok": true
-   },
-   "databricks": {
-    "count": 104,
-    "ok": true
-   },
-   "datadog": {
-    "count": 16,
-    "ok": true
-   },
-   "elastic": {
-    "count": 14,
-    "ok": true
-   },
-   "elevenlabs": {
-    "count": 6,
-    "ok": true
-   },
-   "figma": {
-    "count": 17,
-    "ok": true
-   },
-   "furiosaai": {
-    "count": 17,
-    "ok": true
-   },
-   "gitlab": {
-    "count": 17,
-    "ok": true
-   },
-   "harvey": {
-    "count": 14,
-    "ok": true
-   },
-   "krafton": {
-    "count": 0,
-    "ok": true
-   },
-   "moloco": {
-    "count": 9,
-    "ok": true
-   },
-   "mongodb": {
-    "count": 19,
-    "ok": true
-   },
-   "notion": {
-    "count": 14,
-    "ok": true
-   },
-   "openai": {
-    "count": 191,
-    "ok": true
-   },
-   "palantir": {
-    "count": 76,
-    "ok": true
-   },
-   "sendbird": {
-    "count": 2,
-    "ok": true
-   },
-   "sierra": {
-    "count": 74,
-    "ok": true
-   },
-   "snowflake": {
-    "count": 47,
+   "sk": {
     "ok": true
    }
   },
-  "mode": "jobs",
-  "seconds": 80.5,
-  "talent": {},
   "totals": {
    "changed": 0,
    "closed": 0,
    "kr": 73,
-   "new": 431,
+   "new": 0,
    "open": 947
   },
   "watch": {}
  },
  "runs": [
+  {
+   "at": "2026-12-30T01:49:50+09:00",
+   "jobs": {},
+   "mode": "talent",
+   "seconds": 7.6,
+   "talent": {
+    "hanwha-aerospace": {
+     "ok": true
+    },
+    "hanwha-ocean": {
+     "ok": true
+    },
+    "hanwha-systems": {
+     "ok": true
+    },
+    "kai": {
+     "ok": true
+    },
+    "lig-da": {
+     "ok": true
+    },
+    "sk": {
+     "ok": true
+    }
+   },
+   "totals": {
+    "changed": 0,
+    "closed": 0,
+    "kr": 73,
+    "new": 0,
+    "open": 947
+   },
+   "watch": {}
+  },
   {
    "at": "2026-12-30T01:11:31+09:00",
    "jobs": {

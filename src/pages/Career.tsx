@@ -3,6 +3,7 @@ import { PageHeader, Tabs, Badge, Card } from '../components/ui'
 import { CollectionManager } from '../components/CollectionManager'
 import { EntityForm, type FieldSpec } from '../components/EntityForm'
 import { useCollection, useDoc } from '../lib/store'
+import { assembleOneLine, checkOneLine } from '../lib/skills/oneLine'
 import type { Education, Employment, Extra, Profile, Project } from '../lib/types'
 
 const TABS = ['기본정보', '재직', '프로젝트', '학력', '수상·자격·교육'] as const
@@ -41,6 +42,10 @@ export default function Career() {
     { key: 'role', label: '역할·직책', placeholder: '예: 백엔드 설계·구현 리드' },
     { key: 'start', label: '시작', type: 'month' }, { key: 'end', label: '종료', type: 'month' },
     { key: 'techStack', label: '기술 스택', type: 'tags' },
+    { key: 'oneDomain', label: '① 도메인 — 어떤 일을 하는 회사인가', hint: '회사 이름이 아니라 하는 일. 예: 소상공인이 매장 예약을 관리하는 앱을 만드는 회사', wide: true },
+    { key: 'oneWhat', label: '② 한 일 — 어떤 프로젝트를 했나', hint: '사내 프로젝트명 말고 무엇을 만들거나 바꿨는지. 예: 예약 알림을 자동으로 보내는 기능을 만들어', wide: true },
+    { key: 'oneResult', label: '③ 성과 — 무엇이 좋아졌나', hint: '전후 변화. 실제로 측정한 값만 쓰세요. 예: 노쇼가 줄었다', wide: true },
+    { key: 'oneLine', label: '완성한 한 줄', hint: '위 세 칸을 이어 자연스럽게 다듬어 쓰세요. 비워 두면 세 칸을 이어 붙여 보여 줍니다.', type: 'textarea', rows: 2 },
     { key: 'summary', label: '프로젝트 개요', type: 'textarea' },
     { key: 'contribution', label: '담당 역할 및 기여 범위 (개인 기여 기준)', type: 'textarea' },
     { key: 'problem', label: '기술적 문제', type: 'textarea' },
@@ -68,11 +73,21 @@ export default function Career() {
       )}
       {tab === '프로젝트' && (
         <CollectionManager<Project> storeKey="projects" label="프로젝트" fields={projFields}
-          blank={{ name: '', company: '', start: '', end: '', role: '', techStack: [], summary: '', contribution: '', problem: '', solution: '', achievements: '', lesson: '', evidence: '', isPublic: true }}
+          blank={{ name: '', company: '', start: '', end: '', role: '', techStack: [], summary: '', contribution: '', problem: '', solution: '', achievements: '', lesson: '', evidence: '', isPublic: true, oneDomain: '', oneWhat: '', oneResult: '', oneLine: '' }}
           sort={(a, b) => (b.start || '').localeCompare(a.start || '')}
           render={(p) => (<>
             <div className="flex flex-wrap items-center gap-2"><b>{p.name}</b>{!p.isPublic && <Badge tone="amber">비공개</Badge>}</div>
             <div className="text-xs text-sub">{[p.company, p.role, period(p.start, p.end)].filter(Boolean).join(' · ')}</div>
+            {(() => {
+              const line = p.oneLine?.trim() || (p.oneDomain || p.oneWhat || p.oneResult ? assembleOneLine({ domain: p.oneDomain, what: p.oneWhat, result: p.oneResult }) : '')
+              if (!line) return <p className="mt-2 text-xs text-[#98a2b3]">한 줄 요약이 아직 없어요. 수정에서 ①②③ 칸을 채워 보세요.</p>
+              const issues = checkOneLine(line, { domain: p.oneDomain })
+              return (<div className="mt-3 rounded-xl bg-brand-soft/60 px-4 py-3">
+                <div className="text-sm font-semibold text-ink">{line}</div>
+                {issues.length === 0 ? <div className="mt-1 text-xs text-emerald-700">한 줄 검사: 걸리는 곳 없음</div>
+                  : <ul className="mt-1.5 space-y-0.5 text-xs text-amber-700">{issues.map((i) => <li key={i.message}>· {i.message}</li>)}</ul>}
+              </div>)
+            })()}
             {p.techStack.length > 0 && <div className="mt-2 flex flex-wrap gap-1">{p.techStack.map((t) => <Badge key={t} tone="blue">{t}</Badge>)}</div>}
             {p.summary && <p className="mt-2 text-sm text-sub line-clamp-2">{p.summary}</p>}
           </>)} />

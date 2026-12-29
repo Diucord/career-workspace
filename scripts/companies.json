@@ -1,5 +1,117 @@
 [
  {
+  "id": "kai",
+  "name": "한국항공우주산업 (KAI)",
+  "tags": [
+   "방산",
+   "대기업"
+  ],
+  "homepage": "https://www.koreaaero.com/",
+  "careersUrl": "https://koreaaero.recruiter.co.kr/",
+  "applyUrl": "https://koreaaero.recruiter.co.kr/",
+  "talentUrl": "https://www.koreaaero.com/KO/Recruit/TypeOfTalent.aspx",
+  "watchUrl": "",
+  "jobSource": null,
+  "priority": 1,
+  "note": "1순위 관심 기업. 채용 사이트(recruiter.co.kr)는 자동 접속을 차단해 링크만 제공하고, 인재상은 공식 사이트에서 수집합니다."
+ },
+ {
+  "id": "add",
+  "name": "국방과학연구소 (ADD)",
+  "tags": [
+   "방산",
+   "공공·연구기관"
+  ],
+  "homepage": "https://www.add.re.kr/",
+  "careersUrl": "https://add.applyin.co.kr",
+  "applyUrl": "https://add.applyin.co.kr",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": null,
+  "priority": 2,
+  "note": "공공·연구기관. 채용은 공식 채용 사이트로 연결됩니다. 인재상 페이지 URL은 아직 확인하지 못했습니다."
+ },
+ {
+  "id": "dtaq",
+  "name": "국방기술품질원 (DTaQ)",
+  "tags": [
+   "방산",
+   "공공·연구기관"
+  ],
+  "homepage": "https://www.dtaq.re.kr/",
+  "careersUrl": "",
+  "applyUrl": "",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": null,
+  "priority": 2,
+  "note": "공공기관 채용 공고는 ALIO(job.alio.go.kr)에도 게시됩니다. 채용 URL은 아직 확인하지 못했습니다."
+ },
+ {
+  "id": "krit",
+  "name": "국방기술진흥연구소 (KRIT)",
+  "tags": [
+   "방산",
+   "공공·연구기관"
+  ],
+  "homepage": "https://www.krit.re.kr/",
+  "careersUrl": "",
+  "applyUrl": "",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": null,
+  "priority": 2,
+  "note": "채용 URL은 아직 확인하지 못했습니다. 공식 사이트에서 직접 확인하세요."
+ },
+ {
+  "id": "kida",
+  "name": "한국국방연구원 (KIDA)",
+  "tags": [
+   "방산",
+   "공공·연구기관"
+  ],
+  "homepage": "https://www.kida.re.kr/",
+  "careersUrl": "",
+  "applyUrl": "",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": null,
+  "priority": 2,
+  "note": "채용 URL은 아직 확인하지 못했습니다. 공식 사이트에서 직접 확인하세요."
+ },
+ {
+  "id": "dapa",
+  "name": "방위사업청 (DAPA)",
+  "tags": [
+   "방산",
+   "공공·연구기관"
+  ],
+  "homepage": "https://www.dapa.go.kr/",
+  "careersUrl": "",
+  "applyUrl": "",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": null,
+  "priority": 2,
+  "note": "공무원 채용은 나라일터·국가공무원 채용 절차를 따릅니다."
+ },
+ {
+  "id": "kari",
+  "name": "한국항공우주연구원 (KARI)",
+  "tags": [
+   "방산",
+   "공공·연구기관"
+  ],
+  "homepage": "https://www.kari.re.kr/",
+  "careersUrl": "",
+  "applyUrl": "",
+  "talentUrl": "",
+  "watchUrl": "",
+  "jobSource": null,
+  "priority": 2,
+  "note": "확인 시점에 사이트가 오류(HTTP 500)를 반환했습니다. 공식 사이트에서 직접 확인하세요."
+ },
+ {
   "id": "hanwha-aerospace",
   "name": "한화에어로스페이스",
   "tags": [
@@ -11,7 +123,8 @@
   "applyUrl": "https://www.hanwhain.com/",
   "talentUrl": "https://www.hanwhaaerospace.com/kor/careers/talent.do",
   "watchUrl": "https://www.hanwhaaerospace.com/kor/careers/recruit.do",
-  "jobSource": null
+  "jobSource": null,
+  "priority": 3
  },
  {
   "id": "hanwha-systems",
@@ -25,7 +138,8 @@
   "applyUrl": "https://www.hanwhain.com/",
   "talentUrl": "https://www.hanwhasystems.com/kr/recruit/recruit1.do",
   "watchUrl": "https://www.hanwhasystems.com/kr/recruit/recruit3.do",
-  "jobSource": null
+  "jobSource": null,
+  "priority": 3
  },
  {
   "id": "lig-da",
@@ -39,7 +153,8 @@
   "applyUrl": "https://ligdna.recruiter.co.kr/career/story",
   "talentUrl": "https://www.ligdefenseaerospace.com/people/talent.do",
   "watchUrl": "https://www.ligdefenseaerospace.com/people/jobs.do",
-  "jobSource": null
+  "jobSource": null,
+  "priority": 3
  },
  {
   "id": "hanwha-ocean",
@@ -53,21 +168,8 @@
   "applyUrl": "https://recruit-hanwhaocean.com",
   "talentUrl": "https://www.hanwhaocean.com/careers/tal/",
   "watchUrl": "https://www.hanwhaocean.com/careers/ri/",
-  "jobSource": null
- },
- {
-  "id": "kai",
-  "name": "한국항공우주산업 (KAI)",
-  "tags": [
-   "방산",
-   "대기업"
-  ],
-  "homepage": "https://www.koreaaero.com/",
-  "careersUrl": "",
-  "applyUrl": "",
-  "talentUrl": "",
-  "watchUrl": "",
-  "jobSource": null
+  "jobSource": null,
+  "priority": 3
  },
  {
   "id": "hyundai-rotem",
@@ -81,21 +183,8 @@
   "applyUrl": "",
   "talentUrl": "",
   "watchUrl": "",
-  "jobSource": null
- },
- {
-  "id": "add",
-  "name": "국방과학연구소 (ADD)",
-  "tags": [
-   "방산",
-   "공공·연구기관"
-  ],
-  "homepage": "https://www.add.re.kr/",
-  "careersUrl": "",
-  "applyUrl": "",
-  "talentUrl": "",
-  "watchUrl": "",
-  "jobSource": null
+  "jobSource": null,
+  "priority": 3
  },
  {
   "id": "anduril",
@@ -112,7 +201,8 @@
   "jobSource": {
    "type": "greenhouse",
    "board": "andurilindustries"
-  }
+  },
+  "priority": 3
  },
  {
   "id": "palantir",
@@ -129,7 +219,8 @@
   "jobSource": {
    "type": "lever",
    "board": "palantir"
-  }
+  },
+  "priority": 3
  },
  {
   "id": "samsung",
@@ -142,7 +233,8 @@
   "applyUrl": "https://www.samsungcareers.com/",
   "talentUrl": "",
   "watchUrl": "",
-  "jobSource": null
+  "jobSource": null,
+  "priority": 9
  },
  {
   "id": "sk",
@@ -155,7 +247,8 @@
   "applyUrl": "https://www.skcareers.com/",
   "talentUrl": "https://www.sk.co.kr/ko/careers/person.jsp",
   "watchUrl": "",
-  "jobSource": null
+  "jobSource": null,
+  "priority": 9
  },
  {
   "id": "lg",
@@ -168,7 +261,8 @@
   "applyUrl": "http://careers.lg.com",
   "talentUrl": "",
   "watchUrl": "",
-  "jobSource": null
+  "jobSource": null,
+  "priority": 9
  },
  {
   "id": "hyundai-motor",
@@ -181,7 +275,8 @@
   "applyUrl": "https://talent.hyundai.com/",
   "talentUrl": "",
   "watchUrl": "",
-  "jobSource": null
+  "jobSource": null,
+  "priority": 9
  },
  {
   "id": "naver",
@@ -195,7 +290,8 @@
   "talentUrl": "",
   "watchUrl": "",
   "jobSource": null,
-  "note": "공고 목록이 접근 권한 검증(CSRF)을 요구해 자동 수집하지 않습니다."
+  "note": "공고 목록이 접근 권한 검증(CSRF)을 요구해 자동 수집하지 않습니다.",
+  "priority": 9
  },
  {
   "id": "kakao",
@@ -208,7 +304,8 @@
   "applyUrl": "https://careers.kakao.com/",
   "talentUrl": "",
   "watchUrl": "",
-  "jobSource": null
+  "jobSource": null,
+  "priority": 9
  },
  {
   "id": "kt",
@@ -221,7 +318,8 @@
   "applyUrl": "https://recruit.kt.com/",
   "talentUrl": "",
   "watchUrl": "",
-  "jobSource": null
+  "jobSource": null,
+  "priority": 9
  },
  {
   "id": "coupang",
@@ -234,7 +332,8 @@
   "applyUrl": "https://www.coupang.jobs/kr/",
   "talentUrl": "",
   "watchUrl": "",
-  "jobSource": null
+  "jobSource": null,
+  "priority": 9
  },
  {
   "id": "anthropic",
@@ -250,7 +349,8 @@
   "jobSource": {
    "type": "greenhouse",
    "board": "anthropic"
-  }
+  },
+  "priority": 9
  },
  {
   "id": "openai",
@@ -266,7 +366,8 @@
   "jobSource": {
    "type": "ashby",
    "board": "openai"
-  }
+  },
+  "priority": 9
  },
  {
   "id": "amazon",
@@ -283,7 +384,8 @@
   "jobSource": {
    "type": "amazon",
    "country": "KOR"
-  }
+  },
+  "priority": 9
  },
  {
   "id": "daangn",
@@ -299,7 +401,8 @@
   "jobSource": {
    "type": "greenhouse",
    "board": "daangn"
-  }
+  },
+  "priority": 9
  },
  {
   "id": "furiosaai",
@@ -315,7 +418,8 @@
   "jobSource": {
    "type": "greenhouse",
    "board": "furiosaai"
-  }
+  },
+  "priority": 9
  },
  {
   "id": "moloco",
@@ -332,7 +436,8 @@
   "jobSource": {
    "type": "greenhouse",
    "board": "moloco"
-  }
+  },
+  "priority": 9
  },
  {
   "id": "krafton",
@@ -348,7 +453,8 @@
   "jobSource": {
    "type": "greenhouse",
    "board": "krafton"
-  }
+  },
+  "priority": 9
  },
  {
   "id": "sendbird",
@@ -365,7 +471,8 @@
   "jobSource": {
    "type": "greenhouse",
    "board": "sendbird"
-  }
+  },
+  "priority": 9
  },
  {
   "id": "databricks",
@@ -381,7 +488,8 @@
   "jobSource": {
    "type": "greenhouse",
    "board": "databricks"
-  }
+  },
+  "priority": 9
  },
  {
   "id": "datadog",
@@ -397,7 +505,8 @@
   "jobSource": {
    "type": "greenhouse",
    "board": "datadog"
-  }
+  },
+  "priority": 9
  },
  {
   "id": "snowflake",
@@ -413,7 +522,8 @@
   "jobSource": {
    "type": "ashby",
    "board": "snowflake"
-  }
+  },
+  "priority": 9
  },
  {
   "id": "notion",
@@ -429,7 +539,8 @@
   "jobSource": {
    "type": "ashby",
    "board": "notion"
-  }
+  },
+  "priority": 9
  },
  {
   "id": "figma",
@@ -445,7 +556,8 @@
   "jobSource": {
    "type": "greenhouse",
    "board": "figma"
-  }
+  },
+  "priority": 9
  },
  {
   "id": "gitlab",
@@ -461,7 +573,8 @@
   "jobSource": {
    "type": "greenhouse",
    "board": "gitlab"
-  }
+  },
+  "priority": 9
  },
  {
   "id": "mongodb",
@@ -477,7 +590,8 @@
   "jobSource": {
    "type": "greenhouse",
    "board": "mongodb"
-  }
+  },
+  "priority": 9
  },
  {
   "id": "elastic",
@@ -493,7 +607,8 @@
   "jobSource": {
    "type": "greenhouse",
    "board": "elastic"
-  }
+  },
+  "priority": 9
  },
  {
   "id": "cohere",
@@ -509,7 +624,8 @@
   "jobSource": {
    "type": "ashby",
    "board": "cohere"
-  }
+  },
+  "priority": 9
  },
  {
   "id": "harvey",
@@ -525,7 +641,8 @@
   "jobSource": {
    "type": "ashby",
    "board": "harvey"
-  }
+  },
+  "priority": 9
  },
  {
   "id": "sierra",
@@ -541,7 +658,8 @@
   "jobSource": {
    "type": "ashby",
    "board": "sierra"
-  }
+  },
+  "priority": 9
  },
  {
   "id": "elevenlabs",
@@ -557,7 +675,8 @@
   "jobSource": {
    "type": "ashby",
    "board": "elevenlabs"
-  }
+  },
+  "priority": 9
  },
  {
   "id": "airbnb",
@@ -573,6 +692,7 @@
   "jobSource": {
    "type": "greenhouse",
    "board": "airbnb"
-  }
+  },
+  "priority": 9
  }
 ]

@@ -6,6 +6,7 @@ import { checkStructure } from '../lib/skills/structure'
 import { MiniMarkdown } from '../components/MiniMarkdown'
 import { useCollection, useDoc } from '../lib/store'
 import type { DocItem, Education, Employment, Extra, Profile, Project } from '../lib/types'
+import { SectionTitle } from '../components/SectionTitle'
 
 const STATUSES = ['초안', '검토 중', '보완 필요', '최종 검토 완료', '제출 완료']
 const per = (s: string, e: string, cur?: boolean) => `${s || '?'} ~ ${cur ? '현재' : e || '?'}`
@@ -124,7 +125,7 @@ export default function Documents({ kind }: { kind: 'resume' | 'career-desc' }) 
           </Card>
         </div>
       )}
-      <h2 className="no-print mb-3 mt-8 text-lg font-bold">저장된 {label}</h2>
+      <SectionTitle className="no-print mt-12">저장된 {label}</SectionTitle>
       <div className="no-print space-y-2">
         {mine.length === 0 ? <Empty>저장된 문서가 없습니다.</Empty> : mine.map((d) => {
           const locked = d.status === '제출 완료'

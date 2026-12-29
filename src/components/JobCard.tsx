@@ -4,9 +4,9 @@ import { Badge } from './ui'
 const COLORS = ['#3366ff', '#00a86b', '#f59e0b', '#e5484d', '#7c5cfc', '#0ea5e9', '#14b8a6', '#ec4899']
 
 // 원티드 공고 카드 구성: 큰 썸네일 → 제목 → 회사 → 위치 → 태그
-export function JobCard({ company, title, meta, tags, matched = [], score, defense, isNew, changed, saved, href, onSave, onDetail }: {
+export function JobCard({ company, title, meta, tags, matched = [], score, defense, top, isNew, changed, saved, href, onSave, onDetail }: {
   company: string; title: string; meta: string; tags: string[]; matched?: string[]; score?: number | null
-  defense?: boolean; isNew?: boolean; changed?: boolean; saved?: boolean; href: string; onSave?: () => void; onDetail?: () => void
+  defense?: boolean; top?: boolean; isNew?: boolean; changed?: boolean; saved?: boolean; href: string; onSave?: () => void; onDetail?: () => void
 }) {
   const h = [...company].reduce((a, c) => a + c.charCodeAt(0), 0)
   const color = COLORS[h % COLORS.length]
@@ -17,7 +17,7 @@ export function JobCard({ company, title, meta, tags, matched = [], score, defen
           <span className="text-6xl font-black leading-none" style={{ color }}>{(company.trim()[0] ?? '?').toUpperCase()}</span>
           <span className="line-clamp-1 text-sm font-semibold" style={{ color }}>{company}</span>
         </a>
-        <div className="absolute left-3 top-3 flex gap-1">{defense && <Badge tone="red">방산</Badge>}{isNew && <Badge tone="blue">NEW</Badge>}{changed && <Badge tone="amber">변경</Badge>}</div>
+        <div className="absolute left-3 top-3 flex gap-1">{top && <Badge tone="blue">1순위</Badge>}{defense && <Badge tone="red">방산</Badge>}{isNew && <Badge tone="blue">NEW</Badge>}{changed && <Badge tone="amber">변경</Badge>}</div>
         {onSave && (
           <button aria-label="저장" onClick={onSave} className="absolute right-3 top-3 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/90 shadow-sm hover:bg-white">
             <Bookmark size={18} className={saved ? 'fill-brand text-brand' : 'text-[#667085]'} />

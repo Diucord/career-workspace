@@ -29,12 +29,12 @@ export default function Applications() {
   }
 
   const Card1 = (a: Application) => (
-    <div key={a.id} className="rounded-xl border border-line bg-white p-3 text-sm">
+    <div key={a.id} className="rounded-2xl border border-line bg-white p-4 text-sm">
       <div className="text-xs text-sub">{a.company}</div>
       <div className="font-medium leading-snug">{a.title}</div>
       {a.nextDate && <div className="mt-1 text-xs text-brand">{a.nextDate} {a.nextNote}</div>}
       <div className="mt-2 flex items-center gap-1">
-        <select className="min-w-0 flex-1 rounded-md border border-line px-1 py-1 text-xs" value={a.stage} onChange={(e) => move(a, e.target.value)}>
+        <select className="min-w-0 flex-1 rounded-lg border border-line bg-white px-2 py-1.5 text-xs" value={a.stage} onChange={(e) => move(a, e.target.value)}>
           {STAGES.map((s) => <option key={s}>{s}</option>)}
         </select>
         <button className="cursor-pointer p-1 text-sub hover:text-ink" aria-label="수정" onClick={() => setEditing(a)}><Pencil size={13} /></button>
@@ -50,13 +50,13 @@ export default function Applications() {
       <Tabs tabs={['칸반', '테이블'] as const} value={view} onChange={setView} />
       {items.length === 0 ? <Empty>지원 건이 없습니다. 채용 공고에서 "지원 관리"를 누르거나 직접 추가하세요.</Empty>
         : view === '칸반' ? (
-          <div className="flex gap-3 overflow-x-auto pb-3">
+          <div className="flex gap-4 overflow-x-auto pb-3">
             {STAGES.map((s) => {
               const col = items.filter((a) => a.stage === s)
               return (
-                <div key={s} className="w-56 shrink-0 rounded-2xl bg-white/60 p-2">
-                  <div className="mb-2 flex items-center justify-between px-1 text-sm font-semibold">{s}<Badge tone={TONE[s] ?? 'blue'}>{col.length}</Badge></div>
-                  <div className="space-y-2">{col.map(Card1)}</div>
+                <div key={s} className="min-h-40 w-64 shrink-0 rounded-2xl bg-bg p-3">
+                  <div className="mb-3 flex items-center justify-between px-1 text-sm font-bold">{s}<Badge tone={TONE[s] ?? 'blue'}>{col.length}</Badge></div>
+                  <div className="space-y-3">{col.map(Card1)}</div>
                 </div>
               )
             })}

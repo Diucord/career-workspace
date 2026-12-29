@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { PageHeader, Card, Empty, Modal, today } from '../components/ui'
 import { JobCard } from '../components/JobCard'
-import { usePublicData } from '../lib/publicData'
+import { usePublicData, prioMap } from '../lib/publicData'
 import { useCollection } from '../lib/store'
 import { techMatch } from '../lib/match'
 import type { Job, Project } from '../lib/types'
@@ -19,12 +19,13 @@ export default function Collected() {
   const [q, setQ] = useState('')
   const [open, setOpen] = useState<string | null>(null)
 
+  const pr = useMemo(() => prioMap(data?.companies), [data])
   const defense = useMemo(() => new Set(data?.companies.filter((c) => c.tags.includes('방산')).map((c) => c.id)), [data])
   const list = useMemo(() => (data?.jobs ?? []).filter((j) => j.status === 'open' && (!krOnly || j.kr) && (!defenseOnly || defense.has(j.companyId))
       && (!company || j.companyId === company) && `${j.title} ${j.company} ${j.techStack.join(' ')}`.toLowerCase().includes(q.toLowerCase()))
     .map((j) => ({ j, m: techMatch(j, projects) }))
-    // 방산 우선 → 기술 일치율 → 최신
-    .sort((a, b) => Number(defense.has(b.j.companyId)) - Number(defense.has(a.j.companyId)) || (b.m.score ?? -1) - (a.m.score ?? -1) || b.j.firstSeen.localeCompare(a.j.firstSeen)), [data, krOnly, defenseOnly, company, q, projects, defense])
+    // 관심 순위(KAI→공공 방산→방산) → 기술 일치율 → 최신
+    .sort((a, b) => (pr.get(a.j.companyId) ?? 9) - (pr.get(b.j.companyId) ?? 9) || (b.m.score ?? -1) - (a.m.score ?? -1) || b.j.firstSeen.localeCompare(a.j.firstSeen)), [data, krOnly, defenseOnly, company, q, projects, defense, pr])
 
   if (!data) return <p className="text-sub">불러오는 중…</p>
   const last = data.batch.last
@@ -49,7 +50,7 @@ export default function Collected() {
             const has = myJobs.items.some((x) => x.url === j.url)
             return (
               <JobCard key={j.id} company={j.company} title={j.title} href={j.url} meta={`${j.location} · 수집 ${j.firstSeen}`}
-                tags={j.techStack} matched={m.matched} score={projects.length > 0 ? m.score : null} defense={defense.has(j.companyId)}
+                tags={j.techStack} matched={m.matched} score={projects.length > 0 ? m.score : null} defense={defense.has(j.companyId)} top={pr.get(j.companyId) === 1}
                 isNew={daysAgo(j.firstSeen) <= 3} changed={!!j.updatedAt && daysAgo(j.updatedAt) <= 7} saved={has}
                 onDetail={() => setOpen(j.id)}
                 onSave={() => { if (!has) myJobs.add({ company: j.company, title: j.title, url: j.url, postedAt: j.postedAt || j.firstSeen, deadline: '', alwaysOpen: true, experience: '', location: j.location, employType: '', duties: j.description, required: '', preferred: '', techStack: j.techStack, stages: '', saved: true, excluded: false, checkedAt: today(), notes: '자동 수집 공고' }) }} />)

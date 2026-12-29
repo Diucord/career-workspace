@@ -5,7 +5,7 @@ import { Badge, Btn, CompanyThumb, dday, today } from '../components/ui'
 import { JobCard } from '../components/JobCard'
 import { useCollection, useDoc } from '../lib/store'
 import { techMatch } from '../lib/match'
-import { usePublicData } from '../lib/publicData'
+import { usePublicData, prioMap } from '../lib/publicData'
 import { SELF_QA } from '../lib/seed'
 import { STAGES, type Application, type DocItem, type Resume, type Employment, type InterviewQ, type Job, type Profile, type Project, type Task } from '../lib/types'
 
@@ -39,9 +39,10 @@ export default function Dashboard() {
 
   const pub = usePublicData()
   const defenseIds = new Set(pub?.companies.filter((c) => c.tags.includes('방산')).map((c) => c.id))
+  const pr = prioMap(pub?.companies)
   const collected = (pub?.jobs ?? []).filter((j) => j.status === 'open' && j.kr)
     .map((j) => ({ j, m: techMatch(j, projects) }))
-    .sort((a, b) => Number(defenseIds.has(b.j.companyId)) - Number(defenseIds.has(a.j.companyId)) || (b.m.score ?? -1) - (a.m.score ?? -1) || b.j.firstSeen.localeCompare(a.j.firstSeen)).slice(0, 6)
+    .sort((a, b) => (pr.get(a.j.companyId) ?? 9) - (pr.get(b.j.companyId) ?? 9) || (b.m.score ?? -1) - (a.m.score ?? -1) || b.j.firstSeen.localeCompare(a.j.firstSeen)).slice(0, 6)
   const isOpen = (j: Job) => j.alwaysOpen || !j.deadline || (dday(j.deadline) ?? 0) >= 0
   const open = jobs.filter(isOpen)
   const recommended = open.filter((j) => !j.excluded && !apps.some((a) => a.jobId === j.id))
@@ -118,7 +119,7 @@ export default function Dashboard() {
           <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {collected.map(({ j, m }) => (
               <JobCard key={j.id} company={j.company} title={j.title} href={j.url} meta={`${j.location} · 수집 ${j.firstSeen}`} tags={j.techStack} matched={m.matched}
-                score={projects.length > 0 ? m.score : null} defense={defenseIds.has(j.companyId)} />))}
+                score={projects.length > 0 ? m.score : null} defense={defenseIds.has(j.companyId)} top={pr.get(j.companyId) === 1} />))}
           </div>)}
       </Section>
 

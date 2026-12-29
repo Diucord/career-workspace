@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Trash2 } from 'lucide-react'
+import { SectionTitle } from '../components/SectionTitle'
 import { PageHeader, Card, Badge, Btn, Empty, inputCls, today, dday } from '../components/ui'
 import { useCollection } from '../lib/store'
 import type { Application, Job, Task } from '../lib/types'
@@ -17,21 +18,21 @@ export default function Tasks() {
 
   return (
     <div>
-      <PageHeader title="일정 및 할 일" />
-      <Card className="mb-4">
+      <PageHeader title="일정 및 할 일" desc="공고 마감과 전형 일정은 자동으로 모이고, 할 일은 직접 추가합니다." />
+      <Card className="mb-10">
         <form className="flex flex-wrap gap-2" onSubmit={(e) => { e.preventDefault(); if (title.trim()) { add({ title: title.trim(), due, done: false }); setTitle(''); setDue('') } }}>
           <input className={inputCls + ' !w-auto flex-1'} placeholder="할 일" value={title} onChange={(e) => setTitle(e.target.value)} />
           <input type="date" className={inputCls + ' !w-40'} value={due} onChange={(e) => setDue(e.target.value)} />
           <Btn kind="primary" type="submit">추가</Btn>
         </form>
       </Card>
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid gap-10 md:grid-cols-2">
         <div>
-          <h2 className="mb-2 font-bold">할 일</h2>
+          <SectionTitle>할 일</SectionTitle>
           {items.length === 0 ? <Empty>할 일이 없습니다.</Empty> : (
-            <div className="space-y-2">
+            <div className="space-y-3">
               {[...items].sort((a, b) => Number(a.done) - Number(b.done) || (a.due || '9').localeCompare(b.due || '9')).map((t) => (
-                <Card key={t.id} className="!py-3">
+                <Card key={t.id} className="!py-4">
                   <div className="flex items-center gap-3">
                     <input type="checkbox" checked={t.done} onChange={(e) => update(t.id, { done: e.target.checked })} />
                     <span className={`flex-1 text-sm ${t.done ? 'text-sub line-through' : ''}`}>{t.title}</span>
@@ -44,9 +45,9 @@ export default function Tasks() {
           )}
         </div>
         <div>
-          <h2 className="mb-2 font-bold">다가오는 일정 (공고 마감·전형)</h2>
+          <SectionTitle>다가오는 일정</SectionTitle>
           {events.length === 0 ? <Empty>예정된 일정이 없습니다.</Empty> : (
-            <div className="space-y-2">{events.map((e, i) => <Card key={i} className="!py-3 text-sm"><b className="mr-2">{e.date}</b>{e.text}</Card>)}</div>
+            <div className="space-y-3">{events.map((e, i) => <Card key={i} className="!py-4 text-sm"><b className="mr-2">{e.date}</b>{e.text}</Card>)}</div>
           )}
         </div>
       </div>

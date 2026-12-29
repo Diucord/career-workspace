@@ -27,6 +27,7 @@ export function toMarkdown(v: ResumeView): string {
   if (v.summary.trim()) L.push('', v.summary.trim())
   const proj = (p: Project) => {
     L.push('', `- **${p.name}** (${per(p.start, p.end)}${p.role ? ', ' + p.role : ''})`)
+    if (p.oneLine?.trim()) L.push(`  - ${p.oneLine.trim()}`)
     if (p.summary) L.push(`  - ${p.summary.replace(/\n+/g, ' ')}`)
     if (p.contribution) L.push(`  - 담당: ${p.contribution.replace(/\n+/g, ' ')}`)
     if (p.achievements) L.push(`  - 성과: ${p.achievements.replace(/\n+/g, ' ')}`)

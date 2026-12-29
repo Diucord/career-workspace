@@ -4,7 +4,7 @@ import { Btn, inputCls } from './ui'
 export type FieldSpec = {
   key: string; label: string; required?: boolean; placeholder?: string; wide?: boolean
   type?: 'text' | 'date' | 'month' | 'number' | 'textarea' | 'tags' | 'select' | 'checkbox' | 'url'
-  options?: string[]; rows?: number
+  options?: string[]; rows?: number; hint?: string
 }
 
 type Rec = Record<string, unknown>
@@ -36,6 +36,7 @@ export function EntityForm({ fields, initial, onSubmit, onCancel, submitLabel = 
         return (
           <label key={f.key} className={`block text-sm ${wide ? 'col-span-2' : 'col-span-2 sm:col-span-1'}`}>
             {t !== 'checkbox' && <span className="mb-1.5 block text-[13px] font-semibold text-sub">{f.label}{f.required && <b className="text-brand"> *</b>}</span>}
+            {f.hint && t !== 'checkbox' && <span className="-mt-0.5 mb-1.5 block text-xs leading-relaxed text-[#98a2b3]">{f.hint}</span>}
             {t === 'textarea' ? (
               <textarea className={inputCls} rows={f.rows ?? 3} required={f.required} placeholder={f.placeholder}
                 value={(v[f.key] as string) ?? ''} onChange={(e) => set(f.key, e.target.value)} />

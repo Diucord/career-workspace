@@ -1,4 +1,4 @@
-import { RESUME_PROMPT, STRATEGY_PROMPT } from './prompts'
+import { RESUME_PROMPT, STRATEGY_PROMPT, REVIEW_PROMPT } from './prompts'
 export interface SkillDef {
   id: string; key: string; name: string; description: string
   kind: 'rule' | 'llm'; implemented: boolean; version: string; enabled: boolean; prompt: string
@@ -22,6 +22,8 @@ export const SKILL_SEEDS: Seed[] = [
   s('career_description_generator', '경력기술서 생성', '현재는 규칙 기반 구성(경력기술서 메뉴)', 'rule'),
   s('portfolio_generator', '포트폴리오 구성', '슬라이드 구성', 'llm'),
   s('cover_letter_generator', '자기소개서 생성', '문항별 답변 생성·첨삭', 'llm'),
+  s('interviewer_review', '면접관 이력서 검토', '지원 회사 면접관이 되어 이력서를 읽고 300자 의견(좋은 점·아쉬운 점·고치는 법)을 쓰게 하는 프롬프트. 공고·인재상·내 경험을 채워 외부 AI에 붙여 넣는 템플릿', 'llm', false, REVIEW_PROMPT),
+  s('one_line_checker', '프로젝트 한 줄 검사', '[어떤 일을 하는 회사]에서 [어떤 프로젝트]를 해서 [무엇이 좋아졌는지] 형태인지, 어려운 용어·빈 표현·성과 누락이 없는지 규칙으로 점검 (커리어 마스터 > 프로젝트)', 'rule', true),
   s('hr_reviewer', '채용담당자 관점 평가', '모의 서류 평가', 'llm'),
   s('engineering_reviewer', '현업 개발팀 관점 평가', '모의 서류 평가', 'llm'),
   s('technical_reviewer', '기술 면접관 관점 평가', '모의 서류 평가', 'llm'),

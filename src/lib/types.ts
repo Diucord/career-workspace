@@ -10,6 +10,7 @@ export interface Project extends Id {
   name: string; company: string; start: string; end: string; role: string
   techStack: string[]; summary: string; contribution: string
   problem: string; solution: string; achievements: string; lesson?: string; evidence: string; isPublic: boolean
+  oneDomain?: string; oneWhat?: string; oneResult?: string; oneLine?: string // 프로젝트 한 줄
 }
 export interface Education extends Id {
   school: string; major: string; degree: string; start: string; end: string
@@ -57,3 +58,11 @@ export const STAGES = [
   '코딩테스트', '과제 전형', '1차 면접', '2차 면접', '처우 협의', '최종 합격', '불합격', '지원 철회',
 ] as const
 export const APPLIED_STAGES: string[] = STAGES.slice(3) as unknown as string[]
+
+export type JdLevel = '' | '상' | '중' | '하'
+export interface JdRow extends Id {
+  upper: string; lower: string; req: string; skill: string; evidence: string; level: JdLevel
+}
+export interface JdAnalysis extends Id {
+  jobId: string; rows: JdRow[]; firstLine: string; updatedAt: string
+}

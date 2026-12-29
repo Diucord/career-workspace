@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Plus, Pencil, Trash2, Star, ExternalLink, Send } from 'lucide-react'
-import { PageHeader, Tabs, Card, Badge, Btn, Empty, Modal, dday, today } from '../components/ui'
+import { PageHeader, Tabs, Card, Badge, Btn, Empty, Modal, dday, today, searchCls } from '../components/ui'
 import { EntityForm, type FieldSpec } from '../components/EntityForm'
 import { useCollection } from '../lib/store'
 import { techMatch } from '../lib/match'
@@ -82,7 +82,7 @@ export default function Jobs() {
       <PageHeader title="채용 공고" desc="공고를 직접 등록하거나, 원티드·사람인 등에서 확인한 공고를 옮겨 적습니다. 자동 수집은 배치 단계에서 연결됩니다."
         actions={<><Btn onClick={() => setPaste('')}>공고 붙여넣기</Btn><Btn kind="primary" onClick={() => { setDraft(blank); setEditing('new') }}><Plus size={16} />공고 등록</Btn></>} />
       <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="기업명·공고명·기술 검색"
-        className="mb-3 w-full rounded-lg border border-line bg-white px-3 py-2 text-sm outline-none focus:border-brand" />
+        className={searchCls + ' mb-5'} />
       <Tabs tabs={TABS} value={tab} onChange={setTab} />
       {list.length === 0 ? <Empty>{jobs.items.length ? '조건에 맞는 공고가 없습니다.' : '등록된 공고가 없습니다. "공고 등록"으로 시작하세요.'}</Empty> : (
         <div className="space-y-4">
@@ -112,6 +112,7 @@ export default function Jobs() {
                   <div className="flex shrink-0 gap-1">
                     {j.url && <a href={j.url} target="_blank" rel="noreferrer"><Btn aria-label="원문"><ExternalLink size={14} /></Btn></a>}
                     <Btn aria-label="관심" onClick={() => jobs.update(j.id, { saved: !j.saved })}><Star size={14} className={j.saved ? 'fill-amber-400 text-amber-400' : ''} /></Btn>
+                    <Link to={`/jd/${j.id}`}><Btn>JD 분석</Btn></Link>
                     {!a && <Btn onClick={() => startApplication(j)}><Send size={14} />지원 관리</Btn>}
                     {a && <Link to="/applications"><Btn>지원 현황</Btn></Link>}
                     <Btn aria-label="수정" onClick={() => setEditing(j)}><Pencil size={14} /></Btn>

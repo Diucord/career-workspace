@@ -4,6 +4,7 @@ import { Plus, Copy, Trash2, FileText, Lock } from 'lucide-react'
 import { PageHeader, Badge, Btn, CompanyThumb, Empty, today } from '../components/ui'
 import { useCollection, useDoc } from '../lib/store'
 import type { DocItem, Profile, Project, Resume } from '../lib/types'
+import { SectionTitle } from '../components/SectionTitle'
 
 const TONE = { '작성 중': 'amber', '작성 완료': 'blue', '제출 완료': 'green' } as const
 
@@ -72,7 +73,7 @@ export default function Resumes() {
           </div>
         </section>))}
       {legacy.length > 0 && (
-        <section className="mt-4"><h2 className="mb-3 text-lg font-bold text-sub">이전에 저장한 텍스트 이력서</h2>
+        <section className="mt-4"><SectionTitle>이전에 저장한 텍스트 이력서</SectionTitle>
           <div className="space-y-2">{legacy.map((d) => <div key={d.id} className="rounded-xl bg-bg p-4 text-sm"><b>{d.title}</b> <span className="text-sub">{d.createdAt} · {d.status}</span></div>)}</div></section>)}
     </div>
   )

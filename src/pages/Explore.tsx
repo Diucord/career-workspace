@@ -2,12 +2,12 @@ import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { ExternalLink, Plus, Check, Shield } from 'lucide-react'
 import { PageHeader, Tabs, Badge, Btn, Card, CompanyThumb, Empty, today } from '../components/ui'
-import { usePublicData, type PubCompany, type PubData } from '../lib/publicData'
+import { usePublicData, prio, type PubCompany, type PubData } from '../lib/publicData'
 import { useCollection } from '../lib/store'
 import { techMatch } from '../lib/match'
 import type { Company, Job, Project } from '../lib/types'
 
-const TABS = ['전체', '방산', '대기업', '외국계', '국내 IT'] as const
+const TABS = ['전체', '방산', '공공·연구기관', '대기업', '외국계', '국내 IT'] as const
 
 export default function Explore() {
   const data = usePublicData()
@@ -19,12 +19,12 @@ export default function Explore() {
 
   const list = [...data.companies]
     .filter((c) => (tab === '전체' || c.tags.includes(tab)) && c.name.toLowerCase().includes(q.toLowerCase()))
-    .sort((a, b) => Number(b.tags.includes('방산')) - Number(a.tags.includes('방산')) || a.name.localeCompare(b.name))
+    .sort((a, b) => prio(a) - prio(b) || a.name.localeCompare(b.name))
   const sel = data.companies.find((c) => c.id === id)
 
   return (
     <div>
-      <PageHeader title="기업 탐색" desc="대기업·외국계·방산 기업의 공식 인재상과 채용 정보를 모았습니다. 방산은 관심 분야라 항상 맨 위에 고정됩니다." />
+      <PageHeader title="기업 탐색" desc="대기업·외국계·방산 기업의 공식 인재상과 채용 정보를 모았습니다. KAI가 1순위, ADD 같은 방산 공공기관이 그다음이며 항상 맨 위에 고정됩니다." />
       <div className="grid gap-8 lg:grid-cols-[340px_1fr]">
         <div>
           <input className="mb-4 w-full rounded-full bg-bg px-4 py-2.5 text-sm outline-none focus:ring-4 focus:ring-brand-soft" placeholder="기업 검색" value={q} onChange={(e) => setQ(e.target.value)} />
@@ -39,7 +39,7 @@ export default function Explore() {
                   <div className="min-w-0 flex-1">
                     <div className="truncate font-semibold">{c.name}</div>
                     <div className="mt-0.5 flex flex-wrap gap-1">
-                      {c.tags.map((t) => <Badge key={t} tone={t === '방산' ? 'red' : 'gray'}>{t}</Badge>)}
+                      {prio(c) === 1 && <Badge tone="blue">1순위</Badge>}{c.tags.map((t) => <Badge key={t} tone={t === '방산' ? 'red' : 'gray'}>{t}</Badge>)}
                       {data.talent[c.id] && <Badge tone="green">인재상</Badge>}
                       {n > 0 && <Badge tone="blue">공고 {n}</Badge>}
                     </div>

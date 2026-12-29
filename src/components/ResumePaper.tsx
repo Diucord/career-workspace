@@ -46,10 +46,12 @@ export function ResumePaper({ v, fontSize }: { v: ResumeView; fontSize: number }
   )
 }
 
+const oneLineOf = (p: import('../lib/types').Project) => p.oneLine?.trim() || ''
 function ProjectBlock({ p }: { p: import('../lib/types').Project }) {
   return (
     <div className="mt-5">
       <div className="font-semibold">{p.name} <span className="font-normal text-[#667085]" style={{ fontSize: '0.88em' }}>{per(p.start, p.end)}{p.role ? ` · ${p.role}` : ''}</span></div>
+      {oneLineOf(p) && <p className="mt-1.5 font-medium" style={{ fontSize: '0.96em' }}>{oneLineOf(p)}</p>}
       <ul className="mt-1.5 list-disc space-y-1 pl-5" style={{ fontSize: '0.96em' }}>
         {p.summary && <li>{p.summary}</li>}
         {p.contribution && <li><b>담당</b> {p.contribution}</li>}

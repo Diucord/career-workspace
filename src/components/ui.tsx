@@ -51,6 +51,7 @@ export function Modal({ title, onClose, children }: { title: string; onClose: ()
   )
 }
 
+export const searchCls = 'w-full rounded-full bg-bg px-5 py-3 text-sm outline-none transition focus:ring-4 focus:ring-brand-soft'
 export const inputCls = 'w-full rounded-xl border border-[#e1e5ea] bg-white px-4 py-3 text-[15px] outline-none transition focus:border-brand focus:ring-4 focus:ring-brand-soft'
 
 export function Tabs<T extends string>({ tabs, value, onChange }: { tabs: readonly T[]; value: T; onChange: (t: T) => void }) {

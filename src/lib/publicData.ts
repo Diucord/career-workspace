@@ -3,8 +3,12 @@ import { useEffect, useState } from 'react'
 
 export interface PubCompany {
   id: string; name: string; tags: string[]; homepage: string; careersUrl: string; applyUrl: string
-  talentUrl: string; watchUrl: string; autoJobs: boolean; note?: string
+  talentUrl: string; watchUrl: string; autoJobs: boolean; note?: string; priority?: number
 }
+// 관심 순위: 1=KAI(1순위), 2=ADD·방산 공공기관, 3=그 외 방산, 9=기타
+export const prio = (c?: { priority?: number }) => c?.priority ?? 9
+export const prioMap = (cs?: PubCompany[]) => new Map((cs ?? []).map((c) => [c.id, prio(c)]))
+
 export interface PubTalent { sourceUrl: string; text: string; fetchedAt: string; checkedAt: string }
 export interface PubWatch { url: string; checkedAt: string; changedAt: string }
 export interface PubJob {

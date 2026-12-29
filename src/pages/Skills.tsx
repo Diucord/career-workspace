@@ -3,12 +3,13 @@ import { PageHeader, Card, Badge, Btn, Empty, Modal, inputCls, Tabs } from '../c
 import { StructureReport } from '../components/StructureReport'
 import { fillPrompt } from '../lib/skills/prompts'
 import type { Company, Job, Project } from '../lib/types'
+import { checkOneLine } from '../lib/skills/oneLine'
 import { AiTellReport } from '../components/AiTellReport'
 import { useCollection } from '../lib/store'
 import type { SkillDef } from '../lib/skills/registry'
 
 const FILTERS = ['전체', '사용 가능', '규칙 기반', 'LLM 필요'] as const
-const TEMPLATE_KEYS = ['resume_generator', 'company_strategy']
+const TEMPLATE_KEYS = ['resume_generator', 'company_strategy', 'interviewer_review']
 const bump = (v: string) => { const p = v.split('.').map(Number); p[2] = (p[2] || 0) + 1; return p.join('.') }
 
 export default function Skills() {
@@ -78,6 +79,13 @@ export default function Skills() {
                 </div>)
             })()}
             {cur.key === 'resume_structure_checker' && <StructureReport />}
+            {cur.key === 'one_line_checker' && (
+              <div>
+                <div className="mb-1 text-sm font-medium text-sub">테스트 실행</div>
+                <textarea className={inputCls} rows={3} placeholder="프로젝트 한 줄을 붙여 넣으세요" value={sample} onChange={(e) => setSample(e.target.value)} />
+                {sample.trim() && (() => { const is = checkOneLine(sample); return is.length === 0 ? <p className="mt-3 text-sm text-emerald-700">걸리는 곳이 없습니다.</p>
+                  : <ul className="mt-3 space-y-1 text-sm text-amber-700">{is.map((i) => <li key={i.message}>· {i.message}</li>)}</ul> })()}
+              </div>)}
             {cur.key === 'ai_tell_checker' ? (
               <div>
                 <div className="mb-1 text-sm font-medium text-sub">테스트 실행</div>

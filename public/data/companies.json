@@ -1,11 +1,124 @@
 [
  {
+  "applyUrl": "https://koreaaero.recruiter.co.kr/",
+  "autoJobs": false,
+  "careersUrl": "https://koreaaero.recruiter.co.kr/",
+  "homepage": "https://www.koreaaero.com/",
+  "id": "kai",
+  "name": "한국항공우주산업 (KAI)",
+  "note": "1순위 관심 기업. 채용 사이트(recruiter.co.kr)는 자동 접속을 차단해 링크만 제공하고, 인재상은 공식 사이트에서 수집합니다.",
+  "priority": 1,
+  "tags": [
+   "방산",
+   "대기업"
+  ],
+  "talentUrl": "https://www.koreaaero.com/KO/Recruit/TypeOfTalent.aspx",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "https://add.applyin.co.kr",
+  "autoJobs": false,
+  "careersUrl": "https://add.applyin.co.kr",
+  "homepage": "https://www.add.re.kr/",
+  "id": "add",
+  "name": "국방과학연구소 (ADD)",
+  "note": "공공·연구기관. 채용은 공식 채용 사이트로 연결됩니다. 인재상 페이지 URL은 아직 확인하지 못했습니다.",
+  "priority": 2,
+  "tags": [
+   "방산",
+   "공공·연구기관"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "",
+  "autoJobs": false,
+  "careersUrl": "",
+  "homepage": "https://www.dtaq.re.kr/",
+  "id": "dtaq",
+  "name": "국방기술품질원 (DTaQ)",
+  "note": "공공기관 채용 공고는 ALIO(job.alio.go.kr)에도 게시됩니다. 채용 URL은 아직 확인하지 못했습니다.",
+  "priority": 2,
+  "tags": [
+   "방산",
+   "공공·연구기관"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "",
+  "autoJobs": false,
+  "careersUrl": "",
+  "homepage": "https://www.krit.re.kr/",
+  "id": "krit",
+  "name": "국방기술진흥연구소 (KRIT)",
+  "note": "채용 URL은 아직 확인하지 못했습니다. 공식 사이트에서 직접 확인하세요.",
+  "priority": 2,
+  "tags": [
+   "방산",
+   "공공·연구기관"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "",
+  "autoJobs": false,
+  "careersUrl": "",
+  "homepage": "https://www.kida.re.kr/",
+  "id": "kida",
+  "name": "한국국방연구원 (KIDA)",
+  "note": "채용 URL은 아직 확인하지 못했습니다. 공식 사이트에서 직접 확인하세요.",
+  "priority": 2,
+  "tags": [
+   "방산",
+   "공공·연구기관"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "",
+  "autoJobs": false,
+  "careersUrl": "",
+  "homepage": "https://www.dapa.go.kr/",
+  "id": "dapa",
+  "name": "방위사업청 (DAPA)",
+  "note": "공무원 채용은 나라일터·국가공무원 채용 절차를 따릅니다.",
+  "priority": 2,
+  "tags": [
+   "방산",
+   "공공·연구기관"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "",
+  "autoJobs": false,
+  "careersUrl": "",
+  "homepage": "https://www.kari.re.kr/",
+  "id": "kari",
+  "name": "한국항공우주연구원 (KARI)",
+  "note": "확인 시점에 사이트가 오류(HTTP 500)를 반환했습니다. 공식 사이트에서 직접 확인하세요.",
+  "priority": 2,
+  "tags": [
+   "방산",
+   "공공·연구기관"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ },
+ {
   "applyUrl": "https://www.hanwhain.com/",
   "autoJobs": false,
   "careersUrl": "https://www.hanwhaaerospace.com/kor/careers/recruit.do",
   "homepage": "https://www.hanwhaaerospace.com/",
   "id": "hanwha-aerospace",
   "name": "한화에어로스페이스",
+  "priority": 3,
   "tags": [
    "방산",
    "대기업"
@@ -20,6 +133,7 @@
   "homepage": "https://www.hanwhasystems.com/",
   "id": "hanwha-systems",
   "name": "한화시스템",
+  "priority": 3,
   "tags": [
    "방산",
    "대기업"
@@ -34,6 +148,7 @@
   "homepage": "https://www.ligdefenseaerospace.com/",
   "id": "lig-da",
   "name": "LIG디펜스&에어로스페이스 (구 LIG넥스원)",
+  "priority": 3,
   "tags": [
    "방산",
    "대기업"
@@ -48,6 +163,7 @@
   "homepage": "https://www.hanwhaocean.com/",
   "id": "hanwha-ocean",
   "name": "한화오션",
+  "priority": 3,
   "tags": [
    "방산",
    "대기업"
@@ -59,40 +175,13 @@
   "applyUrl": "",
   "autoJobs": false,
   "careersUrl": "",
-  "homepage": "https://www.koreaaero.com/",
-  "id": "kai",
-  "name": "한국항공우주산업 (KAI)",
-  "tags": [
-   "방산",
-   "대기업"
-  ],
-  "talentUrl": "",
-  "watchUrl": ""
- },
- {
-  "applyUrl": "",
-  "autoJobs": false,
-  "careersUrl": "",
   "homepage": "https://www.hyundai-rotem.co.kr/",
   "id": "hyundai-rotem",
   "name": "현대로템",
+  "priority": 3,
   "tags": [
    "방산",
    "대기업"
-  ],
-  "talentUrl": "",
-  "watchUrl": ""
- },
- {
-  "applyUrl": "",
-  "autoJobs": false,
-  "careersUrl": "",
-  "homepage": "https://www.add.re.kr/",
-  "id": "add",
-  "name": "국방과학연구소 (ADD)",
-  "tags": [
-   "방산",
-   "공공·연구기관"
   ],
   "talentUrl": "",
   "watchUrl": ""
@@ -104,6 +193,7 @@
   "homepage": "https://www.anduril.com/",
   "id": "anduril",
   "name": "Anduril",
+  "priority": 3,
   "tags": [
    "방산",
    "외국계"
@@ -118,6 +208,7 @@
   "homepage": "https://www.palantir.com/",
   "id": "palantir",
   "name": "Palantir",
+  "priority": 3,
   "tags": [
    "방산",
    "외국계"
@@ -132,6 +223,7 @@
   "homepage": "https://www.samsung.com/sec/",
   "id": "samsung",
   "name": "삼성전자",
+  "priority": 9,
   "tags": [
    "대기업"
   ],
@@ -145,6 +237,7 @@
   "homepage": "https://www.sk.co.kr/",
   "id": "sk",
   "name": "SK (SK주식회사)",
+  "priority": 9,
   "tags": [
    "대기업"
   ],
@@ -158,6 +251,7 @@
   "homepage": "https://www.lg.co.kr/",
   "id": "lg",
   "name": "LG",
+  "priority": 9,
   "tags": [
    "대기업"
   ],
@@ -171,6 +265,7 @@
   "homepage": "https://www.hyundai.com/kr/ko",
   "id": "hyundai-motor",
   "name": "현대자동차",
+  "priority": 9,
   "tags": [
    "대기업"
   ],
@@ -185,6 +280,7 @@
   "id": "naver",
   "name": "네이버",
   "note": "공고 목록이 접근 권한 검증(CSRF)을 요구해 자동 수집하지 않습니다.",
+  "priority": 9,
   "tags": [
    "대기업"
   ],
@@ -198,6 +294,7 @@
   "homepage": "https://www.kakaocorp.com/",
   "id": "kakao",
   "name": "카카오",
+  "priority": 9,
   "tags": [
    "대기업"
   ],
@@ -211,6 +308,7 @@
   "homepage": "https://corp.kt.com/",
   "id": "kt",
   "name": "KT",
+  "priority": 9,
   "tags": [
    "대기업"
   ],
@@ -224,6 +322,7 @@
   "homepage": "https://www.aboutcoupang.com/",
   "id": "coupang",
   "name": "쿠팡",
+  "priority": 9,
   "tags": [
    "대기업"
   ],
@@ -237,6 +336,7 @@
   "homepage": "https://www.anthropic.com/",
   "id": "anthropic",
   "name": "Anthropic",
+  "priority": 9,
   "tags": [
    "외국계"
   ],
@@ -250,6 +350,7 @@
   "homepage": "https://openai.com/",
   "id": "openai",
   "name": "OpenAI",
+  "priority": 9,
   "tags": [
    "외국계"
   ],
@@ -263,6 +364,7 @@
   "homepage": "https://www.aboutamazon.com/",
   "id": "amazon",
   "name": "Amazon (한국)",
+  "priority": 9,
   "tags": [
    "외국계",
    "대기업"
@@ -277,6 +379,7 @@
   "homepage": "https://www.daangn.com/",
   "id": "daangn",
   "name": "당근",
+  "priority": 9,
   "tags": [
    "국내 IT"
   ],
@@ -290,6 +393,7 @@
   "homepage": "https://furiosa.ai/",
   "id": "furiosaai",
   "name": "퓨리오사AI",
+  "priority": 9,
   "tags": [
    "국내 IT"
   ],
@@ -303,6 +407,7 @@
   "homepage": "https://www.moloco.com/",
   "id": "moloco",
   "name": "몰로코",
+  "priority": 9,
   "tags": [
    "국내 IT",
    "외국계"
@@ -317,6 +422,7 @@
   "homepage": "https://www.krafton.com/",
   "id": "krafton",
   "name": "크래프톤",
+  "priority": 9,
   "tags": [
    "대기업"
   ],
@@ -330,6 +436,7 @@
   "homepage": "https://sendbird.com/",
   "id": "sendbird",
   "name": "센드버드",
+  "priority": 9,
   "tags": [
    "국내 IT",
    "외국계"
@@ -344,6 +451,7 @@
   "homepage": "https://www.databricks.com/",
   "id": "databricks",
   "name": "Databricks",
+  "priority": 9,
   "tags": [
    "외국계"
   ],
@@ -357,6 +465,7 @@
   "homepage": "https://www.datadoghq.com/",
   "id": "datadog",
   "name": "Datadog",
+  "priority": 9,
   "tags": [
    "외국계"
   ],
@@ -370,6 +479,7 @@
   "homepage": "https://www.snowflake.com/",
   "id": "snowflake",
   "name": "Snowflake",
+  "priority": 9,
   "tags": [
    "외국계"
   ],
@@ -383,6 +493,7 @@
   "homepage": "https://www.notion.com/",
   "id": "notion",
   "name": "Notion",
+  "priority": 9,
   "tags": [
    "외국계"
   ],
@@ -396,6 +507,7 @@
   "homepage": "https://www.figma.com/",
   "id": "figma",
   "name": "Figma",
+  "priority": 9,
   "tags": [
    "외국계"
   ],
@@ -409,6 +521,7 @@
   "homepage": "https://about.gitlab.com/",
   "id": "gitlab",
   "name": "GitLab",
+  "priority": 9,
   "tags": [
    "외국계"
   ],
@@ -422,6 +535,7 @@
   "homepage": "https://www.mongodb.com/",
   "id": "mongodb",
   "name": "MongoDB",
+  "priority": 9,
   "tags": [
    "외국계"
   ],
@@ -435,6 +549,7 @@
   "homepage": "https://www.elastic.co/",
   "id": "elastic",
   "name": "Elastic",
+  "priority": 9,
   "tags": [
    "외국계"
   ],
@@ -448,6 +563,7 @@
   "homepage": "https://cohere.com/",
   "id": "cohere",
   "name": "Cohere",
+  "priority": 9,
   "tags": [
    "외국계"
   ],
@@ -461,6 +577,7 @@
   "homepage": "https://www.harvey.ai/",
   "id": "harvey",
   "name": "Harvey",
+  "priority": 9,
   "tags": [
    "외국계"
   ],
@@ -474,6 +591,7 @@
   "homepage": "https://sierra.ai/",
   "id": "sierra",
   "name": "Sierra",
+  "priority": 9,
   "tags": [
    "외국계"
   ],
@@ -487,6 +605,7 @@
   "homepage": "https://elevenlabs.io/",
   "id": "elevenlabs",
   "name": "ElevenLabs",
+  "priority": 9,
   "tags": [
    "외국계"
   ],
@@ -500,6 +619,7 @@
   "homepage": "https://www.airbnb.com/",
   "id": "airbnb",
   "name": "Airbnb",
+  "priority": 9,
   "tags": [
    "외국계"
   ],
