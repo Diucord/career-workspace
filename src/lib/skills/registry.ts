@@ -1,0 +1,31 @@
+export interface SkillDef {
+  id: string; key: string; name: string; description: string
+  kind: 'rule' | 'llm'; implemented: boolean; version: string; enabled: boolean; prompt: string
+}
+type Seed = Omit<SkillDef, 'id' | 'version' | 'enabled' | 'prompt'> & { prompt?: string }
+const s = (key: string, name: string, description: string, kind: 'rule' | 'llm', implemented = false, prompt = ''): Seed =>
+  ({ key, name, description, kind, implemented, prompt })
+
+export const SKILL_SEEDS: Seed[] = [
+  s('ai_tell_checker', 'AI 티 검수', '자기소개서·포트폴리오의 AI 티 나는 표현 6종과 문장 길이 균일성을 규칙으로 검사한다.', 'rule', true),
+  s('company_research', '기업 분석', '공식 자료 기반 기업 분석', 'llm'),
+  s('job_collector', '채용 공고 수집', '허용된 경로에서 공고 수집 (배치)', 'rule'),
+  s('job_parser', '채용 공고 정규화', '공고 필드 파싱·정규화', 'rule'),
+  s('job_matcher', '직무 매칭', '커리어 마스터와 공고 비교', 'llm'),
+  s('job_recommender', '맞춤 공고 추천', '매칭 결과 기반 추천', 'rule'),
+  s('company_strategy', '기업별 지원 전략', '인재상·공고와 경력 연결', 'llm'),
+  s('career_extractor', '경력 데이터 추출', '기존 이력서·경력기술서에서 구조화 추출', 'llm'),
+  s('career_validator', '마스터 데이터 검증', '입력 데이터 충돌·누락 검사', 'rule'),
+  s('resume_generator', '이력서 생성', '현재는 규칙 기반 구성(이력서 메뉴). LLM 요약은 미구현', 'rule'),
+  s('career_description_generator', '경력기술서 생성', '현재는 규칙 기반 구성(경력기술서 메뉴)', 'rule'),
+  s('portfolio_generator', '포트폴리오 구성', '슬라이드 구성', 'llm'),
+  s('cover_letter_generator', '자기소개서 생성', '문항별 답변 생성·첨삭', 'llm'),
+  s('hr_reviewer', '채용담당자 관점 평가', '모의 서류 평가', 'llm'),
+  s('engineering_reviewer', '현업 개발팀 관점 평가', '모의 서류 평가', 'llm'),
+  s('technical_reviewer', '기술 면접관 관점 평가', '모의 서류 평가', 'llm'),
+  s('natural_style_editor', 'AI 문체 개선', 'ai_tell_checker 결과를 바탕으로 문장을 자연스럽게 수정', 'llm'),
+  s('length_optimizer', '글자 수 최적화', '분량 축소·확장', 'llm'),
+  s('fact_checker', '사실·수치 검증', '원문에 없는 경력·수치 탐지', 'llm'),
+  s('security_checker', '개인정보·내부 정보 검사', '노출 위험 표현 검사', 'rule'),
+  s('interview_generator', '예상 면접 질문 생성', '프로젝트별 예상 질문', 'llm'),
+]

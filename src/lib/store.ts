@@ -1,6 +1,7 @@
 // 데이터 계층: 지금은 브라우저 localStorage. Supabase 연결 시 read/write만 교체하면 된다.
 import { useCallback, useSyncExternalStore } from 'react'
 import { SEED_QUESTIONS } from './seed'
+import { SKILL_SEEDS } from './skills/registry'
 
 const PREFIX = 'cw:'
 const listeners = new Map<string, Set<() => void>>()
@@ -13,6 +14,10 @@ function load<T>(key: string, fallback: T): T {
     if (raw != null) { try { v = JSON.parse(raw) } catch { v = fallback } }
     else if (key === 'interviewQs') {
       v = SEED_QUESTIONS.map((q, i) => ({ id: `seed-${i}`, ...q, answer: '', prepared: false, seed: true }))
+      localStorage.setItem(PREFIX + key, JSON.stringify(v))
+    }
+    else if (key === 'skills') {
+      v = SKILL_SEEDS.map((s) => ({ id: s.key, ...s, version: '1.0.0', enabled: s.implemented, prompt: s.prompt ?? '' }))
       localStorage.setItem(PREFIX + key, JSON.stringify(v))
     }
     cache.set(key, v)
@@ -55,7 +60,7 @@ export function useDoc<T extends object>(key: string, fallback: T) {
 
 export const COLLECTION_KEYS = [
   'employments', 'projects', 'education', 'extras', 'companies', 'jobs', 'applications',
-  'documents', 'coverLetters', 'interviewQs', 'tasks', 'profile', 'selfQA',
+  'documents', 'coverLetters', 'interviewQs', 'tasks', 'profile', 'selfQA', 'skills',
 ]
 
 export function exportAll() {

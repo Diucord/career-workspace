@@ -14,6 +14,7 @@ import Interview from './pages/Interview'
 import Tasks from './pages/Tasks'
 import Settings from './pages/Settings'
 import Placeholder from './pages/Placeholder'
+import Skills from './pages/Skills'
 import { useCollection } from './lib/store'
 import type { Company, Job } from './lib/types'
 
@@ -85,7 +86,7 @@ function Shell() {
             <Route path="/review" element={<Placeholder title="HR 서류 평가·첨삭" stage="5단계" items={['채용담당자·현업 리더·기술 면접관 관점 모의 평가', '문장 Diff 편집, AI 문체 개선', '사실·수치 검증, 개인정보 노출 검사']} />} />
             <Route path="/interview" element={<Interview />} />
             <Route path="/tasks" element={<Tasks />} />
-            <Route path="/skills" element={<Placeholder title="스킬 관리" stage="3~5단계" items={['스킬별 프롬프트·버전·모델 설정', '테스트 실행, 토큰·비용 집계']} />} />
+            <Route path="/skills" element={<Skills />} />
             <Route path="/batch" element={<Placeholder title="배치 관리" stage="2단계" items={['GitHub Actions 매일 07:00 KST 공고 수집', '실행 로그, 수집처별 오류, 수동 실행']} />} />
             <Route path="/settings" element={<Settings />} />
           </Routes>
