@@ -23,6 +23,7 @@ const eduFields: FieldSpec[] = [
   { key: 'school', label: '학교', required: true }, { key: 'major', label: '전공' },
   { key: 'degree', label: '학위', type: 'select', options: ['학사', '석사', '박사', '수료', '기타'] },
   { key: 'start', label: '입학', type: 'month' }, { key: 'end', label: '졸업', type: 'month' },
+  { key: 'note', label: '메모 (전과·편입 등 배경)', type: 'textarea', rows: 3, hint: '이력서 학력 아래에 함께 표시됩니다.' },
 ]
 const extraFields: FieldSpec[] = [
   { key: 'kind', label: '구분', type: 'select', options: ['수상', '자격증', '교육', '연구·논문', '기타'] },
@@ -94,9 +95,9 @@ export default function Career() {
       )}
       {tab === '학력' && (
         <CollectionManager<Education> storeKey="education" label="학력" fields={eduFields}
-          blank={{ school: '', major: '', degree: '', start: '', end: '' }}
+          blank={{ school: '', major: '', degree: '', start: '', end: '', note: '' }}
           render={(e) => (<><b>{e.school}</b> <span className="text-sub">{[e.major, e.degree].filter(Boolean).join(' · ')}</span>
-            <div className="text-xs text-sub">{period(e.start, e.end)}</div></>)} />
+            <div className="text-xs text-sub">{period(e.start, e.end)}</div>{e.note && <p className="mt-2 whitespace-pre-wrap text-sm">{e.note}</p>}</>)} />
       )}
       {tab === '수상·자격·교육' && (
         <CollectionManager<Extra> storeKey="extras" label="항목" fields={extraFields}

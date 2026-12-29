@@ -46,7 +46,7 @@ function build(kind: 'resume' | 'career-desc', profile: Profile, emps: Employmen
       ? L.push('', `- **${p.name}** (${per(p.start, p.end)}${p.role ? ', ' + p.role : ''})`, ...(p.summary ? [`  - ${p.summary}`] : []), ...(p.techStack.length ? [`  - 기술: ${p.techStack.join(', ')}`] : []))
       : pushProject(L, p)
   }
-  if (edu.length) { L.push('', '## 학력'); for (const e of edu) L.push(`- ${e.school} ${[e.major, e.degree].filter(Boolean).join(' ')} (${per(e.start, e.end)})`) }
+  if (edu.length) { L.push('', '## 학력'); for (const e of edu) L.push(`- ${e.school} ${[e.major, e.degree].filter(Boolean).join(' ')} (${per(e.start, e.end)})${e.note ? '\n  ' + e.note.replace(/\n+/g, ' ') : ''}`) }
   if (extras.length) { L.push('', '## 수상·자격·교육'); for (const x of extras) L.push(`- [${x.kind}] ${x.title}${x.org ? ' / ' + x.org : ''}${x.date ? ' (' + x.date + ')' : ''}`) }
   return L.join('\n')
 }

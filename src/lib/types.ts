@@ -13,7 +13,7 @@ export interface Project extends Id {
   oneDomain?: string; oneWhat?: string; oneResult?: string; oneLine?: string // 프로젝트 한 줄
 }
 export interface Education extends Id {
-  school: string; major: string; degree: string; start: string; end: string
+  school: string; major: string; degree: string; start: string; end: string; note?: string
 }
 export interface Extra extends Id {
   kind: string; title: string; org: string; date: string; description: string

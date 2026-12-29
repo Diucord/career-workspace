@@ -40,7 +40,7 @@ export function toMarkdown(v: ResumeView): string {
     c.projects.forEach(proj)
   }
   if (v.others.length) { L.push('', '### 기타 프로젝트'); v.others.forEach(proj) }
-  if (v.edu.length) { L.push('', '## 학력'); v.edu.forEach((e) => L.push(`- ${e.school} ${[e.major, e.degree].filter(Boolean).join(' ')} (${per(e.start, e.end)})`)) }
+  if (v.edu.length) { L.push('', '## 학력'); v.edu.forEach((e) => L.push(`- ${e.school} ${[e.major, e.degree].filter(Boolean).join(' ')} (${per(e.start, e.end)})${e.note ? '\n  ' + e.note.replace(/\n+/g, ' ') : ''}`)) }
   if (v.skills.length) L.push('', '## 스킬', v.skills.join(', '))
   if (v.extras.length) { L.push('', '## 수상·자격·교육'); v.extras.forEach((x) => L.push(`- [${x.kind}] ${x.title}${x.org ? ' / ' + x.org : ''}${x.date ? ' (' + x.date + ')' : ''}`)) }
   return L.join('\n')

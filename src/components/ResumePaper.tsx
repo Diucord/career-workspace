@@ -30,8 +30,8 @@ export function ResumePaper({ v, fontSize }: { v: ResumeView; fontSize: number }
 
       {v.edu.length > 0 && <><H>학력</H>{v.edu.map((e) => (
         <div key={e.id} className="mb-3 grid gap-x-8 md:grid-cols-[170px_1fr]">
-          <div className="text-[#667085]" style={{ fontSize: '0.92em' }}>{per(e.start, e.end)}</div>
-          <div><b>{e.school}</b> <span className="text-[#667085]">{[e.major, e.degree].filter(Boolean).join(' · ')}</span></div>
+          <div className="text-[#667085]" style={{ fontSize: '0.92em' }}>{e.start || e.end ? per(e.start, e.end) : ''}</div>
+          <div><b>{e.school}</b> <span className="text-[#667085]">{[e.major, e.degree].filter(Boolean).join(' · ')}</span>{e.note && <p className="mt-1 whitespace-pre-line" style={{ fontSize: '0.96em' }}>{e.note}</p>}</div>
         </div>))}</>}
 
       {v.skills.length > 0 && <><H>스킬</H><div className="flex flex-wrap gap-2">{v.skills.map((s) => (
