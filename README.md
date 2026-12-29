@@ -30,3 +30,15 @@ npm run build
 
 ## 환경변수
 `.env.example` 참고. 프론트엔드에는 Supabase anon key만 사용한다.
+
+## 자동 수집 (GitHub Actions)
+`.github/workflows/collect.yml`이 매일 07:00 KST(예약 지연 가능)에 `scripts/collect.py`를 실행하고, 변경된 `public/data/*.json`을 커밋한 뒤 사이트를 다시 배포한다.
+
+| 대상 | 방식 |
+|---|---|
+| Anduril, Palantir, Anthropic, OpenAI, Amazon(한국) | 공개 채용 API(Greenhouse/Lever/Ashby/amazon.jobs) |
+| 한화에어로스페이스·한화시스템·LIG·한화오션·SK | 공식 인재상 페이지 본문 발췌 + 채용 안내 페이지 변경 감지 |
+| 네이버·카카오·삼성·LG·현대차·KT·쿠팡·KAI·현대로템·ADD | 링크만 제공. 공식 사이트가 JS 렌더링·접근 권한 검증을 쓰거나 공개 API가 없어 자동 수집하지 않음 |
+
+원칙: robots.txt 준수, 로그인·접근 제한 우회 금지, 출처 URL과 수집일 저장, 소스별 장애 격리, 변경 없으면 커밋하지 않음.
+기업을 추가하려면 `scripts/companies.json`을 수정한다. 로컬 실행: `pip install -r scripts/requirements.txt && python scripts/collect.py`

@@ -1,4 +1,4 @@
-import type { Job, Project } from './types'
+import type { Project } from './types'
 
 const norm = (s: string) => s.toLowerCase().replace(/[\s._-]/g, '')
 
@@ -9,7 +9,7 @@ export function myTechs(projects: Project[]): Map<string, string> {
 }
 
 // 규칙 기반 기술 스택 일치율. 합격 확률이 아니라, 공고 요구 기술 중 내 프로젝트에 등록된 기술의 비율이다.
-export function techMatch(job: Job, projects: Project[]) {
+export function techMatch(job: { techStack: string[] }, projects: Project[]) {
   const mine = myTechs(projects)
   const matched: string[] = [], missing: string[] = []
   for (const t of job.techStack) (mine.has(norm(t)) ? matched : missing).push(t)

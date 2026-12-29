@@ -1,0 +1,273 @@
+[
+ {
+  "applyUrl": "https://www.hanwhain.com/",
+  "autoJobs": false,
+  "careersUrl": "https://www.hanwhaaerospace.com/kor/careers/recruit.do",
+  "homepage": "https://www.hanwhaaerospace.com/",
+  "id": "hanwha-aerospace",
+  "name": "한화에어로스페이스",
+  "tags": [
+   "방산",
+   "대기업"
+  ],
+  "talentUrl": "https://www.hanwhaaerospace.com/kor/careers/talent.do",
+  "watchUrl": "https://www.hanwhaaerospace.com/kor/careers/recruit.do"
+ },
+ {
+  "applyUrl": "https://www.hanwhain.com/",
+  "autoJobs": false,
+  "careersUrl": "https://www.hanwhasystems.com/kr/recruit/recruit3.do",
+  "homepage": "https://www.hanwhasystems.com/",
+  "id": "hanwha-systems",
+  "name": "한화시스템",
+  "tags": [
+   "방산",
+   "대기업"
+  ],
+  "talentUrl": "https://www.hanwhasystems.com/kr/recruit/recruit1.do",
+  "watchUrl": "https://www.hanwhasystems.com/kr/recruit/recruit3.do"
+ },
+ {
+  "applyUrl": "https://ligdna.recruiter.co.kr/career/story",
+  "autoJobs": false,
+  "careersUrl": "https://www.ligdefenseaerospace.com/people/jobs.do",
+  "homepage": "https://www.ligdefenseaerospace.com/",
+  "id": "lig-da",
+  "name": "LIG디펜스&에어로스페이스 (구 LIG넥스원)",
+  "tags": [
+   "방산",
+   "대기업"
+  ],
+  "talentUrl": "https://www.ligdefenseaerospace.com/people/talent.do",
+  "watchUrl": "https://www.ligdefenseaerospace.com/people/jobs.do"
+ },
+ {
+  "applyUrl": "https://recruit-hanwhaocean.com",
+  "autoJobs": false,
+  "careersUrl": "https://www.hanwhaocean.com/careers/ri/",
+  "homepage": "https://www.hanwhaocean.com/",
+  "id": "hanwha-ocean",
+  "name": "한화오션",
+  "tags": [
+   "방산",
+   "대기업"
+  ],
+  "talentUrl": "https://www.hanwhaocean.com/careers/tal/",
+  "watchUrl": "https://www.hanwhaocean.com/careers/ri/"
+ },
+ {
+  "applyUrl": "",
+  "autoJobs": false,
+  "careersUrl": "",
+  "homepage": "https://www.koreaaero.com/",
+  "id": "kai",
+  "name": "한국항공우주산업 (KAI)",
+  "tags": [
+   "방산",
+   "대기업"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "",
+  "autoJobs": false,
+  "careersUrl": "",
+  "homepage": "https://www.hyundai-rotem.co.kr/",
+  "id": "hyundai-rotem",
+  "name": "현대로템",
+  "tags": [
+   "방산",
+   "대기업"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "",
+  "autoJobs": false,
+  "careersUrl": "",
+  "homepage": "https://www.add.re.kr/",
+  "id": "add",
+  "name": "국방과학연구소 (ADD)",
+  "tags": [
+   "방산",
+   "공공·연구기관"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "",
+  "autoJobs": true,
+  "careersUrl": "https://www.anduril.com/careers",
+  "homepage": "https://www.anduril.com/",
+  "id": "anduril",
+  "name": "Anduril",
+  "tags": [
+   "방산",
+   "외국계"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "",
+  "autoJobs": true,
+  "careersUrl": "https://www.palantir.com/careers/",
+  "homepage": "https://www.palantir.com/",
+  "id": "palantir",
+  "name": "Palantir",
+  "tags": [
+   "방산",
+   "외국계"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "https://www.samsungcareers.com/",
+  "autoJobs": false,
+  "careersUrl": "https://www.samsungcareers.com/hr/",
+  "homepage": "https://www.samsung.com/sec/",
+  "id": "samsung",
+  "name": "삼성전자",
+  "tags": [
+   "대기업"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "https://www.skcareers.com/",
+  "autoJobs": false,
+  "careersUrl": "https://www.skcareers.com/",
+  "homepage": "https://www.sk.co.kr/",
+  "id": "sk",
+  "name": "SK (SK주식회사)",
+  "tags": [
+   "대기업"
+  ],
+  "talentUrl": "https://www.sk.co.kr/ko/careers/person.jsp",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "http://careers.lg.com",
+  "autoJobs": false,
+  "careersUrl": "http://careers.lg.com",
+  "homepage": "https://www.lg.co.kr/",
+  "id": "lg",
+  "name": "LG",
+  "tags": [
+   "대기업"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "https://talent.hyundai.com/",
+  "autoJobs": false,
+  "careersUrl": "https://talent.hyundai.com/",
+  "homepage": "https://www.hyundai.com/kr/ko",
+  "id": "hyundai-motor",
+  "name": "현대자동차",
+  "tags": [
+   "대기업"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "https://recruit.navercorp.com/",
+  "autoJobs": false,
+  "careersUrl": "https://recruit.navercorp.com/rcrt/list.do",
+  "homepage": "https://www.navercorp.com/",
+  "id": "naver",
+  "name": "네이버",
+  "note": "공고 목록이 접근 권한 검증(CSRF)을 요구해 자동 수집하지 않습니다.",
+  "tags": [
+   "대기업"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "https://careers.kakao.com/",
+  "autoJobs": false,
+  "careersUrl": "https://careers.kakao.com/jobs",
+  "homepage": "https://www.kakaocorp.com/",
+  "id": "kakao",
+  "name": "카카오",
+  "tags": [
+   "대기업"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "https://recruit.kt.com/",
+  "autoJobs": false,
+  "careersUrl": "https://recruit.kt.com/",
+  "homepage": "https://corp.kt.com/",
+  "id": "kt",
+  "name": "KT",
+  "tags": [
+   "대기업"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "https://www.coupang.jobs/kr/",
+  "autoJobs": false,
+  "careersUrl": "https://www.coupang.jobs/kr/",
+  "homepage": "https://www.aboutcoupang.com/",
+  "id": "coupang",
+  "name": "쿠팡",
+  "tags": [
+   "대기업"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "",
+  "autoJobs": true,
+  "careersUrl": "https://www.anthropic.com/careers",
+  "homepage": "https://www.anthropic.com/",
+  "id": "anthropic",
+  "name": "Anthropic",
+  "tags": [
+   "외국계"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "",
+  "autoJobs": true,
+  "careersUrl": "https://openai.com/careers/",
+  "homepage": "https://openai.com/",
+  "id": "openai",
+  "name": "OpenAI",
+  "tags": [
+   "외국계"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ },
+ {
+  "applyUrl": "",
+  "autoJobs": true,
+  "careersUrl": "https://www.amazon.jobs/en/search?country=KOR",
+  "homepage": "https://www.aboutamazon.com/",
+  "id": "amazon",
+  "name": "Amazon (한국)",
+  "tags": [
+   "외국계",
+   "대기업"
+  ],
+  "talentUrl": "",
+  "watchUrl": ""
+ }
+]

@@ -4,6 +4,7 @@ import { ChevronRight, Check, Plus, FileText, MessagesSquare } from 'lucide-reac
 import { Badge, Btn, CompanyThumb, dday, today } from '../components/ui'
 import { useCollection, useDoc } from '../lib/store'
 import { techMatch } from '../lib/match'
+import { usePublicData } from '../lib/publicData'
 import { SELF_QA } from '../lib/seed'
 import { STAGES, type Application, type DocItem, type Employment, type InterviewQ, type Job, type Profile, type Project, type Task } from '../lib/types'
 
@@ -34,6 +35,11 @@ export default function Dashboard() {
   const qs = useCollection<InterviewQ>('interviewQs').items
   const [qa] = useDoc<Record<string, string>>('selfQA', {})
 
+  const pub = usePublicData()
+  const defenseIds = new Set(pub?.companies.filter((c) => c.tags.includes('방산')).map((c) => c.id))
+  const collected = (pub?.jobs ?? []).filter((j) => j.status === 'open' && j.kr)
+    .map((j) => ({ j, m: techMatch(j, projects) }))
+    .sort((a, b) => Number(defenseIds.has(b.j.companyId)) - Number(defenseIds.has(a.j.companyId)) || (b.m.score ?? -1) - (a.m.score ?? -1) || b.j.firstSeen.localeCompare(a.j.firstSeen)).slice(0, 6)
   const isOpen = (j: Job) => j.alwaysOpen || !j.deadline || (dday(j.deadline) ?? 0) >= 0
   const open = jobs.filter(isOpen)
   const recommended = open.filter((j) => !j.excluded && !apps.some((a) => a.jobId === j.id))
@@ -100,6 +106,19 @@ export default function Dashboard() {
               </Link>))}
           </div>)}
         <p className="mt-3 text-xs text-sub">기술 스택 일치율 기준이며 합격 가능성이 아닙니다.</p>
+      </Section>
+
+      <Section title="새로 수집된 공고" to="/collected">
+        {collected.length === 0 ? <Hint>수집된 한국 근무 공고가 없어요. 방산·대기업은 <Link to="/explore" className="font-semibold text-brand">기업 탐색</Link>에서 채용 페이지를 확인하세요.</Hint> : (
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {collected.map(({ j, m }) => (
+              <a key={j.id} href={j.url} target="_blank" rel="noreferrer" className="rounded-2xl border border-line p-5 transition hover:border-brand hover:shadow-md">
+                <div className="flex items-center justify-between"><CompanyThumb name={j.company} size={40} />{m.score !== null && projects.length > 0 && <span className="text-xl font-bold text-brand">{m.score}%</span>}</div>
+                <div className="mt-3 flex items-center gap-1.5 text-sm text-sub">{j.company}{defenseIds.has(j.companyId) && <Badge tone="red">방산</Badge>}</div>
+                <div className="mt-0.5 line-clamp-2 font-semibold leading-snug">{j.title}</div>
+                <div className="mt-2 text-xs text-sub">{j.location} · 수집 {j.firstSeen}</div>
+              </a>))}
+          </div>)}
       </Section>
 
       <div className="grid gap-x-10 lg:grid-cols-2">

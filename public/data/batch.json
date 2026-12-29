@@ -1,0 +1,112 @@
+{
+ "last": {
+  "at": "2026-12-30T01:00:40+09:00",
+  "jobs": {
+   "amazon": {
+    "count": 5,
+    "ok": true
+   },
+   "anduril": {
+    "count": 135,
+    "ok": true
+   },
+   "anthropic": {
+    "count": 109,
+    "ok": true
+   },
+   "openai": {
+    "count": 191,
+    "ok": true
+   },
+   "palantir": {
+    "count": 76,
+    "ok": true
+   }
+  },
+  "mode": "jobs",
+  "seconds": 37.6,
+  "talent": {},
+  "totals": {
+   "changed": 0,
+   "closed": 0,
+   "kr": 20,
+   "new": 516,
+   "open": 516
+  },
+  "watch": {}
+ },
+ "runs": [
+  {
+   "at": "2026-12-30T01:00:40+09:00",
+   "jobs": {
+    "amazon": {
+     "count": 5,
+     "ok": true
+    },
+    "anduril": {
+     "count": 135,
+     "ok": true
+    },
+    "anthropic": {
+     "count": 109,
+     "ok": true
+    },
+    "openai": {
+     "count": 191,
+     "ok": true
+    },
+    "palantir": {
+     "count": 76,
+     "ok": true
+    }
+   },
+   "mode": "jobs",
+   "seconds": 37.6,
+   "talent": {},
+   "totals": {
+    "changed": 0,
+    "closed": 0,
+    "kr": 20,
+    "new": 516,
+    "open": 516
+   },
+   "watch": {}
+  },
+  {
+   "at": "2026-12-30T00:59:37+09:00",
+   "jobs": {
+    "amazon": {
+     "count": 35,
+     "ok": true
+    },
+    "anduril": {
+     "count": 148,
+     "ok": true
+    },
+    "anthropic": {
+     "count": 110,
+     "ok": true
+    },
+    "openai": {
+     "count": 220,
+     "ok": true
+    },
+    "palantir": {
+     "count": 79,
+     "ok": true
+    }
+   },
+   "mode": "jobs",
+   "seconds": 37.6,
+   "talent": {},
+   "totals": {
+    "changed": 0,
+    "closed": 0,
+    "kr": 50,
+    "new": 592,
+    "open": 592
+   },
+   "watch": {}
+  }
+ ]
+}

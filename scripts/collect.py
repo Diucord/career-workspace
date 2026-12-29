@@ -1,0 +1,207 @@
+"""Career Workspace 수집 배치.
+- 공식 인재상 페이지 → public/data/talent.json
+- 공개 채용 API(Greenhouse/Lever/Ashby/Amazon) → public/data/jobs.json
+- 서버 렌더링되는 채용 안내 페이지의 변경 감지 → public/data/watch.json
+원칙: robots.txt 준수, 로그인·접근 제한 우회 금지, 출처 URL·수집 시각 저장, 소스별 장애 격리, 멱등(변경 없으면 파일 불변).
+"""
+import hashlib, json, re, sys, time, urllib.parse, urllib.robotparser
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+import requests
+from bs4 import BeautifulSoup
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / 'public' / 'data'
+UA = 'career-workspace-personal-bot/1.0 (+https://github.com/Diucord/career-workspace)'
+KST = timezone(timedelta(hours=9))
+NOW = datetime.now(KST)
+TODAY = NOW.strftime('%Y-%m-%d')
+S = requests.Session(); S.headers.update({'User-Agent': UA, 'Accept-Language': 'ko,en;q=0.8', 'Accept-Encoding': 'gzip, deflate'})
+_robots: dict[str, urllib.robotparser.RobotFileParser | None] = {}
+
+def load(name, default):
+    p = OUT / name
+    return json.loads(p.read_text(encoding='utf-8')) if p.exists() else default
+
+def save_if_changed(name, data):
+    p = OUT / name
+    new = json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True) + '\n'
+    if p.exists() and p.read_text(encoding='utf-8') == new:
+        return False
+    p.write_text(new, encoding='utf-8'); return True
+
+def allowed(url: str) -> bool:
+    host = urllib.parse.urlparse(url).netloc
+    if host not in _robots:
+        rp = urllib.robotparser.RobotFileParser()
+        try:
+            r = S.get(f'https://{host}/robots.txt', timeout=10)
+            ok = r.status_code == 200 and 'text/html' not in r.headers.get('content-type', '') and '<html' not in r.text[:200].lower()
+            if ok: rp.parse(r.text.splitlines()); _robots[host] = rp
+            else: _robots[host] = None  # robots.txt 없음 → 제한 없음으로 간주
+        except Exception:
+            _robots[host] = None
+    rp = _robots[host]
+    return True if rp is None else rp.can_fetch(UA, url)
+
+def get(url, **kw):
+    if not allowed(url): raise PermissionError('robots.txt 에서 허용되지 않음')
+    time.sleep(1.0)  # 예의상 간격
+    r = S.get(url, timeout=25, **kw); r.raise_for_status(); return r
+
+# ---------- 인재상 ----------
+def clean_text(html: str) -> str:
+    soup = BeautifulSoup(html, 'html.parser')
+    for t in soup(['script', 'style', 'noscript', 'nav', 'header', 'footer', 'svg', 'form', 'iframe']): t.decompose()
+    best, blen = soup.body or soup, 0
+    for sel in ['main', '#contents', '#content', '#container', '.contents', '.content', '.cont', 'article']:
+        for el in soup.select(sel):
+            n = len(el.get_text(strip=True))
+            if n > blen: best, blen = el, n
+    lines, seen = [], set()
+    for ln in best.get_text('\n').split('\n'):
+        ln = re.sub(r'\s+', ' ', ln).strip()
+        if len(ln) < 2 or ln in seen: continue
+        seen.add(ln); lines.append(ln)
+    return '\n'.join(lines)
+
+def collect_talent(companies, prev):
+    out, status = dict(prev), {}
+    for c in companies:
+        u = c.get('talentUrl')
+        if not u: continue
+        try:
+            text = clean_text(get(u).text)
+            if len(text) < 80: raise ValueError('본문 추출 실패(JS 렌더링 가능성)')
+            text = text[:6000]
+            h = hashlib.sha1(text.encode()).hexdigest()[:12]
+            old = prev.get(c['id'], {})
+            out[c['id']] = {'sourceUrl': u, 'text': text, 'hash': h,
+                            'fetchedAt': old.get('fetchedAt', TODAY) if old.get('hash') == h else TODAY,
+                            'checkedAt': TODAY}
+            status[c['id']] = {'ok': True}
+        except Exception as e:
+            status[c['id']] = {'ok': False, 'error': str(e)[:120]}  # 이전 값은 유지
+    return out, status
+
+# ---------- 공고 ----------
+TECH = ['Python','Java','Kotlin','Go','Rust','TypeScript','JavaScript','React','Node.js','FastAPI','Django','Flask','Spring','PyTorch','TensorFlow','LangChain','LangGraph','LlamaIndex','RAG','LLM','vLLM','Docker','Kubernetes','AWS','GCP','Azure','PostgreSQL','MySQL','MongoDB','Redis','Kafka','Elasticsearch','Neo4j','GraphQL','Terraform','ROS','ROS2','C++','CUDA','Airflow','Spark','MLflow']
+def techs(text):
+    low = text.lower(); out = []
+    for t in TECH:
+        if re.search(r'(^|[^a-z0-9])' + re.escape(t.lower()) + r'($|[^a-z0-9+])', low): out.append(t)
+    return out
+
+ROLE = re.compile(r'\b(software|backend|back-end|platform|infrastructure|developer|swe|sde|research|solutions? architect|forward deployed|ai|ml|llm|agent\w*|machine learning|data scientist|data engineer)\b', re.I)
+SKIP = re.compile(r'\b(sales|recruit\w*|marketing|legal|counsel|finance|account(ant|ing)?|payroll|people|communications|intern|facilities|executive assistant|business development|procurement|supply chain|security guard|mechanical|manufactur\w*|technician|welder|electrician|equipment|environmental|data center|incident|hardware|electrical|construction|operations engineer|customer success|support engineer|program manager)\b', re.I)
+STRONG = re.compile(r'\b(ai|ml|llm|agent\w*|robot\w*|autonom\w*|machine learning|deep learning|applied|forward deployed|computer vision|perception|mlops|llmops)\b', re.I)
+def wanted(title: str, location: str = '') -> bool:
+    # 한국 근무는 SW/백엔드/플랫폼까지 넓게, 해외 근무는 AI·로보틱스 계열 직무만 남긴다
+    if SKIP.search(title): return False
+    return bool(ROLE.search(title)) if is_kr(location) else bool(STRONG.search(title))
+def is_kr(loc: str) -> bool:
+    return bool(re.search(r'korea|seoul|서울|한국|pangyo|판교', loc or '', re.I))
+def strip_html(s: str) -> str:
+    import html
+    return re.sub(r'\s+', ' ', BeautifulSoup(html.unescape(s or ''), 'html.parser').get_text(' ')).strip()
+
+def fetch_greenhouse(c):
+    d = get(f"https://boards-api.greenhouse.io/v1/boards/{c['jobSource']['board']}/jobs?content=true").json()
+    for j in d['jobs']:
+        loc = (j.get('location') or {}).get('name', '')
+        yield dict(src_id=str(j['id']), title=j['title'], url=j['absolute_url'], location=loc, postedAt=(j.get('first_published') or j.get('updated_at') or '')[:10], desc=strip_html(j.get('content', '')))
+
+def fetch_lever(c):
+    for j in get(f"https://api.lever.co/v0/postings/{c['jobSource']['board']}?mode=json").json():
+        cat = j.get('categories') or {}
+        desc = (j.get('descriptionPlain') or '') + ' ' + ' '.join(strip_html(x.get('content', '')) for x in j.get('lists', []))
+        yield dict(src_id=j['id'], title=j['text'], url=j['hostedUrl'], location=cat.get('location', '') or ', '.join(cat.get('allLocations', []) or []),
+                   postedAt=datetime.fromtimestamp(j['createdAt'] / 1000, KST).strftime('%Y-%m-%d') if j.get('createdAt') else '', desc=re.sub(r'\s+', ' ', desc))
+
+def fetch_ashby(c):
+    for j in get(f"https://api.ashbyhq.com/posting-api/job-board/{c['jobSource']['board']}").json().get('jobs', []):
+        if j.get('isListed') is False: continue
+        yield dict(src_id=j['id'], title=j['title'], url=j['jobUrl'], location=j.get('location', ''), postedAt=(j.get('publishedAt') or '')[:10], desc=j.get('descriptionPlain') or strip_html(j.get('descriptionHtml', '')))
+
+def fetch_amazon(c):
+    off = 0
+    while off < 300:
+        d = get(f"https://www.amazon.jobs/en/search.json?result_limit=100&offset={off}&country={c['jobSource']['country']}").json()
+        jobs = d.get('jobs', [])
+        for j in jobs:
+            desc = ' '.join(strip_html(j.get(k, '')) for k in ('description', 'basic_qualifications', 'preferred_qualifications'))
+            yield dict(src_id=str(j['id_icims']), title=j['title'], url='https://www.amazon.jobs' + j['job_path'], location=j.get('normalized_location') or j.get('location', ''),
+                       postedAt='', desc=desc)
+        off += 100
+        if len(jobs) < 100: break
+
+FETCH = {'greenhouse': fetch_greenhouse, 'lever': fetch_lever, 'ashby': fetch_ashby, 'amazon': fetch_amazon}
+
+def collect_jobs(companies, prev_jobs):
+    jobs = {j['id']: j for j in prev_jobs}
+    src_status, new_n, chg_n, closed_n = {}, 0, 0, 0
+    for c in companies:
+        js = c.get('jobSource')
+        if not js: continue
+        try:
+            seen = set()
+            for r in FETCH[js['type']](c):
+                if not wanted(r['title'], r['location']): continue
+                jid = f"{c['id']}:{r['src_id']}"; seen.add(jid)
+                desc = r['desc'][:(2500 if is_kr(r['location']) else 1200)]
+                h = hashlib.sha1((r['title'] + r['location'] + desc).encode()).hexdigest()[:12]
+                old = jobs.get(jid)
+                rec = dict(id=jid, companyId=c['id'], company=c['name'], title=r['title'], url=r['url'], location=r['location'], kr=is_kr(r['location']),
+                           postedAt=r['postedAt'], description=desc, techStack=techs(r['title'] + ' ' + desc), hash=h, status='open',
+                           firstSeen=old['firstSeen'] if old else TODAY, updatedAt=TODAY if (old and old['hash'] != h) else (old or {}).get('updatedAt', ''), closedAt='')
+                if not old: new_n += 1
+                elif old['hash'] != h or old.get('status') == 'closed': chg_n += 1 if old['hash'] != h else 0
+                jobs[jid] = rec
+            # 이번에 성공적으로 가져온 소스에서만 '사라진 공고'를 마감 처리
+            for jid, j in jobs.items():
+                if j['companyId'] == c['id'] and jid not in seen and j['status'] == 'open':
+                    j['status'] = 'closed'; j['closedAt'] = TODAY; closed_n += 1
+            src_status[c['id']] = {'ok': True, 'count': len(seen)}
+        except Exception as e:
+            src_status[c['id']] = {'ok': False, 'error': str(e)[:120]}  # 다른 소스에 영향 없음
+    # 마감 후 30일 지난 공고 삭제
+    cutoff = (NOW - timedelta(days=30)).strftime('%Y-%m-%d')
+    jobs = {k: v for k, v in jobs.items() if not (v['status'] == 'closed' and v['closedAt'] and v['closedAt'] < cutoff)}
+    return sorted(jobs.values(), key=lambda j: (j['companyId'], j['id'])), src_status, dict(new=new_n, changed=chg_n, closed=closed_n)
+
+# ---------- 채용 안내 페이지 변경 감지 ----------
+def collect_watch(companies, prev):
+    out, status = dict(prev), {}
+    for c in companies:
+        u = c.get('watchUrl')
+        if not u: continue
+        try:
+            text = clean_text(get(u).text)
+            h = hashlib.sha1(text.encode()).hexdigest()[:12]
+            old = prev.get(c['id'])
+            out[c['id']] = {'url': u, 'hash': h, 'checkedAt': TODAY, 'changedAt': (TODAY if old and old['hash'] != h else (old or {}).get('changedAt', ''))}
+            status[c['id']] = {'ok': True}
+        except Exception as e:
+            status[c['id']] = {'ok': False, 'error': str(e)[:120]}
+    return out, status
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    started = time.time()
+    companies = json.loads((ROOT / 'scripts' / 'companies.json').read_text(encoding='utf-8'))
+    only = sys.argv[1] if len(sys.argv) > 1 else 'all'
+    talent, t_st, watch, w_st, jobs, j_st, stats = load('talent.json', {}), {}, load('watch.json', {}), {}, load('jobs.json', []), {}, dict(new=0, changed=0, closed=0)
+    if only in ('all', 'talent'): talent, t_st = collect_talent(companies, talent)
+    if only in ('all', 'watch'): watch, w_st = collect_watch(companies, watch)
+    if only in ('all', 'jobs'): jobs, j_st, stats = collect_jobs(companies, jobs)
+    public = [{k: v for k, v in c.items() if k != 'jobSource'} | {'autoJobs': bool(c.get('jobSource'))} for c in companies]
+    changed = [save_if_changed('companies.json', public), save_if_changed('talent.json', talent), save_if_changed('watch.json', watch), save_if_changed('jobs.json', jobs)]
+    batch = load('batch.json', {'runs': []})
+    run = {'at': NOW.isoformat(timespec='seconds'), 'seconds': round(time.time() - started, 1), 'mode': only, 'jobs': j_st, 'talent': t_st, 'watch': w_st,
+           'totals': {**stats, 'open': sum(1 for j in jobs if j['status'] == 'open'), 'kr': sum(1 for j in jobs if j['status'] == 'open' and j['kr'])}}
+    batch['runs'] = ([run] + batch['runs'])[:14]; batch['last'] = run
+    if any(changed): save_if_changed('batch.json', batch)   # 데이터 변화가 없는 날은 커밋 노이즈를 만들지 않음
+    print(json.dumps(run, ensure_ascii=False, indent=1))
+
+if __name__ == '__main__':
+    main()

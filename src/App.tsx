@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { HashRouter, NavLink, Route, Routes, useNavigate } from 'react-router-dom'
 import { LayoutDashboard, Sparkles, Briefcase, Building2, KanbanSquare, UserRound, FileText, ScrollText, FolderKanban,
-  PenLine, ClipboardCheck, MessagesSquare, CalendarCheck, Wrench, Clock, Settings as Cog, Search, Menu, ChevronDown } from 'lucide-react'
+  PenLine, ClipboardCheck, MessagesSquare, CalendarCheck, Wrench, Clock, Settings as Cog, Search, Menu, ChevronDown, Radar, Compass } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import Dashboard from './pages/Dashboard'
 import Recommend from './pages/Recommend'
@@ -16,13 +16,16 @@ import Tasks from './pages/Tasks'
 import Settings from './pages/Settings'
 import Placeholder from './pages/Placeholder'
 import Skills from './pages/Skills'
+import Explore from './pages/Explore'
+import Collected from './pages/Collected'
+import Batch from './pages/Batch'
 import { useCollection } from './lib/store'
 import type { Company, Job } from './lib/types'
 
 type NavItem = readonly [string, string, LucideIcon]
 const NAV_GROUPS: { label: string; items: readonly NavItem[] }[] = [
   { label: '', items: [['/', '대시보드', LayoutDashboard]] },
-  { label: '채용', items: [['/recommend', '맞춤 추천 공고', Sparkles], ['/jobs', '채용 공고', Briefcase], ['/companies', '회사 마스터', Building2], ['/applications', '지원 현황', KanbanSquare]] },
+  { label: '채용', items: [['/recommend', '맞춤 추천 공고', Sparkles], ['/collected', '수집 공고', Radar], ['/jobs', '채용 공고', Briefcase], ['/explore', '기업 탐색', Compass], ['/companies', '회사 마스터', Building2], ['/applications', '지원 현황', KanbanSquare]] },
   { label: '내 커리어', items: [['/career', '커리어 마스터', UserRound]] },
   { label: '지원 서류', items: [['/resume', '이력서', FileText], ['/career-desc', '경력기술서', ScrollText], ['/portfolio', '포트폴리오', FolderKanban], ['/cover-letters', '자기소개서', PenLine], ['/review', 'HR 서류 평가·첨삭', ClipboardCheck]] },
   { label: '준비', items: [['/interview', '면접 준비', MessagesSquare], ['/tasks', '일정 및 할 일', CalendarCheck]] },
@@ -108,7 +111,10 @@ function Shell() {
             <Route path="/interview" element={<Interview />} />
             <Route path="/tasks" element={<Tasks />} />
             <Route path="/skills" element={<Skills />} />
-            <Route path="/batch" element={<Placeholder title="배치 관리" stage="2단계" items={['GitHub Actions 매일 07:00 KST 공고 수집', '실행 로그, 수집처별 오류, 수동 실행']} />} />
+            <Route path="/batch" element={<Batch />} />
+            <Route path="/collected" element={<Collected />} />
+            <Route path="/explore" element={<Explore />} />
+            <Route path="/explore/:id" element={<Explore />} />
             <Route path="/settings" element={<Settings />} />
           </Routes>
       </main>
