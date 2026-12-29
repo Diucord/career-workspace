@@ -5,6 +5,7 @@ import { PageHeader, Tabs, Card, Badge, Btn, Empty, Modal, dday, today } from '.
 import { EntityForm, type FieldSpec } from '../components/EntityForm'
 import { useCollection } from '../lib/store'
 import { techMatch } from '../lib/match'
+import { parseJobText } from '../lib/skills/jobParser'
 import type { Application, Company, Job, Project } from '../lib/types'
 
 const TABS = ['전체', '신규', '미지원', '관심 공고', '지원 예정', '지원 완료', '마감 임박', '마감 공고', '상시채용'] as const
@@ -38,6 +39,8 @@ export default function Jobs() {
   const [tab, setTab] = useState<(typeof TABS)[number]>('전체')
   const [q, setQ] = useState('')
   const [editing, setEditing] = useState<Job | 'new' | null>(null)
+  const [paste, setPaste] = useState<string | null>(null)
+  const [draft, setDraft] = useState<Omit<Job, 'id'>>(blank)
 
   const appOf = (j: Job) => apps.items.find((a) => a.jobId === j.id)
   const closed = (j: Job) => !j.alwaysOpen && !!j.deadline && (dday(j.deadline) ?? 1) < 0
@@ -77,12 +80,12 @@ export default function Jobs() {
   return (
     <div>
       <PageHeader title="채용 공고" desc="공고를 직접 등록하거나, 원티드·사람인 등에서 확인한 공고를 옮겨 적습니다. 자동 수집은 배치 단계에서 연결됩니다."
-        actions={<Btn kind="primary" onClick={() => setEditing('new')}><Plus size={16} />공고 등록</Btn>} />
+        actions={<><Btn onClick={() => setPaste('')}>공고 붙여넣기</Btn><Btn kind="primary" onClick={() => { setDraft(blank); setEditing('new') }}><Plus size={16} />공고 등록</Btn></>} />
       <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="기업명·공고명·기술 검색"
         className="mb-3 w-full rounded-lg border border-line bg-white px-3 py-2 text-sm outline-none focus:border-brand" />
       <Tabs tabs={TABS} value={tab} onChange={setTab} />
       {list.length === 0 ? <Empty>{jobs.items.length ? '조건에 맞는 공고가 없습니다.' : '등록된 공고가 없습니다. "공고 등록"으로 시작하세요.'}</Empty> : (
-        <div className="space-y-3">
+        <div className="space-y-4">
           {list.map((j) => {
             const a = appOf(j); const d = dday(j.deadline); const m = techMatch(j, projects)
             return (
@@ -120,10 +123,18 @@ export default function Jobs() {
           })}
         </div>
       )}
+      {paste !== null && (
+        <Modal title="공고 붙여넣기" onClose={() => setPaste(null)}>
+          <p className="mb-3 text-sm text-sub">원티드·사람인·기업 채용 페이지에서 공고 본문을 복사해 붙여 넣으세요. 주요 업무, 자격 요건, 우대사항, 기술 스택, 마감일을 규칙으로 추출하고, 못 찾은 칸은 비워 둡니다. 추출 후 등록 화면에서 확인·수정할 수 있습니다.</p>
+          <textarea className="w-full rounded-xl border border-[#e1e5ea] p-4 text-sm outline-none focus:border-brand" rows={12} value={paste} onChange={(e) => setPaste(e.target.value)} placeholder="공고 전문을 붙여 넣으세요 (첫 줄은 공고명으로 인식)" />
+          <div className="mt-4 flex justify-end gap-2"><Btn onClick={() => setPaste(null)}>취소</Btn>
+            <Btn kind="primary" disabled={!paste.trim()} onClick={() => { setDraft({ ...blank, ...parseJobText(paste) }); setPaste(null); setEditing('new') }}>추출하고 등록 화면으로</Btn></div>
+        </Modal>
+      )}
       {editing && (
         <Modal title={editing === 'new' ? '공고 등록' : '공고 수정'} onClose={() => setEditing(null)}>
           <EntityForm fields={fields.map((f) => f.key === 'company' ? { ...f, placeholder: '목록에 없으면 회사 마스터에 자동 등록' } : f)}
-            initial={(editing === 'new' ? blank : editing) as unknown as Record<string, unknown>}
+            initial={(editing === 'new' ? draft : editing) as unknown as Record<string, unknown>}
             onCancel={() => setEditing(null)} onSubmit={save} />
         </Modal>
       )}

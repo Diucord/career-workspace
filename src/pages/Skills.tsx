@@ -22,7 +22,7 @@ export default function Skills() {
       <PageHeader title="스킬 관리" desc="분석·검수 기능을 모듈 단위로 관리합니다. 규칙 기반은 바로 실행되고, LLM 스킬은 API 연동 후 활성화됩니다." />
       <Tabs tabs={FILTERS} value={filter} onChange={setFilter} />
       {list.length === 0 ? <Empty>해당하는 스킬이 없습니다.</Empty> : (
-        <div className="grid gap-3 md:grid-cols-2">
+        <div className="grid gap-5 md:grid-cols-2">
           {list.map((s) => (
             <Card key={s.id}>
               <div className="flex items-start justify-between gap-2">

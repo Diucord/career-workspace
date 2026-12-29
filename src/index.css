@@ -7,14 +7,16 @@
   --color-brand-soft: #e8f3ff;
   --color-ink: #191f28;
   --color-sub: #6b7684;
-  --color-line: #e5e8eb;
-  --color-bg: #f4f5f7;
+  --color-line: #eceff3;
+  --color-bg: #f2f4f6;
 }
 
+html { -webkit-font-smoothing: antialiased; letter-spacing: -0.01em; }
 body { background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); }
 @media print {
   aside, header, .no-print { display: none !important; }
-  body { background: #fff; }
+  html { -webkit-font-smoothing: antialiased; letter-spacing: -0.01em; }
+body { background: #fff; }
   main { padding: 0 !important; }
   .print-area { box-shadow: none !important; border: 0 !important; }
 }

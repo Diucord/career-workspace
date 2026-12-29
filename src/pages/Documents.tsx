@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
-import { Printer, Copy, Save, Lock, Trash2 } from 'lucide-react'
-import { PageHeader, Card, Badge, Btn, Empty, inputCls, today } from '../components/ui'
+import { Link } from 'react-router-dom'
+import { Printer, Copy, Save, Lock, Trash2, RefreshCw, Pencil, Download } from 'lucide-react'
+import { PageHeader, Card, Badge, Btn, Empty, Modal, inputCls, today } from '../components/ui'
 import { useCollection, useDoc } from '../lib/store'
 import type { DocItem, Education, Employment, Extra, Profile, Project } from '../lib/types'
 
@@ -65,22 +66,29 @@ export default function Documents({ kind }: { kind: 'resume' | 'career-desc' }) 
   const [excluded, setExcluded] = useState<Set<string>>(new Set())
   const [company, setCompany] = useState('')
   const [onlyPublic, setOnlyPublic] = useState(false)
+  const [draft, setDraft] = useState<string | null>(null)
+  const [opened, setOpened] = useState<DocItem | null>(null)
 
   const label = kind === 'resume' ? '이력서' : '경력기술서'
   const chosen = projects.filter((p) => !excluded.has(p.id) && (!onlyPublic || p.isPublic))
   const md = useMemo(() => build(kind, profile, [...emps].sort((a, b) => (b.start || '').localeCompare(a.start || '')),
     [...chosen].sort((a, b) => (b.start || '').localeCompare(a.start || '')), edu, extras), [kind, profile, emps, chosen, edu, extras])
+  const text = draft ?? md
+  const download = (name: string, body: string) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], { type: 'text/markdown' })); a.download = name; a.click() }
   const mine = docs.items.filter((d) => d.kind === kind)
   const empty = !emps.length && !projects.length
 
   return (
     <div>
       <PageHeader title={label} desc="커리어 마스터에서 자동 구성합니다. 기업별로 포함할 프로젝트를 고르고 스냅샷으로 저장하세요."
-        actions={<><Btn onClick={() => window.print()}><Printer size={15} />인쇄 / PDF</Btn>
-          <Btn onClick={() => navigator.clipboard.writeText(md)}><Copy size={15} />복사</Btn></>} />
-      {empty ? <Empty>커리어 마스터에 재직 정보와 프로젝트를 먼저 입력하세요.</Empty> : (
-        <div className="grid gap-4 lg:grid-cols-[280px_1fr]">
-          <div className="no-print space-y-3">
+        actions={<><Btn onClick={() => setDraft(null)}><RefreshCw size={15} />마스터에서 다시 생성</Btn>
+          <Btn onClick={() => setDraft(draft ?? md)}><Pencil size={15} />직접 편집</Btn>
+          <Btn onClick={() => navigator.clipboard.writeText(text)}><Copy size={15} />복사</Btn>
+          <Btn onClick={() => download(`${label}${company ? '-' + company : ''}.md`, text)}><Download size={15} />다운로드</Btn>
+          <Btn onClick={() => window.print()}><Printer size={15} />인쇄 / PDF</Btn></>} />
+      {empty ? <Empty>커리어 마스터에 재직 정보와 프로젝트를 먼저 입력하세요.<br /><Link to="/career" className="mt-3 inline-block font-semibold text-brand">커리어 마스터에서 입력하기 →</Link></Empty> : (
+        <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
+          <div className="no-print space-y-5">
             <Card>
               <div className="mb-2 text-sm font-semibold">포함할 프로젝트</div>
               {projects.map((p) => (
@@ -96,11 +104,16 @@ export default function Documents({ kind }: { kind: 'resume' | 'career-desc' }) 
               <div className="mb-2 text-sm font-semibold">스냅샷 저장</div>
               <input className={inputCls} placeholder="대상 기업 (선택)" value={company} onChange={(e) => setCompany(e.target.value)} />
               <Btn kind="primary" className="mt-2 w-full justify-center" onClick={() => {
-                docs.add({ kind, title: `${label}${company ? ' - ' + company : ' (마스터)'}`, company, status: '초안', content: md, createdAt: today() })
+                docs.add({ kind, title: `${label}${company ? ' - ' + company : ' (마스터)'}`, company, status: '초안', content: text, createdAt: today() })
               }}><Save size={15} />저장</Btn>
             </Card>
           </div>
-          <Card className="print-area"><pre className="whitespace-pre-wrap break-words font-sans text-sm leading-relaxed">{md}</pre></Card>
+          <Card className="print-area">
+            {draft !== null ? <>
+              <div className="no-print mb-2 text-xs text-sub">편집 중 — "마스터에서 다시 생성"을 누르면 편집 내용이 사라집니다.</div>
+              <textarea className={inputCls + ' min-h-[480px] font-mono'} value={draft} onChange={(e) => setDraft(e.target.value)} />
+            </> : <pre className="whitespace-pre-wrap break-words font-sans text-[15px] leading-8">{md}</pre>}
+          </Card>
         </div>
       )}
       <h2 className="no-print mb-3 mt-8 text-lg font-bold">저장된 {label}</h2>
@@ -116,6 +129,7 @@ export default function Documents({ kind }: { kind: 'resume' | 'career-desc' }) 
                     if (e.target.value === '제출 완료' && !confirm('제출 완료로 확정하면 이 문서는 더 이상 수정·삭제할 수 없습니다.')) return
                     docs.update(d.id, { status: e.target.value })
                   }}>{STATUSES.map((s) => <option key={s}>{s}</option>)}</select>
+                  <Btn onClick={() => setOpened(d)}>{locked ? '열기' : '열기·편집'}</Btn>
                   <Btn onClick={() => navigator.clipboard.writeText(d.content)}><Copy size={14} /></Btn>
                   {!locked && <Btn kind="danger" onClick={() => { if (confirm('삭제할까요?')) docs.remove(d.id) }}><Trash2 size={14} /></Btn>}
                 </div>
@@ -124,6 +138,11 @@ export default function Documents({ kind }: { kind: 'resume' | 'career-desc' }) 
           )
         })}
       </div>
+      {opened && (() => { const d = docs.items.find((x) => x.id === opened.id)!; const locked = d.status === '제출 완료'; return (
+        <Modal title={d.title} onClose={() => setOpened(null)}>
+          {locked && <p className="mb-2 text-sm text-sub">제출 완료된 스냅샷은 수정할 수 없습니다.</p>}
+          <textarea className={inputCls + ' min-h-[420px] font-mono'} readOnly={locked} value={d.content} onChange={(e) => docs.update(d.id, { content: e.target.value })} />
+        </Modal>) })()}
     </div>
   )
 }

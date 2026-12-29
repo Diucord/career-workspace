@@ -11,7 +11,18 @@ function load<T>(key: string, fallback: T): T {
   if (!cache.has(key)) {
     const raw = localStorage.getItem(PREFIX + key)
     let v: unknown = fallback
-    if (raw != null) { try { v = JSON.parse(raw) } catch { v = fallback } }
+    if (raw != null) {
+      try { v = JSON.parse(raw) } catch { v = fallback }
+      if (key === 'skills' && Array.isArray(v)) { // 새 스킬·구현 상태를 기존 저장본에 병합 (사용자 수정값은 유지)
+        const have = v as { id: string }[]
+        const merged = SKILL_SEEDS.map((s) => {
+          const old = have.find((x) => x.id === s.key) as Record<string, unknown> | undefined
+          const base = { id: s.key, ...s, version: '1.0.0', enabled: s.implemented, prompt: s.prompt ?? '' }
+          return old ? { ...base, ...old, implemented: s.implemented, kind: s.kind, key: s.key, enabled: s.implemented ? (old.enabled ?? true) : false } : base
+        })
+        v = merged
+      }
+    }
     else if (key === 'interviewQs') {
       v = SEED_QUESTIONS.map((q, i) => ({ id: `seed-${i}`, ...q, answer: '', prepared: false, seed: true }))
       localStorage.setItem(PREFIX + key, JSON.stringify(v))

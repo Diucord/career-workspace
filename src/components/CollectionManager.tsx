@@ -18,11 +18,11 @@ export function CollectionManager<T extends Rec>({ storeKey, label, fields, blan
 
   return (
     <div>
-      <div className="mb-3 flex justify-end">
+      <div className="mb-5 flex justify-end">
         <Btn kind="primary" onClick={() => setEditing('new')}><Plus size={16} />{label} 추가</Btn>
       </div>
       {list.length === 0 ? <Empty>{emptyText ?? `등록된 ${label}이(가) 없습니다. 위 버튼으로 직접 입력하세요.`}</Empty> : (
-        <div className="space-y-3">
+        <div className="space-y-4">
           {list.map((it) => (
             <Card key={it.id}>
               <div className="flex items-start justify-between gap-3">

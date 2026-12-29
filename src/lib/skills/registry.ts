@@ -10,7 +10,7 @@ export const SKILL_SEEDS: Seed[] = [
   s('ai_tell_checker', 'AI 티 검수', '자기소개서·포트폴리오의 AI 티 나는 표현 6종과 문장 길이 균일성을 규칙으로 검사한다.', 'rule', true),
   s('company_research', '기업 분석', '공식 자료 기반 기업 분석', 'llm'),
   s('job_collector', '채용 공고 수집', '허용된 경로에서 공고 수집 (배치)', 'rule'),
-  s('job_parser', '채용 공고 정규화', '공고 필드 파싱·정규화', 'rule'),
+  s('job_parser', '채용 공고 정규화', '붙여넣은 공고 텍스트에서 업무·자격·우대·기술 스택·마감일을 규칙으로 추출 (채용 공고 > 공고 붙여넣기)', 'rule', true),
   s('job_matcher', '직무 매칭', '커리어 마스터와 공고 비교', 'llm'),
   s('job_recommender', '맞춤 공고 추천', '매칭 결과 기반 추천', 'rule'),
   s('company_strategy', '기업별 지원 전략', '인재상·공고와 경력 연결', 'llm'),

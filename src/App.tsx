@@ -18,12 +18,13 @@ import Skills from './pages/Skills'
 import { useCollection } from './lib/store'
 import type { Company, Job } from './lib/types'
 
-const NAV = [
-  ['/', '대시보드', LayoutDashboard], ['/recommend', '맞춤 추천 공고', Sparkles], ['/jobs', '채용 공고', Briefcase],
-  ['/companies', '회사 마스터', Building2], ['/applications', '지원 현황', KanbanSquare], ['/career', '커리어 마스터', UserRound],
-  ['/resume', '이력서', FileText], ['/career-desc', '경력기술서', ScrollText], ['/portfolio', '포트폴리오', FolderKanban],
-  ['/cover-letters', '자기소개서', PenLine], ['/review', 'HR 서류 평가·첨삭', ClipboardCheck], ['/interview', '면접 준비', MessagesSquare],
-  ['/tasks', '일정 및 할 일', CalendarCheck], ['/skills', '스킬 관리', Wrench], ['/batch', '배치 관리', Clock], ['/settings', '환경 설정', Cog],
+const NAV_GROUPS = [
+  { label: '', items: [['/', '대시보드', LayoutDashboard]] },
+  { label: '채용', items: [['/recommend', '맞춤 추천 공고', Sparkles], ['/jobs', '채용 공고', Briefcase], ['/companies', '회사 마스터', Building2], ['/applications', '지원 현황', KanbanSquare]] },
+  { label: '내 커리어', items: [['/career', '커리어 마스터', UserRound]] },
+  { label: '지원 서류', items: [['/resume', '이력서', FileText], ['/career-desc', '경력기술서', ScrollText], ['/portfolio', '포트폴리오', FolderKanban], ['/cover-letters', '자기소개서', PenLine], ['/review', 'HR 서류 평가·첨삭', ClipboardCheck]] },
+  { label: '준비', items: [['/interview', '면접 준비', MessagesSquare], ['/tasks', '일정 및 할 일', CalendarCheck]] },
+  { label: '시스템', items: [['/skills', '스킬 관리', Wrench], ['/batch', '배치 관리', Clock], ['/settings', '환경 설정', Cog]] },
 ] as const
 
 function Search_() {
@@ -37,9 +38,9 @@ function Search_() {
   ] : []
   return (
     <div className="relative w-full max-w-md">
-      <Search size={16} className="absolute left-3 top-2.5 text-sub" />
+      <Search size={16} className="absolute left-3.5 top-3 text-sub" />
       <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="공고·회사 검색"
-        className="w-full rounded-lg bg-bg py-2 pl-9 pr-3 text-sm outline-none focus:ring-2 focus:ring-brand-soft" />
+        className="w-full rounded-xl bg-white py-2.5 pl-10 pr-4 text-sm outline-none focus:ring-4 focus:ring-brand-soft" />
       {hits.length > 0 && (
         <div className="absolute z-40 mt-1 w-full rounded-xl border border-line bg-white p-1 shadow-lg">
           {hits.map((h) => (
@@ -55,23 +56,29 @@ function Shell() {
   const [open, setOpen] = useState(false)
   return (
     <div className="flex min-h-screen">
-      <aside className={`fixed inset-y-0 left-0 z-30 w-56 shrink-0 overflow-y-auto border-r border-line bg-white p-3 transition-transform lg:static lg:translate-x-0 ${open ? 'translate-x-0' : '-translate-x-full'}`}>
-        <div className="px-3 py-4 text-lg font-bold text-brand">Career Workspace</div>
-        <nav className="space-y-0.5">
-          {NAV.map(([to, label, Icon]) => (
-            <NavLink key={to} to={to} end={to === '/'} onClick={() => setOpen(false)}
-              className={({ isActive }) => `flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium ${isActive ? 'bg-brand-soft text-brand-dark' : 'text-sub hover:bg-bg hover:text-ink'}`}>
-              <Icon size={17} />{label}
-            </NavLink>))}
+      <aside className={`fixed inset-y-0 left-0 z-30 w-64 shrink-0 overflow-y-auto bg-white px-4 py-5 transition-transform lg:static lg:translate-x-0 ${open ? 'translate-x-0' : '-translate-x-full'}`}>
+        <div className="mb-8 px-3 text-xl font-bold tracking-tight">Career <span className="text-brand">Workspace</span></div>
+        <nav className="space-y-6">
+          {NAV_GROUPS.map((g) => (
+            <div key={g.label || 'home'}>
+              {g.label && <div className="mb-1.5 px-3 text-xs font-semibold text-[#8b95a1]">{g.label}</div>}
+              <div className="space-y-1">
+                {g.items.map(([to, label, Icon]) => (
+                  <NavLink key={to} to={to} end={to === '/'} onClick={() => setOpen(false)}
+                    className={({ isActive }) => `flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-medium transition-colors ${isActive ? 'bg-brand-soft text-brand-dark' : 'text-[#4e5968] hover:bg-bg'}`}>
+                    <Icon size={18} />{label}
+                  </NavLink>))}
+              </div>
+            </div>))}
         </nav>
       </aside>
       {open && <div className="fixed inset-0 z-20 bg-black/30 lg:hidden" onClick={() => setOpen(false)} />}
       <div className="min-w-0 flex-1">
-        <header className="sticky top-0 z-10 flex items-center gap-3 border-b border-line bg-white/90 px-4 py-3 backdrop-blur">
+        <header className="sticky top-0 z-10 flex items-center gap-3 bg-bg/80 px-6 py-4 backdrop-blur">
           <button className="cursor-pointer lg:hidden" aria-label="메뉴" onClick={() => setOpen(true)}><Menu size={22} /></button>
           <Search_ />
         </header>
-        <main className="mx-auto max-w-6xl p-4 md:p-8">
+        <main className="mx-auto max-w-5xl px-5 pb-20 pt-6 md:px-10 md:pt-10">
           <Routes>
             <Route path="/" element={<Dashboard />} />
             <Route path="/recommend" element={<Recommend />} />

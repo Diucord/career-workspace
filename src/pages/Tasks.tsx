@@ -25,7 +25,7 @@ export default function Tasks() {
           <Btn kind="primary" type="submit">추가</Btn>
         </form>
       </Card>
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-5 md:grid-cols-2">
         <div>
           <h2 className="mb-2 font-bold">할 일</h2>
           {items.length === 0 ? <Empty>할 일이 없습니다.</Empty> : (

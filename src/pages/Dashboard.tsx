@@ -33,12 +33,12 @@ export default function Dashboard() {
   return (
     <div>
       <PageHeader title="대시보드" desc="입력한 데이터 기준 현황입니다." />
-      <div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
+      <div className="mb-8 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
         {tiles.map(([l, n, to]) => (
           <Link key={l} to={to}><Card className="hover:border-brand"><div className="text-xs text-sub">{l}</div><div className="mt-1 text-3xl font-bold">{n}</div></Card></Link>
         ))}
       </div>
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-5 md:grid-cols-2">
         <Card><h3 className="mb-3 font-bold">마감 임박 공고</h3>
           {soon.length === 0 ? <p className="text-sm text-sub">7일 내 마감 공고가 없습니다.</p> : soon.map((j) => (
             <div key={j.id} className="flex items-center justify-between py-1 text-sm"><span>{j.company} · {j.title}</span><Badge tone="red">D-{dday(j.deadline)}</Badge></div>))}</Card>

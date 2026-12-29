@@ -29,13 +29,13 @@ export function EntityForm({ fields, initial, onSubmit, onCancel, submitLabel = 
   }
 
   return (
-    <form onSubmit={submit} className="grid grid-cols-2 gap-3">
+    <form onSubmit={submit} className="grid grid-cols-2 gap-x-4 gap-y-5">
       {fields.map((f) => {
         const t = f.type ?? 'text'
         const wide = f.wide || t === 'textarea' || t === 'tags' || t === 'url'
         return (
           <label key={f.key} className={`block text-sm ${wide ? 'col-span-2' : 'col-span-2 sm:col-span-1'}`}>
-            {t !== 'checkbox' && <span className="mb-1 block font-medium text-sub">{f.label}{f.required && <b className="text-brand"> *</b>}</span>}
+            {t !== 'checkbox' && <span className="mb-1.5 block text-[13px] font-semibold text-sub">{f.label}{f.required && <b className="text-brand"> *</b>}</span>}
             {t === 'textarea' ? (
               <textarea className={inputCls} rows={f.rows ?? 3} required={f.required} placeholder={f.placeholder}
                 value={(v[f.key] as string) ?? ''} onChange={(e) => set(f.key, e.target.value)} />
@@ -60,7 +60,7 @@ export function EntityForm({ fields, initial, onSubmit, onCancel, submitLabel = 
           </label>
         )
       })}
-      <div className="col-span-2 mt-2 flex justify-end gap-2">
+      <div className="col-span-2 mt-4 flex justify-end gap-2">
         <Btn onClick={onCancel}>취소</Btn>
         <Btn kind="primary" type="submit">{submitLabel}</Btn>
       </div>

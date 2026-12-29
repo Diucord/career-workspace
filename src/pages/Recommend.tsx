@@ -20,7 +20,7 @@ export default function Recommend() {
       <PageHeader title="맞춤 추천 공고" desc="내 프로젝트 기술 스택과 공고 요구 기술의 일치율로 정렬합니다. 규칙 기반 계산이며 합격 확률이 아닙니다." />
       {projects.length === 0 ? <Empty>커리어 마스터에 프로젝트와 기술 스택을 먼저 입력하세요. <Link to="/career" className="text-brand">입력하러 가기</Link></Empty>
         : ranked.length === 0 ? <Empty>기술 스택이 입력된 미지원·진행 중 공고가 없습니다.</Empty> : (
-          <div className="space-y-3">
+          <div className="space-y-4">
             {ranked.map(({ j, m }) => (
               <Card key={j.id}>
                 <div className="flex items-start justify-between gap-4">
