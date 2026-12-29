@@ -135,7 +135,42 @@ def fetch_amazon(c):
         off += 100
         if len(jobs) < 100: break
 
-FETCH = {'greenhouse': fetch_greenhouse, 'lever': fetch_lever, 'ashby': fetch_ashby, 'amazon': fetch_amazon}
+# ---------- Playwright(브라우저 렌더링) 소스: robots.txt가 허용하는 공식 채용 포털만 ----------
+_hanwhain_cache = None
+def _hanwhain_rows():
+    """한화인(한화그룹 공식 채용 포털) 목록은 JS로 렌더링된다. 목록 화면만 읽고 로그인·비공개 화면은 접근하지 않는다."""
+    global _hanwhain_cache
+    if _hanwhain_cache is not None: return _hanwhain_cache
+    url = 'https://www.hanwhain.com/portal/apply/recruit'
+    if not allowed(url): raise PermissionError('robots.txt 에서 허용되지 않음')
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        try:
+            pg = b.new_page(user_agent=UA)
+            pg.goto(url, wait_until='networkidle', timeout=40000)
+            pg.wait_for_selector('.recruit-title', timeout=15000)
+            rows = []
+            for li in pg.query_selector_all('li:has(.affiliate-name)'):
+                aff = li.query_selector('.affiliate-name').inner_text().strip()
+                title = (li.query_selector('.recruit-title').get_attribute('title') or '').strip()
+                terms = (li.query_selector('.terms').inner_text().strip() if li.query_selector('.terms') else '')
+                if title: rows.append((aff, title, terms))
+        finally:
+            b.close()
+    time.sleep(1)
+    _hanwhain_cache = rows
+    return rows
+
+def fetch_hanwhain(c):
+    for aff, title, terms in _hanwhain_rows():
+        if not any(aff.startswith(a) for a in c['jobSource']['affiliates']): continue
+        start = (re.match(r'(\d{4})\.(\d{2})\.(\d{2})', terms) or [None])
+        posted = '-'.join(start.groups()) if hasattr(start, 'groups') else ''
+        yield dict(src_id=hashlib.sha1((aff + title + posted).encode()).hexdigest()[:10], title=title, url='https://www.hanwhain.com/portal/apply/recruit',
+                   location='대한민국', postedAt=posted, desc=f'{aff} · 접수 {terms}')
+
+FETCH = {'hanwhain': fetch_hanwhain, 'greenhouse': fetch_greenhouse, 'lever': fetch_lever, 'ashby': fetch_ashby, 'amazon': fetch_amazon}
 
 def collect_jobs(companies, prev_jobs):
     jobs = {j['id']: j for j in prev_jobs}

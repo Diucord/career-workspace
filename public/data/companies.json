@@ -113,7 +113,7 @@
  },
  {
   "applyUrl": "https://www.hanwhain.com/",
-  "autoJobs": false,
+  "autoJobs": true,
   "careersUrl": "https://www.hanwhaaerospace.com/kor/careers/recruit.do",
   "homepage": "https://www.hanwhaaerospace.com/",
   "id": "hanwha-aerospace",
@@ -128,7 +128,7 @@
  },
  {
   "applyUrl": "https://www.hanwhain.com/",
-  "autoJobs": false,
+  "autoJobs": true,
   "careersUrl": "https://www.hanwhasystems.com/kr/recruit/recruit3.do",
   "homepage": "https://www.hanwhasystems.com/",
   "id": "hanwha-systems",
@@ -158,7 +158,7 @@
  },
  {
   "applyUrl": "https://recruit-hanwhaocean.com",
-  "autoJobs": false,
+  "autoJobs": true,
   "careersUrl": "https://www.hanwhaocean.com/careers/ri/",
   "homepage": "https://www.hanwhaocean.com/",
   "id": "hanwha-ocean",
