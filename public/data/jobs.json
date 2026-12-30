@@ -54,7 +54,7 @@
   "url": "https://careers.airbnb.com/positions/7716341?gh_jid=7716341"
  },
  {
-  "closedAt": "",
+  "closedAt": "2026-12-30",
   "company": "Airbnb",
   "companyId": "airbnb",
   "description": "Airbnb was born in 2007 when two hosts welcomed three guests to their San Francisco home, and has since grown to over 5 million hosts who have welcomed over 2 billion guest arrivals in almost every country across the globe. Every day, hosts offer unique stays and experiences that make it possible for guests to connect with communities in a more authentic way. The Community You Will Join: Machine Learning and Artificial Intelligence are at the heart of the Airbnb product. From Trust to Payments, and from Customer Service to Marketing we rely on ML to ensure that guests and hosts have the best possible experience with Airbnb. The Core ML team in Assistance Engineering is the team responsible for adopting the Agentic AI technologies to enable an intelligent, scalable and exceptional customer service experience. We are responsible for developing the Chat AI assistant, Voice AI Assistant and more! The team is constantly exploring the SOTA Agentic architecture, develops and enhances various AI models, ML services and leverages tools including SFT, Reinforcement learning, Distillation, RAG/Search, LLM evaluation and testing automation, feedback-based learning and guardrail for a wide rang",
@@ -64,7 +64,7 @@
   "kr": false,
   "location": "Remote-USA",
   "postedAt": "2026-04-20",
-  "status": "open",
+  "status": "closed",
   "techStack": [
    "RAG",
    "LLM"
@@ -303,7 +303,7 @@
   "url": "https://careers.airbnb.com/positions/8401203?gh_jid=8401203"
  },
  {
-  "closedAt": "",
+  "closedAt": "2026-12-30",
   "company": "Airbnb",
   "companyId": "airbnb",
   "description": "Airbnb was born in 2007 when two hosts welcomed three guests to their San Francisco home, and has since grown to over 5 million hosts who have welcomed over 2 billion guest arrivals in almost every country across the globe. Every day, hosts offer unique stays and experiences that make it possible for guests to connect with communities in a more authentic way. The Community You Will Join: The Assistance Engineering team builds world-class tools for Airbnb's global network of support agents, so guests and hosts get a great experience 24/7, 365 days a year. Airbnb's operational staff must scale with our user base, and we own the entire tech stack behind their success. Within Assistance Engineering, Assistance Foundations builds the shared platforms that support runs on: case management, the agent workspace, quality and coaching systems, money tooling, data services, agent routing, provisioning and training, and reliability. We are forming a dedicated Machine Learning Engineering group so that intelligence is built once on this foundation and reused across support, rather than rebuilt by each team. You will be one of its founding engineers. Some of what we are building and shipping: LL",
@@ -313,7 +313,7 @@
   "kr": false,
   "location": "United States",
   "postedAt": "2026-11-23",
-  "status": "open",
+  "status": "closed",
   "techStack": [],
   "title": "Senior Machine Learning Engineer, Assistance Foundations",
   "updatedAt": "",
@@ -6921,7 +6921,7 @@
   "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8927179002"
  },
  {
-  "closedAt": "",
+  "closedAt": "2026-12-30",
   "company": "Databricks",
   "companyId": "databricks",
   "description": "FEQ128R158 As a Data Engineering Specialist Solutions Architect (SSA), you will lead the advanced technical strategy for high-growth AI-native software and companies — partnering directly with staff engineers, architects, and technical founders to solve hyper-scale data and AI challenges. Combining hands-on builder credibility with strategic architectural vision, you will design real-time, cloud-native data systems that power core customer-facing products and rapid growth. You will further deepen a specific technical specialization and be recognized across Field Engineering for your domain expertise. This position can be remote. The Impact You Will Have Own the end-to-end technical strategy for high-velocity accounts, guiding customers from rapid prototyping through hyper-scale production deployment and consumption growth Lead complex architecture discussions — designing low-latency, production-grade solutions spanning cloud-native data engineering, streaming, and real-time analytics Serve as a trusted technical advisor to customer staff engineers, founding architects, and engineering leaders Drive technical wins in competitive, developer-led environments by demonstrating Databrick",
@@ -6931,7 +6931,7 @@
   "kr": false,
   "location": "Remote - California; San Francisco, California; West Coast - United States",
   "postedAt": "2026-11-23",
-  "status": "open",
+  "status": "closed",
   "techStack": [],
   "title": "Sr. Specialist Solutions Architect - AI Natives",
   "updatedAt": "",
@@ -7057,7 +7057,7 @@
   "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8931449002"
  },
  {
-  "closedAt": "",
+  "closedAt": "2026-12-30",
   "company": "Databricks",
   "companyId": "databricks",
   "description": "FEQ427R382 As an Applied AI Architect, you will lead the advanced AI/ML technical strategy for your customers — owning complex architecture discussions, driving platform adoption, and serving as a trusted advisor to customer technical leads and architects. You combine deep technical expertise with strategic thinking to position Databricks as the foundation of your customers’ data and AI strategy. You are further developing a technical specialization and are recognized within the Field Engineering team for depth in the specific domain. This position can be remote. The Impact You Will Have Own the end-to-end AI/ML technical strategy for your accounts, from discovery through production deployment and consumption growth Lead complex architecture discussions — designing scalable, production-grade solutions spanning AI/ML, including Retrieval-Augmented Generation (RAG), tool calling, multi-agent orchestration, guardrails, AI evaluation, and observability systems Serve as a trusted technical advisor to customer architects, engineering leads, and Directors Drive technical wins in competitive scenarios by demonstrating Databricks’ differentiation through custom-built solutions Develop and d",
@@ -7067,7 +7067,7 @@
   "kr": false,
   "location": "United States",
   "postedAt": "2026-11-06",
-  "status": "open",
+  "status": "closed",
   "techStack": [
    "RAG"
   ],
