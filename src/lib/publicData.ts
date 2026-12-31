@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 
 export interface PubCompany {
   id: string; name: string; tags: string[]; homepage: string; careersUrl: string; applyUrl: string
-  talentUrl: string; watchUrl: string; autoJobs: boolean; note?: string; priority?: number
+  talentUrl: string; watchUrl: string; autoJobs: boolean; note?: string; priority?: number; listed?: string
 }
 // 관심 순위: 1=KAI(1순위), 2=ADD·방산 공공기관, 3=그 외 방산, 9=기타
 export const prio = (c?: { priority?: number }) => c?.priority ?? 9
@@ -43,4 +43,13 @@ export function usePublicData() {
   const [data, setData] = useState<PubData | null>(null)
   useEffect(() => { loadPublicData().then(setData) }, [])
   return data
+}
+
+// 회사명 → 공식 홈페이지 도메인의 파비콘 주소. 도메인만 외부(Google 파비콘 서비스)로 전달되며 개인정보는 보내지 않는다.
+const norm = (n: string) => n.replace(/\(.*?\)|주식회사|㈜|\s/g, '').toLowerCase()
+export function logoUrl(companies: PubCompany[] | undefined, name: string): string {
+  const n = norm(name); if (!n || !companies) return ''
+  const c = companies.find((x) => norm(x.name) === n) ?? companies.find((x) => { const m = norm(x.name); return m.length >= 2 && (n.includes(m) || m.includes(n)) })
+  if (!c?.homepage) return ''
+  try { return `https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=${encodeURIComponent(new URL(c.homepage).origin)}&size=128` } catch { return '' }
 }

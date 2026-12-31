@@ -11,9 +11,14 @@
   "applyUrl": "https://koreaaero.recruiter.co.kr/",
   "talentUrl": "https://www.koreaaero.com/KO/Recruit/TypeOfTalent.aspx",
   "watchUrl": "",
-  "jobSource": null,
+  "jobSource": {
+   "type": "recruiter",
+   "base": "https://koreaaero.recruiter.co.kr",
+   "keepAll": true
+  },
+  "listed": "KOSPI",
   "priority": 1,
-  "note": "1순위 관심 기업. 채용 사이트(recruiter.co.kr)는 자동 접속을 차단해 링크만 제공하고, 인재상은 공식 사이트에서 수집합니다."
+  "note": "1순위 관심 기업. 공식 채용 사이트(recruiter.co.kr)의 공개 공고 목록을 매일 수집합니다. 인재상은 공식 사이트에서 수집합니다."
  },
  {
   "id": "add",
@@ -28,6 +33,7 @@
   "talentUrl": "",
   "watchUrl": "",
   "jobSource": null,
+  "listed": "",
   "priority": 2,
   "note": "공공·연구기관. 채용은 공식 채용 사이트로 연결됩니다. 인재상 페이지 URL은 아직 확인하지 못했습니다."
  },
@@ -44,6 +50,7 @@
   "talentUrl": "",
   "watchUrl": "",
   "jobSource": null,
+  "listed": "",
   "priority": 2,
   "note": "공공기관 채용 공고는 ALIO(job.alio.go.kr)에도 게시됩니다. 채용 URL은 아직 확인하지 못했습니다."
  },
@@ -60,6 +67,7 @@
   "talentUrl": "",
   "watchUrl": "",
   "jobSource": null,
+  "listed": "",
   "priority": 2,
   "note": "채용 URL은 아직 확인하지 못했습니다. 공식 사이트에서 직접 확인하세요."
  },
@@ -76,6 +84,7 @@
   "talentUrl": "",
   "watchUrl": "",
   "jobSource": null,
+  "listed": "",
   "priority": 2,
   "note": "채용 URL은 아직 확인하지 못했습니다. 공식 사이트에서 직접 확인하세요."
  },
@@ -92,6 +101,7 @@
   "talentUrl": "",
   "watchUrl": "",
   "jobSource": null,
+  "listed": "",
   "priority": 2,
   "note": "공무원 채용은 나라일터·국가공무원 채용 절차를 따릅니다."
  },
@@ -108,6 +118,7 @@
   "talentUrl": "",
   "watchUrl": "",
   "jobSource": null,
+  "listed": "",
   "priority": 2,
   "note": "확인 시점에 사이트가 오류(HTTP 500)를 반환했습니다. 공식 사이트에서 직접 확인하세요."
  },
@@ -130,6 +141,7 @@
     "한화에어로스페이스"
    ]
   },
+  "listed": "KOSPI",
   "priority": 3
  },
  {
@@ -151,6 +163,7 @@
     "한화시스템"
    ]
   },
+  "listed": "KOSPI",
   "priority": 3
  },
  {
@@ -165,7 +178,12 @@
   "applyUrl": "https://ligdna.recruiter.co.kr/career/story",
   "talentUrl": "https://www.ligdefenseaerospace.com/people/talent.do",
   "watchUrl": "https://www.ligdefenseaerospace.com/people/jobs.do",
-  "jobSource": null,
+  "jobSource": {
+   "type": "recruiter",
+   "base": "https://ligdna.recruiter.co.kr",
+   "keepAll": true
+  },
+  "listed": "KOSPI",
   "priority": 3
  },
  {
@@ -187,6 +205,7 @@
     "한화오션(주)"
    ]
   },
+  "listed": "KOSPI",
   "priority": 3
  },
  {
@@ -201,7 +220,8 @@
   "applyUrl": "",
   "talentUrl": "",
   "watchUrl": "",
-  "jobSource": null,
+  "jobSource": {"type": "hyundai", "match": "로템"},
+  "listed": "KOSPI",
   "priority": 3
  },
  {
@@ -220,6 +240,7 @@
    "type": "greenhouse",
    "board": "andurilindustries"
   },
+  "listed": "",
   "priority": 3
  },
  {
@@ -238,6 +259,7 @@
    "type": "lever",
    "board": "palantir"
   },
+  "listed": "NASDAQ",
   "priority": 3
  },
  {
@@ -252,6 +274,7 @@
   "talentUrl": "",
   "watchUrl": "",
   "jobSource": null,
+  "listed": "KOSPI",
   "priority": 9
  },
  {
@@ -265,7 +288,8 @@
   "applyUrl": "https://www.skcareers.com/",
   "talentUrl": "https://www.sk.co.kr/ko/careers/person.jsp",
   "watchUrl": "",
-  "jobSource": null,
+  "jobSource": {"type": "sk"},
+  "listed": "KOSPI",
   "priority": 9
  },
  {
@@ -279,7 +303,8 @@
   "applyUrl": "http://careers.lg.com",
   "talentUrl": "",
   "watchUrl": "",
-  "jobSource": null,
+  "jobSource": {"type": "lg"},
+  "listed": "KOSPI",
   "priority": 9
  },
  {
@@ -293,7 +318,8 @@
   "applyUrl": "https://talent.hyundai.com/",
   "talentUrl": "",
   "watchUrl": "",
-  "jobSource": null,
+  "jobSource": {"type": "hyundai", "match": "현대"},
+  "listed": "KOSPI",
   "priority": 9
  },
  {
@@ -307,8 +333,9 @@
   "applyUrl": "https://recruit.navercorp.com/",
   "talentUrl": "",
   "watchUrl": "",
-  "jobSource": null,
+  "jobSource": {"type": "naver"},
   "note": "공고 목록이 접근 권한 검증(CSRF)을 요구해 자동 수집하지 않습니다.",
+  "listed": "KOSPI",
   "priority": 9
  },
  {
@@ -322,7 +349,8 @@
   "applyUrl": "https://careers.kakao.com/",
   "talentUrl": "",
   "watchUrl": "",
-  "jobSource": null,
+  "jobSource": {"type": "kakao"},
+  "listed": "KOSPI",
   "priority": 9
  },
  {
@@ -336,7 +364,8 @@
   "applyUrl": "https://recruit.kt.com/",
   "talentUrl": "",
   "watchUrl": "",
-  "jobSource": null,
+  "jobSource": {"type": "kt"},
+  "listed": "KOSPI",
   "priority": 9
  },
  {
@@ -351,6 +380,7 @@
   "talentUrl": "",
   "watchUrl": "",
   "jobSource": null,
+  "listed": "NYSE",
   "priority": 9
  },
  {
@@ -368,6 +398,7 @@
    "type": "greenhouse",
    "board": "anthropic"
   },
+  "listed": "",
   "priority": 9
  },
  {
@@ -385,6 +416,7 @@
    "type": "ashby",
    "board": "openai"
   },
+  "listed": "",
   "priority": 9
  },
  {
@@ -403,6 +435,7 @@
    "type": "amazon",
    "country": "KOR"
   },
+  "listed": "NASDAQ",
   "priority": 9
  },
  {
@@ -420,6 +453,7 @@
    "type": "greenhouse",
    "board": "daangn"
   },
+  "listed": "",
   "priority": 9
  },
  {
@@ -437,6 +471,7 @@
    "type": "greenhouse",
    "board": "furiosaai"
   },
+  "listed": "",
   "priority": 9
  },
  {
@@ -455,6 +490,7 @@
    "type": "greenhouse",
    "board": "moloco"
   },
+  "listed": "",
   "priority": 9
  },
  {
@@ -472,6 +508,7 @@
    "type": "greenhouse",
    "board": "krafton"
   },
+  "listed": "KOSPI",
   "priority": 9
  },
  {
@@ -490,6 +527,7 @@
    "type": "greenhouse",
    "board": "sendbird"
   },
+  "listed": "",
   "priority": 9
  },
  {
@@ -507,6 +545,7 @@
    "type": "greenhouse",
    "board": "databricks"
   },
+  "listed": "",
   "priority": 9
  },
  {
@@ -524,6 +563,7 @@
    "type": "greenhouse",
    "board": "datadog"
   },
+  "listed": "NASDAQ",
   "priority": 9
  },
  {
@@ -541,6 +581,7 @@
    "type": "ashby",
    "board": "snowflake"
   },
+  "listed": "NYSE",
   "priority": 9
  },
  {
@@ -558,6 +599,7 @@
    "type": "ashby",
    "board": "notion"
   },
+  "listed": "",
   "priority": 9
  },
  {
@@ -575,6 +617,7 @@
    "type": "greenhouse",
    "board": "figma"
   },
+  "listed": "NYSE",
   "priority": 9
  },
  {
@@ -592,6 +635,7 @@
    "type": "greenhouse",
    "board": "gitlab"
   },
+  "listed": "NASDAQ",
   "priority": 9
  },
  {
@@ -609,6 +653,7 @@
    "type": "greenhouse",
    "board": "mongodb"
   },
+  "listed": "NASDAQ",
   "priority": 9
  },
  {
@@ -626,6 +671,7 @@
    "type": "greenhouse",
    "board": "elastic"
   },
+  "listed": "NYSE",
   "priority": 9
  },
  {
@@ -643,6 +689,7 @@
    "type": "ashby",
    "board": "cohere"
   },
+  "listed": "",
   "priority": 9
  },
  {
@@ -660,6 +707,7 @@
    "type": "ashby",
    "board": "harvey"
   },
+  "listed": "",
   "priority": 9
  },
  {
@@ -677,6 +725,7 @@
    "type": "ashby",
    "board": "sierra"
   },
+  "listed": "",
   "priority": 9
  },
  {
@@ -694,6 +743,7 @@
    "type": "ashby",
    "board": "elevenlabs"
   },
+  "listed": "",
   "priority": 9
  },
  {
@@ -711,6 +761,7 @@
    "type": "greenhouse",
    "board": "airbnb"
   },
+  "listed": "NASDAQ",
   "priority": 9
  }
 ]

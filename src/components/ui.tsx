@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { X } from 'lucide-react'
+import { logoUrl, usePublicData } from '../lib/publicData'
 
 export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
   return <div className={`rounded-2xl border border-line bg-white p-6 ${className}`}>{children}</div>
@@ -76,7 +77,14 @@ export function dday(date: string): number | null {
 
 const THUMB = ['#3366ff', '#00a86b', '#f5a524', '#e5484d', '#7c5cfc', '#0ea5e9', '#14b8a6', '#ec4899']
 export function CompanyThumb({ name, size = 44 }: { name: string; size?: number }) {
+  const data = usePublicData()
+  const [failed, setFailed] = useState(false)
+  const src = failed ? '' : logoUrl(data?.companies, name)
   const h = [...name].reduce((a, c) => a + c.charCodeAt(0), 0)
+  if (src) return (
+    <div className="flex shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line bg-white" style={{ width: size, height: size }}>
+      <img src={src} alt={`${name} 로고`} loading="lazy" onError={() => setFailed(true)} style={{ width: size * 0.62, height: size * 0.62 }} className="object-contain" />
+    </div>)
   return (
     <div className="flex shrink-0 items-center justify-center rounded-xl font-bold text-white"
       style={{ width: size, height: size, background: THUMB[h % THUMB.length], fontSize: size * 0.42 }}>

@@ -100,7 +100,7 @@ def wanted(title: str, location: str = '') -> bool:
     if SKIP.search(title): return False
     return bool(ROLE.search(title)) if is_kr(location) else bool(STRONG.search(title))
 def is_kr(loc: str) -> bool:
-    return bool(re.search(r'korea|seoul|서울|한국|pangyo|판교', loc or '', re.I))
+    return bool(re.search(r'korea|seoul|서울|한국|대한민국|pangyo|판교', loc or '', re.I))
 def strip_html(s: str) -> str:
     import html
     return re.sub(r'\s+', ' ', BeautifulSoup(html.unescape(s or ''), 'html.parser').get_text(' ')).strip()
@@ -170,7 +170,120 @@ def fetch_hanwhain(c):
         yield dict(src_id=hashlib.sha1((aff + title + posted).encode()).hexdigest()[:10], title=title, url='https://www.hanwhain.com/portal/apply/recruit',
                    location='대한민국', postedAt=posted, desc=f'{aff} · 접수 {terms}')
 
-FETCH = {'hanwhain': fetch_hanwhain, 'greenhouse': fetch_greenhouse, 'lever': fetch_lever, 'ashby': fetch_ashby, 'amazon': fetch_amazon}
+def fetch_recruiter(c):
+    """recruiter.co.kr 계열 공식 채용 사이트(KAI·LIG 등). 공개 목록과 공개 상세만 읽는다. 접수마감 공고는 제외."""
+    base = c['jobSource']['base'].rstrip('/')
+    home = base + '/career/home'
+    if not allowed(home) or not allowed(base + '/career/jobs/'): raise PermissionError('robots.txt 에서 허용되지 않음')
+    from playwright.sync_api import sync_playwright
+    out = []
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        try:
+            pg = b.new_context(user_agent=UA).new_page()
+            pg.goto(home, wait_until='networkidle', timeout=40000)
+            pg.wait_for_selector('a[href^="/career/jobs/"]', timeout=15000)
+            items = []
+            for a in pg.query_selector_all('a[href^="/career/jobs/"]'):
+                lines = [x.strip() for x in a.inner_text().split('\n') if x.strip()]
+                href = a.get_attribute('href')
+                if len(lines) < 2 or any(l in ('접수마감', '마감') for l in lines): continue
+                t = a.query_selector('p[class*="title"]')   # 사이트마다 목록 레이아웃이 달라 제목은 클래스로 지정
+                tt = (t.inner_text().strip() if t else lines[0])
+                d = a.query_selector('[class*="date"]')
+                items.append((href, [tt] + ([d.inner_text().strip()] if d else [l for l in lines[1:] if l not in ('접수중', '(새 창)')])))
+            for href, lines in items:
+                title = lines[0]
+                period = ' '.join(lines[1:])
+                desc = ''
+                try:
+                    pg.goto(base + href, wait_until='networkidle', timeout=30000); pg.wait_for_timeout(1000)
+                    desc = re.sub(r'\s+', ' ', pg.inner_text('body'))
+                except Exception: pass
+                m = re.search(r'(\d{4})\.(\d{2})\.(\d{2})', period) or (re.match(r'(\d{2})\.(\d{2})\.(\d{2})', period) and re.match(r'(\d{2})\.(\d{2})\.(\d{2})', period))
+                if m and len(m.group(1)) == 2: m = re.match(r'(\d{2})\.(\d{2})\.(\d{2})', period); posted = '20%s-%s-%s' % m.groups()
+                else: posted = '-'.join(m.groups()) if m else ''
+                out.append(dict(src_id=href.rsplit('/', 1)[-1], title=title, url=base + href, location='대한민국',
+                                postedAt=posted, desc=(period + ' ' + desc).strip()))
+                time.sleep(1)
+        finally:
+            b.close()
+    return out
+
+# ---------- 국내 상장사 공식 채용 사이트 (공개 목록 API / 공개 목록 화면만. 로그인·비공개 영역 접근 없음) ----------
+def _ok(url):
+    if not allowed(url): raise PermissionError('robots.txt 에서 허용되지 않음: ' + url)
+
+def fetch_kakao(c):
+    _ok('https://careers.kakao.com/jobs')
+    for page in range(1, 8):
+        d = get('https://careers.kakao.com/public/api/job-list', params={'skillSet': '', 'part': '', 'company': 'KAKAO', 'employeeType': '', 'page': page}).json()
+        rows = d.get('jobList') or []
+        for j in rows:
+            if j.get('closeFlag'): continue
+            yield dict(src_id=str(j['realId']), title=j['jobOfferTitle'], url=f"https://careers.kakao.com/jobs/{j['realId']}", location='대한민국',
+                       postedAt=(j.get('regDate') or '')[:10], desc=strip_html(j.get('introduction', '')))
+        if len(rows) < 10: break
+        time.sleep(0.5)
+
+def fetch_kt(c):
+    _ok('https://recruit.kt.com/')
+    d = get('https://recruit.kt.com/api/recruit', params={'currentPage': 1, 'pageSize': 100, 'isInProgress': 'true', 'isContainsContents': 'false'}).json()
+    for j in d.get('data', []):
+        sec = ', '.join(x['recruitSectorName'] for x in j.get('recruitSectorList', []))
+        yield dict(src_id=str(j['recruitNoticeSn']), title=f"[{j.get('company', 'KT')}] {j.get('title') or j['recruitNoticeName']}", url=j.get('recruitNoticeUrl') or 'https://recruit.kt.com/',
+                   location='대한민국', postedAt=(j.get('receiveStartDatetime') or '')[:10], desc=f"{j.get('recruitClassName', '')} {sec} 접수 ~{(j.get('receiveEndDatetime') or '')[:10]}")
+
+def fetch_hyundai(c):
+    _ok('https://talent.hyundai.com/apply/applyList.hc')
+    d = get('https://talent.hyundai.com/api/rec/AP-HM-FO-02700', params={'hgrCd': 1, 'lang': 'ko', 'page': 1, 'pageblock': 200, 'searchFieldList': '', 'searchOccupList': '', 'searchPlaceList': ''}).json()
+    key = c['jobSource'].get('match')
+    for j in d['data']['list']:
+        txt = ' '.join(str(j.get(k) or '') for k in ('recuNoticeNm', 'logoNm', 'secCodeNm', 'fldCodeNm'))
+        if key and key not in txt: continue
+        a = j.get('applyStartDt') or ''
+        yield dict(src_id=f"{j['recuYy']}-{j['recuType']}-{j['recuCls']}", title=j['recuNoticeNm'].strip(), url='https://talent.hyundai.com/apply/applyList.hc',
+                   location='대한민국 ' + (j.get('workPlaceCodeNm') or ''), postedAt=f"{a[:4]}-{a[4:6]}-{a[6:8]}" if len(a) == 8 else '',
+                   desc=f"{j.get('logoNm', '')} {j.get('secCodeNm', '')} {j.get('fldCodeNm', '')} {j.get('channelCodeNm', '')} 접수 ~{j.get('applyEndDt', '')}")
+
+def fetch_lg(c):
+    _ok('https://careers.lg.com/')
+    body = {"lnbSearch": "", "hashTagText": "", "recDate": "CREATION_DATE", "order": "DESC", "careerList": [], "companyCodeList": [], "desireLocList": [], "jobGroupList": []}
+    d = S.post('https://api.careers.lg.com/rmk/job/retrieveJobNoticesList', json=body, timeout=30).json()
+    for j in d['data']['jobNoticeList']:
+        yield dict(src_id=str(j['jobNoticeId']), title=f"[{j['companyName']}] {j['jobNoticeName']}", url='https://careers.lg.com/', location='대한민국 ' + (j.get('workLocationName') or ''),
+                   postedAt='', desc=f"{j.get('careerTypeName', '')} {j.get('recruitTypeName', '')} {j.get('jobGroupName', '')} 마감 {j.get('recEndDateTime', '')} {j.get('hashtagText', '')}")
+
+def fetch_sk(c):
+    _ok('https://www.skcareers.com/Recruit')
+    r = S.post('https://www.skcareers.com/Recruit/GetRecruitList', data={'sort': 2, 'searchText': '', 'corpCode': '', 'jobRole': 0, 'recruitType': '', 'workingType': '', 'workingRegion': ''}, timeout=30)
+    for j in r.json().get('list', []):
+        yield dict(src_id=str(j['jobNoticeNo']), title=f"[{j['corpName']}] {j['title']}", url='https://www.skcareers.com/Recruit', location='대한민국 ' + str(j.get('workingArea') or ''),
+                   postedAt='', desc=f"{j.get('jobRole', '')} {j.get('recruitType', '')} {j.get('workingType', '')} {j.get('start', '')} ~ {j.get('end', '')}")
+
+def fetch_naver(c):
+    """네이버 채용 목록은 화면 스크립트가 그린다. 공개 목록 화면에 렌더링된 카드만 읽는다."""
+    _ok('https://recruit.navercorp.com/rcrt/list.do')
+    from playwright.sync_api import sync_playwright
+    out = []
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        try:
+            pg = b.new_context(user_agent=UA).new_page()
+            pg.goto('https://recruit.navercorp.com/rcrt/list.do', wait_until='networkidle', timeout=40000)
+            pg.wait_for_selector('.card_title', timeout=15000)
+            for a in pg.query_selector_all('a.card_link'):
+                m = re.search(r'show\(\D*(\d+)', a.get_attribute('onclick') or '')
+                t = a.query_selector('.card_title')
+                if not (m and t): continue
+                info = ' '.join(x.inner_text().strip() for x in a.query_selector_all('.info_text'))
+                out.append(dict(src_id=m.group(1), title=t.inner_text().strip(), url=f'https://recruit.navercorp.com/rcrt/view.do?annoId={m.group(1)}&lang=ko',
+                                location='대한민국', postedAt='', desc=info))
+        finally:
+            b.close()
+    return out
+
+FETCH = {'kakao': fetch_kakao, 'kt': fetch_kt, 'hyundai': fetch_hyundai, 'lg': fetch_lg, 'sk': fetch_sk, 'naver': fetch_naver,'recruiter': fetch_recruiter,'hanwhain': fetch_hanwhain, 'greenhouse': fetch_greenhouse, 'lever': fetch_lever, 'ashby': fetch_ashby, 'amazon': fetch_amazon}
 
 def collect_jobs(companies, prev_jobs):
     jobs = {j['id']: j for j in prev_jobs}

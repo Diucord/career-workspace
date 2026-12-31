@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Plus, Pencil, Trash2, Star, ExternalLink, Send } from 'lucide-react'
-import { PageHeader, Tabs, Card, Badge, Btn, Empty, Modal, dday, today, searchCls } from '../components/ui'
+import { PageHeader, Tabs, Card, Badge, Btn, CompanyThumb, Empty, Modal, dday, today, searchCls } from '../components/ui'
 import { EntityForm, type FieldSpec } from '../components/EntityForm'
 import { useCollection } from '../lib/store'
 import { techMatch } from '../lib/match'
@@ -91,14 +91,15 @@ export default function Jobs() {
             return (
               <Card key={j.id}>
                 <div className="flex flex-wrap items-start justify-between gap-3">
+                  <CompanyThumb name={j.company} size={48} />
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-sm text-sub">{j.company}</span>
+                      <span className="text-sm font-semibold">{j.company}</span>
                       {a ? <Badge tone="green">{a.stage}</Badge> : <Badge>미지원</Badge>}
                       {j.alwaysOpen ? <Badge tone="blue">상시</Badge> : closed(j) ? <Badge tone="red">마감</Badge>
                         : d !== null && <Badge tone={d <= 3 ? 'red' : d <= 7 ? 'amber' : 'gray'}>D-{d === 0 ? 'Day' : d}</Badge>}
                     </div>
-                    <div className="mt-0.5 font-semibold">{j.title}</div>
+                    <div className="mt-0.5 text-[17px] font-bold">{j.title}</div>
                     <div className="text-xs text-sub">{[j.experience, j.location, j.employType, j.deadline && `마감 ${j.deadline}`].filter(Boolean).join(' · ')}</div>
                     {j.techStack.length > 0 && (
                       <div className="mt-2 flex flex-wrap gap-1">

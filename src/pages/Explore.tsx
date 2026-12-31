@@ -7,7 +7,7 @@ import { useCollection } from '../lib/store'
 import { techMatch } from '../lib/match'
 import type { Company, Job, Project } from '../lib/types'
 
-const TABS = ['전체', '방산', '공공·연구기관', '대기업', '외국계', '국내 IT'] as const
+const TABS = ['전체', '상장사', '방산', '공공·연구기관', '대기업', '외국계', '국내 IT'] as const
 
 export default function Explore() {
   const data = usePublicData()
@@ -18,7 +18,7 @@ export default function Explore() {
   if (!data) return <p className="text-sub">불러오는 중…</p>
 
   const list = [...data.companies]
-    .filter((c) => (tab === '전체' || c.tags.includes(tab)) && c.name.toLowerCase().includes(q.toLowerCase()))
+    .filter((c) => (tab === '전체' || (tab === '상장사' ? !!c.listed : c.tags.includes(tab))) && c.name.toLowerCase().includes(q.toLowerCase()))
     .sort((a, b) => prio(a) - prio(b) || a.name.localeCompare(b.name))
   const sel = data.companies.find((c) => c.id === id)
 
@@ -39,7 +39,7 @@ export default function Explore() {
                   <div className="min-w-0 flex-1">
                     <div className="truncate font-semibold">{c.name}</div>
                     <div className="mt-0.5 flex flex-wrap gap-1">
-                      {prio(c) === 1 && <Badge tone="blue">1순위</Badge>}{c.tags.map((t) => <Badge key={t} tone={t === '방산' ? 'red' : 'gray'}>{t}</Badge>)}
+                      {prio(c) === 1 && <Badge tone="blue">1순위</Badge>}{c.listed && <Badge tone="gray">{c.listed}</Badge>}{c.tags.map((t) => <Badge key={t} tone={t === '방산' ? 'red' : 'gray'}>{t}</Badge>)}
                       {data.talent[c.id] && <Badge tone="green">인재상</Badge>}
                       {n > 0 && <Badge tone="blue">공고 {n}</Badge>}
                     </div>
