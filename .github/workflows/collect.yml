@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: all | jobs | talent | watch
+        description: all | jobs | talent | watch | reviews
         default: all
 permissions:
   contents: write
@@ -21,7 +21,11 @@ jobs:
         with: { python-version: '3.12', cache: pip, cache-dependency-path: scripts/requirements.txt }
       - run: pip install -r scripts/requirements.txt
       - run: python -m playwright install --with-deps chromium
-      - run: python scripts/collect.py "${{ github.event.inputs.mode || 'all' }}"
+      - env:
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+          KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
+        run: python scripts/collect.py "${{ github.event.inputs.mode || 'all' }}"
       - name: Commit changed data
         id: commit
         run: |

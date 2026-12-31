@@ -5,6 +5,7 @@ import { fillPrompt } from '../lib/skills/prompts'
 import type { Company, Job, Project } from '../lib/types'
 import { checkOneLine } from '../lib/skills/oneLine'
 import { AiTellReport } from '../components/AiTellReport'
+import { AskLLM } from '../components/AskLLM'
 import { useCollection } from '../lib/store'
 import type { SkillDef } from '../lib/skills/registry'
 
@@ -23,6 +24,7 @@ export default function Skills() {
   const [jobId, setJobId] = useState('')
   const [includePrivate, setIncludePrivate] = useState(false)
   const [copied, setCopied] = useState(false)
+  const [ask, setAsk] = useState('')
 
   const list = items.filter((s) => filter === '전체' ? true : filter === '사용 가능' ? s.implemented
     : filter === '규칙 기반' ? s.kind === 'rule' : s.kind === 'llm')
@@ -30,7 +32,7 @@ export default function Skills() {
 
   return (
     <div>
-      <PageHeader title="스킬 관리" desc="분석·검수 기능을 모듈 단위로 관리합니다. 규칙 기반은 바로 실행되고, LLM 스킬은 API 연동 후 활성화됩니다." />
+      <PageHeader title="스킬 관리" desc="분석·검수 기능을 모듈 단위로 관리합니다. 규칙 기반은 바로 실행되고, 프롬프트형 스킬은 환경 설정에 내 API 키를 넣으면 앱에서 바로 실행됩니다." />
       <Tabs tabs={FILTERS} value={filter} onChange={setFilter} />
       {list.length === 0 ? <Empty>해당하는 스킬이 없습니다.</Empty> : (
         <div className="grid gap-5 md:grid-cols-2">
@@ -53,6 +55,7 @@ export default function Skills() {
           ))}
         </div>
       )}
+      {ask && <AskLLM title={`${cur?.name ?? ''} 실행`} prompt={ask} onClose={() => setAsk('')} />}
       {cur && (
         <Modal title={cur.name} onClose={() => setSel(null)}>
           <div className="space-y-4">
@@ -76,6 +79,7 @@ export default function Skills() {
                   <p className="text-xs text-amber-700">복사한 내용을 외부 AI 서비스에 붙여 넣으면 해당 서비스로 전송됩니다. 회사 내부 수치·고객사명은 '00'으로 가린 뒤 사용하세요. 이 앱은 직접 전송하지 않습니다.</p>
                   <textarea readOnly className={inputCls + ' font-mono text-xs'} rows={8} value={filled} />
                   <Btn kind="primary" disabled={!job} onClick={async () => { await navigator.clipboard.writeText(filled); setCopied(true); setTimeout(() => setCopied(false), 1500) }}>{copied ? '복사됨' : '프롬프트 복사'}</Btn>
+                  <Btn className="ml-2" disabled={!job} onClick={() => setAsk(filled)}>LLM에게 바로 묻기</Btn>
                 </div>)
             })()}
             {cur.key === 'resume_structure_checker' && <StructureReport />}
@@ -92,7 +96,7 @@ export default function Skills() {
                 <textarea className={inputCls} rows={6} placeholder="검사할 자기소개서·포트폴리오 문장을 붙여 넣으세요" value={sample} onChange={(e) => setSample(e.target.value)} />
                 <div className="mt-3"><AiTellReport text={sample} /></div>
               </div>
-            ) : !cur.implemented && !TEMPLATE_KEYS.includes(cur.key) && <p className="rounded-lg bg-bg p-3 text-sm text-sub">아직 실행 코드가 없습니다. LLM 연동(서버 측 키 관리) 이후 구현됩니다.</p>}
+            ) : !cur.implemented && !TEMPLATE_KEYS.includes(cur.key) && <p className="rounded-lg bg-bg p-3 text-sm text-sub">아직 실행 코드가 없습니다.</p>}
           </div>
         </Modal>
       )}

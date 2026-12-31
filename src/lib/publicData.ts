@@ -23,7 +23,9 @@ export interface RunInfo {
   watch: Record<string, { ok: boolean; error?: string }>
   totals: { new: number; changed: number; closed: number; open: number; kr: number }
 }
+export interface PubReview { title: string; link: string; snippet: string; blog: string; date: string; src: 'naver' | 'kakao' }
 export interface PubData {
+  reviews: Record<string, { fetchedAt: string; items: PubReview[] }>
   companies: PubCompany[]; talent: Record<string, PubTalent>; watch: Record<string, PubWatch>
   jobs: PubJob[]; batch: { last?: RunInfo; runs: RunInfo[] }
 }
@@ -33,8 +35,8 @@ async function j<T>(name: string, fallback: T): Promise<T> {
   try { const r = await fetch(`./data/${name}.json`, { cache: 'no-cache' }); return r.ok ? await r.json() : fallback } catch { return fallback }
 }
 export function loadPublicData(): Promise<PubData> {
-  cache ??= Promise.all([j('companies', []), j('talent', {}), j('watch', {}), j('jobs', []), j('batch', { runs: [] })])
-    .then(([companies, talent, watch, jobs, batch]) => ({ companies, talent, watch, jobs, batch }))
+  cache ??= Promise.all([j('companies', []), j('talent', {}), j('watch', {}), j('jobs', []), j('batch', { runs: [] }), j('reviews', {})])
+    .then(([companies, talent, watch, jobs, batch, reviews]) => ({ companies, talent, watch, jobs, batch, reviews }))
   return cache
 }
 export function usePublicData() {

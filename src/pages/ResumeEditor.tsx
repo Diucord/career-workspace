@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { ArrowLeft, ArrowUp, ArrowDown, Printer, Download, Lock, Copy, ShieldCheck } from 'lucide-react'
+import { ArrowLeft, ArrowUp, ArrowDown, Printer, Download, Lock, Copy, ShieldCheck, ListChecks } from 'lucide-react'
 import { Badge, Btn, Card, Empty, Modal, inputCls, today } from '../components/ui'
 import { ResumePaper } from '../components/ResumePaper'
 import { MiniMarkdown } from '../components/MiniMarkdown'
+import { ResumeCheck } from '../components/ResumeCheck'
 import { AiTellReport } from '../components/AiTellReport'
 import { buildView, toMarkdown } from '../lib/resume'
 import { checkStructure } from '../lib/skills/structure'
@@ -22,6 +23,7 @@ export default function ResumeEditor() {
   const companies = useCollection<Company>('companies').items
   const jobs = useCollection<Job>('jobs').items
   const [tell, setTell] = useState(false)
+  const [check, setCheck] = useState(false)
 
   const view = useMemo(() => r ? buildView(r, profile, emps, projects, edu, extras) : null, [r, profile, emps, projects, edu, extras])
   if (!r || !view) return <Empty>이력서를 찾을 수 없습니다. <Link to="/resume" className="font-semibold text-brand">목록으로</Link></Empty>
@@ -49,6 +51,7 @@ export default function ResumeEditor() {
         {locked && <span className="flex items-center gap-1 text-sm text-sub"><Lock size={14} />제출본은 수정할 수 없어요</span>}
         <div className="ml-auto flex flex-wrap gap-2">
           <Btn onClick={() => resumes.add({ ...r, title: r.title + ' (복사)', status: '작성 중', snapshot: '', updatedAt: today() })}><Copy size={15} />복제</Btn>
+          <Btn onClick={() => setCheck(true)}><ListChecks size={15} />점검·최적화</Btn>
           <Btn onClick={download}><Download size={15} />다운로드</Btn>
           <Btn onClick={() => window.print()}><Printer size={15} />인쇄 / PDF</Btn>
           {!locked && <Btn kind="primary" onClick={finalize}><ShieldCheck size={15} />제출 완료로 확정</Btn>}
@@ -109,6 +112,7 @@ export default function ResumeEditor() {
 
         <div>{locked ? <article className="print-area rounded-2xl border border-line bg-white p-10 md:p-14" style={{ fontSize: r.fontSize, lineHeight: 1.7 }}><MiniMarkdown text={r.snapshot} /></article> : <ResumePaper v={view} fontSize={r.fontSize} />}</div>
       </div>
+      {check && <ResumeCheck r={r} profile={profile} included={included} md={md} locked={locked} onReorder={(ids) => set({ projectIds: [...ids, ...r.projectIds.filter((x) => !ids.includes(x))] })} onClose={() => setCheck(false)} />}
       {tell && <Modal title="AI 티 검사 - 소개글" onClose={() => setTell(false)}><AiTellReport text={r.summary} /></Modal>}
     </div>
   )

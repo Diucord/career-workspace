@@ -1,11 +1,13 @@
 import { useRef, useState } from 'react'
 import { Download, Upload, Trash2 } from 'lucide-react'
-import { PageHeader, Card, Btn } from '../components/ui'
+import { PageHeader, Card, Btn, inputCls } from '../components/ui'
+import { DEFAULT_MODEL, getKey, getModel, setKey, setModel } from '../lib/llm'
 import { exportAll, importAll, clearAll, useDoc } from '../lib/store'
 
 export default function Settings() {
   const file = useRef<HTMLInputElement>(null)
   const [msg, setMsg] = useState('')
+  const [key, setKeyV] = useState(getKey()); const [model, setModelV] = useState(getModel() === DEFAULT_MODEL ? '' : getModel())
   const [ui, setUi] = useDoc<{ scale: number }>('ui', { scale: 100 })
   return (
     <div>
@@ -35,8 +37,19 @@ export default function Settings() {
         </div>
         {msg && <p className="mt-2 text-sm text-brand">{msg}</p>}
       </Card>
+      <Card className="mb-5">
+        <h3 className="text-[15px] font-bold">LLM 연결 (내 API 키)</h3>
+        <p className="mt-1 text-sm text-sub">Anthropic API 키를 입력하면 면접관 검토·기업별 지원 전략·이력서 생성 프롬프트를 앱에서 바로 실행할 수 있어요. 키는 이 브라우저에만 저장되며 백업 파일·GitHub·배포 파일에 들어가지 않습니다. 전송 전에는 항상 보낼 내용을 보여 주고 동의를 받습니다. 호출 비용은 본인 키의 사용량으로 청구됩니다.</p>
+        <div className="mt-3 grid gap-2 md:grid-cols-[1fr_220px_auto]">
+          <input type="password" autoComplete="off" className={inputCls} placeholder="sk-ant-..." value={key} onChange={(e) => setKeyV(e.target.value)} />
+          <input className={inputCls} placeholder={`모델 (기본 ${DEFAULT_MODEL})`} value={model} onChange={(e) => setModelV(e.target.value)} />
+          <div className="flex gap-2"><Btn kind="primary" onClick={() => { setKey(key); setModel(model); setMsg(key ? 'LLM 키를 저장했습니다.' : '키를 삭제했습니다.') }}>저장</Btn>
+            <Btn onClick={() => { setKey(''); setKeyV(''); setMsg('키를 삭제했습니다.') }}>삭제</Btn></div>
+        </div>
+        <p className="mt-2 text-xs text-amber-700">공용 PC에서는 사용 후 키를 삭제하세요. 브라우저에 저장된 키는 이 사이트에서 실행되는 코드가 읽을 수 있습니다.</p>
+      </Card>
       <Card><h3 className="text-[15px] font-bold">연동 예정</h3>
-        <p className="mt-1 text-sm text-sub">Supabase(인증·DB·Storage), GitHub Actions 배치, LLM Provider는 계정·키 설정 후 연결합니다. 설정 방법은 README를 참고하세요.</p></Card>
+        <p className="mt-1 text-sm text-sub">Supabase(인증·DB·Storage)는 계정 설정 후 연결합니다. 합격 후기 수집은 GitHub Secrets에 네이버·카카오 검색 API 키를 넣으면 자동으로 켜집니다. 설정 방법은 README를 참고하세요.</p></Card>
     </div>
   )
 }

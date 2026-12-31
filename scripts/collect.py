@@ -181,7 +181,7 @@ def collect_jobs(companies, prev_jobs):
         try:
             seen = set()
             for r in FETCH[js['type']](c):
-                if not wanted(r['title'], r['location']): continue
+                if not js.get('keepAll') and not wanted(r['title'], r['location']): continue   # keepAll: 방산 등 직무 필터 없이 전부 수집
                 jid = f"{c['id']}:{r['src_id']}"; seen.add(jid)
                 desc = r['desc'][:(2500 if is_kr(r['location']) else 1200)]
                 h = hashlib.sha1((r['title'] + r['location'] + desc).encode()).hexdigest()[:12]
@@ -220,6 +220,46 @@ def collect_watch(companies, prev):
             status[c['id']] = {'ok': False, 'error': str(e)[:120]}
     return out, status
 
+# ---------- 합격 후기 링크 (네이버·카카오 공식 블로그 검색 API) ----------
+# 제목·링크·요약 일부·작성일만 저장한다. 블로그 본문은 가져오지 않는다. 키가 없으면 건너뛴다.
+def _plain(s):
+    import html
+    return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', html.unescape(s or ''))).strip()
+
+def collect_reviews(companies, prev):
+    import os
+    nid, nsec, kkey = os.environ.get('NAVER_CLIENT_ID'), os.environ.get('NAVER_CLIENT_SECRET'), os.environ.get('KAKAO_REST_API_KEY')
+    if not (nid and nsec) and not kkey:
+        return prev, {'_': {'ok': False, 'error': 'API 키 없음(NAVER_CLIENT_ID/SECRET, KAKAO_REST_API_KEY) - 건너뜀'}}
+    out, status = dict(prev), {}
+    for c in companies:
+        items, errs = {}, []
+        for q in (f"{c['name']} 합격 후기", f"{c['name']} 면접 후기"):
+            if nid and nsec:
+                try:
+                    r = requests.get('https://openapi.naver.com/v1/search/blog.json', params={'query': q, 'display': 20, 'sort': 'date'},
+                                     headers={'X-Naver-Client-Id': nid, 'X-Naver-Client-Secret': nsec}, timeout=15)
+                    r.raise_for_status()
+                    for it in r.json().get('items', []):
+                        d = it.get('postdate', ''); d = f"{d[:4]}-{d[4:6]}-{d[6:]}" if len(d) == 8 else ''
+                        items[it['link']] = dict(title=_plain(it['title']), link=it['link'], snippet=_plain(it['description']), blog=it.get('bloggername', ''), date=d, src='naver')
+                except Exception as e: errs.append('naver:' + str(e)[:60])
+                time.sleep(0.15)
+            if kkey:
+                try:
+                    r = requests.get('https://dapi.kakao.com/v2/search/blog', params={'query': q, 'size': 20, 'sort': 'recency'}, headers={'Authorization': 'KakaoAK ' + kkey}, timeout=15)
+                    r.raise_for_status()
+                    for it in r.json().get('documents', []):
+                        items.setdefault(it['url'], dict(title=_plain(it['title']), link=it['url'], snippet=_plain(it['contents']), blog=it.get('blogname', ''), date=(it.get('datetime') or '')[:10], src='kakao'))
+                except Exception as e: errs.append('kakao:' + str(e)[:60])
+                time.sleep(0.15)
+        key = re.sub(r'\(.*?\)|주식회사|㈜', '', c['name']).strip().lower()
+        rows = [v for v in items.values() if key in (v['title'] + v['snippet']).lower() and re.search(r'합격|후기|면접|서류|전형|코딩테스트|코테', v['title'] + v['snippet'])]
+        rows.sort(key=lambda v: v['date'], reverse=True)
+        if rows or not errs: out[c['id']] = {'fetchedAt': TODAY, 'items': rows[:12]}
+        status[c['id']] = {'ok': not errs, **({'error': '; '.join(errs)} if errs else {}), 'count': len(rows)}
+    return out, status
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     started = time.time()
@@ -229,11 +269,13 @@ def main():
     if only in ('all', 'talent'): talent, t_st = collect_talent(companies, talent)
     if only in ('all', 'watch'): watch, w_st = collect_watch(companies, watch)
     if only in ('all', 'jobs'): jobs, j_st, stats = collect_jobs(companies, jobs)
+    reviews, r_st = load('reviews.json', {}), {}
+    if only in ('all', 'reviews'): reviews, r_st = collect_reviews(companies, reviews)
     public = [{k: v for k, v in c.items() if k != 'jobSource'} | {'autoJobs': bool(c.get('jobSource'))} for c in companies]
-    for name, payload in [("companies.json", public), ("talent.json", talent), ("watch.json", watch), ("jobs.json", jobs)]:
+    for name, payload in [("companies.json", public), ("talent.json", talent), ("watch.json", watch), ("jobs.json", jobs), ("reviews.json", reviews)]:
         save_if_changed(name, payload)
     batch = load('batch.json', {'runs': []})
-    run = {'at': NOW.isoformat(timespec='seconds'), 'seconds': round(time.time() - started, 1), 'mode': only, 'jobs': j_st, 'talent': t_st, 'watch': w_st,
+    run = {'at': NOW.isoformat(timespec='seconds'), 'seconds': round(time.time() - started, 1), 'mode': only, 'jobs': j_st, 'talent': t_st, 'watch': w_st, 'reviews': r_st,
            'totals': {**stats, 'open': sum(1 for j in jobs if j['status'] == 'open'), 'kr': sum(1 for j in jobs if j['status'] == 'open' and j['kr'])}}
     batch['runs'] = ([run] + batch['runs'])[:14]; batch['last'] = run
     save_if_changed('batch.json', batch)   # 실행 기록은 매번 남겨 '예약 실행 중단'을 화면에서 구분할 수 있게 한다

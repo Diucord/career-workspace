@@ -42,3 +42,9 @@ npm run build
 
 원칙: robots.txt 준수, 로그인·접근 제한 우회 금지, 출처 URL과 수집일 저장, 소스별 장애 격리, 변경 없으면 커밋하지 않음.
 기업을 추가하려면 `scripts/companies.json`을 수정한다. 로컬 실행: `pip install -r scripts/requirements.txt && python scripts/collect.py`
+
+## LLM 연결 · 합격 후기 수집
+
+- **LLM**: 환경 설정에 본인 Anthropic API 키를 넣으면 면접관 검토·지원 전략·이력서 프롬프트를 앱에서 바로 실행합니다. 키는 브라우저 localStorage에만 저장되고 백업·저장소·배포 파일에 들어가지 않으며, 전송 전 내용 확인과 동의를 거칩니다.
+- **합격 후기 링크**: GitHub 저장소 Settings > Secrets에 `NAVER_CLIENT_ID`, `NAVER_CLIENT_SECRET`(네이버 개발자센터, 앱에 "검색" API 사용 설정), `KAKAO_REST_API_KEY`(카카오 개발자, 앱이 정지 상태가 아니어야 함)를 넣으면 매일 07시 배치가 블로그 검색 API로 제목·링크·요약 일부만 수집해 `public/data/reviews.json`에 저장합니다. 본문 크롤링은 하지 않습니다. 키가 없으면 건너뜁니다.
+- 로컬 실행: `NAVER_CLIENT_ID=... NAVER_CLIENT_SECRET=... python scripts/collect.py reviews`

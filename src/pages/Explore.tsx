@@ -62,6 +62,7 @@ function Detail({ c, data }: { c: PubCompany; data: PubData }) {
   const nav = useNavigate()
   const talent = data.talent[c.id]
   const watch = data.watch[c.id]
+  const reviews = data.reviews?.[c.id]
   const jobs = data.jobs.filter((j) => j.companyId === c.id && j.status === 'open')
     .sort((a, b) => Number(b.kr) - Number(a.kr) || b.firstSeen.localeCompare(a.firstSeen))
   const inMaster = master.items.find((m) => m.name === c.name)
@@ -103,6 +104,17 @@ function Detail({ c, data }: { c: PubCompany; data: PubData }) {
           <Shield size={16} className="text-brand" />채용 안내 페이지 변경 감지 · 최종 확인 {watch.checkedAt} ·
           {watch.changedAt ? <b className="text-brand">{watch.changedAt}에 내용이 바뀌었습니다. 새 공고가 올라왔을 수 있어요.</b> : ' 변경 이력 없음(첫 수집 이후)'}
         </div>)}
+
+      <Card>
+        <h3 className="mb-1 text-lg font-bold">합격·면접 후기 링크 {reviews && reviews.items.length > 0 && <span className="text-sub">({reviews.items.length})</span>}</h3>
+        <p className="mb-3 text-xs text-sub">네이버·카카오 블로그 검색 결과의 제목·링크·요약 일부만 보여 줍니다. 본문은 링크로 직접 읽으세요. 개인 후기라 사실과 다를 수 있습니다.</p>
+        {reviews && reviews.items.length > 0 ? (
+          <ul className="space-y-3">{reviews.items.map((v) => (
+            <li key={v.link}><a href={v.link} target="_blank" rel="noreferrer" className="font-semibold hover:text-brand">{v.title}</a>
+              <div className="text-xs text-sub">{v.blog} · {v.date} · {v.src === 'naver' ? '네이버' : '카카오'}</div>
+              <p className="mt-0.5 text-sm text-sub">{v.snippet}</p></li>))}</ul>
+        ) : <p className="text-sm text-sub">{reviews ? '검색된 후기가 없습니다.' : '아직 수집되지 않았습니다. GitHub Secrets에 네이버·카카오 검색 API 키를 넣으면 매일 07시 배치에서 채워집니다.'}</p>}
+      </Card>
 
       <div>
         <h3 className="mb-3 text-lg font-bold">수집된 채용 공고 {jobs.length > 0 && <span className="text-sub">({jobs.length})</span>}</h3>
