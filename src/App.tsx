@@ -67,15 +67,15 @@ function Shell() {
   const [ui] = useDoc<{ scale: number }>('ui', { scale: 100 })
   useEffect(() => { document.documentElement.style.fontSize = `${ui.scale}%` }, [ui.scale])
   const nav = (
-    <nav className="space-y-7">
+    <nav className="space-y-6">
       {NAV_GROUPS.map((g) => (
         <div key={g.label || 'home'}>
-          {g.label && <div className="mb-2 px-3 text-xs font-bold tracking-wide text-[#98a2b3]">{g.label}</div>}
+          {g.label && <div className="mb-1.5 px-3 text-[11px] font-bold tracking-wide text-[#98a2b3]">{g.label}</div>}
           <div className="space-y-0.5">
             {g.items.map(([to, label, Icon]) => (
               <NavLink key={to} to={to} end={to === '/'} onClick={() => setOpen(false)}
-                className={({ isActive }) => `flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-semibold transition-colors ${isActive ? 'bg-brand-soft text-brand' : 'text-[#475467] hover:bg-bg'}`}>
-                <Icon size={19} strokeWidth={2.1} />{label}
+                className={({ isActive }) => `flex items-center gap-3 rounded-xl px-3 py-2 text-[13px] font-semibold transition-colors ${isActive ? 'bg-brand-soft text-brand' : 'text-[#475467] hover:bg-bg'}`}>
+                <Icon size={16} strokeWidth={2.1} />{label}
               </NavLink>))}
           </div>
         </div>))}

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { PageHeader, Card, Empty, Modal, today } from '../components/ui'
 import { JobCard } from '../components/JobCard'
-import { usePublicData, prioMap } from '../lib/publicData'
+import { usePublicData, prioMap, jobCat, JOB_CATS, type JobCat } from '../lib/publicData'
 import { useCollection } from '../lib/store'
 import { techMatch } from '../lib/match'
 import type { Job, Project } from '../lib/types'
@@ -17,15 +17,19 @@ export default function Collected() {
   const [defenseOnly, setDefenseOnly] = useState(false)
   const [company, setCompany] = useState('')
   const [q, setQ] = useState('')
+  const [cat, setCat] = useState<JobCat | ''>('')
   const [open, setOpen] = useState<string | null>(null)
 
   const pr = useMemo(() => prioMap(data?.companies), [data])
   const defense = useMemo(() => new Set(data?.companies.filter((c) => c.tags.includes('방산')).map((c) => c.id)), [data])
-  const list = useMemo(() => (data?.jobs ?? []).filter((j) => j.status === 'open' && (!krOnly || j.kr) && (!defenseOnly || defense.has(j.companyId))
+  const base = useMemo(() => (data?.jobs ?? []).filter((j) => j.status === 'open' && (!krOnly || j.kr) && (!defenseOnly || defense.has(j.companyId))
+      && (!company || j.companyId === company) && `${j.title} ${j.company} ${j.techStack.join(' ')}`.toLowerCase().includes(q.toLowerCase())), [data, krOnly, defenseOnly, company, q, defense])
+  const counts = useMemo(() => { const m = new Map<JobCat, number>(); base.forEach((j) => m.set(jobCat(j), (m.get(jobCat(j)) ?? 0) + 1)); return m }, [base])
+  const list = useMemo(() => (data?.jobs ?? []).filter((j) => j.status === 'open' && (!krOnly || j.kr) && (!defenseOnly || defense.has(j.companyId)) && (!cat || jobCat(j) === cat)
       && (!company || j.companyId === company) && `${j.title} ${j.company} ${j.techStack.join(' ')}`.toLowerCase().includes(q.toLowerCase()))
     .map((j) => ({ j, m: techMatch(j, projects) }))
     // 관심 순위(KAI→공공 방산→방산) → 기술 일치율 → 최신
-    .sort((a, b) => (pr.get(a.j.companyId) ?? 9) - (pr.get(b.j.companyId) ?? 9) || (b.m.score ?? -1) - (a.m.score ?? -1) || b.j.firstSeen.localeCompare(a.j.firstSeen)), [data, krOnly, defenseOnly, company, q, projects, defense, pr])
+    .sort((a, b) => (pr.get(a.j.companyId) ?? 9) - (pr.get(b.j.companyId) ?? 9) || (b.m.score ?? -1) - (a.m.score ?? -1) || b.j.firstSeen.localeCompare(a.j.firstSeen)), [data, krOnly, defenseOnly, company, q, cat, projects, defense, pr])
 
   if (!data) return <p className="text-sub">불러오는 중…</p>
   const last = data.batch.last
@@ -41,6 +45,13 @@ export default function Collected() {
             <option value="">전체 기업</option>{withJobs.map((id) => <option key={id} value={id}>{data.companies.find((c) => c.id === id)?.name}</option>)}</select>
           <label className="flex items-center gap-2"><input type="checkbox" checked={krOnly} onChange={(e) => setKrOnly(e.target.checked)} />한국 근무만</label>
           <label className="flex items-center gap-2"><input type="checkbox" checked={defenseOnly} onChange={(e) => setDefenseOnly(e.target.checked)} />방산만</label>
+        </div>
+        <div className="mt-4 flex flex-wrap gap-2 border-t border-line pt-4">
+          {(['', ...JOB_CATS] as (JobCat | '')[]).map((c) => {
+            const n = c ? counts.get(c) ?? 0 : base.length
+            if (c && n === 0) return null
+            return <button key={c || 'all'} onClick={() => setCat(c)} className={`cursor-pointer rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition-colors ${cat === c ? 'bg-brand text-white' : 'bg-bg text-[#475467] hover:bg-[#eceef2]'}`}>{c || '전체'} <span className={cat === c ? 'text-white/80' : 'text-sub'}>{n}</span></button>
+          })}
         </div>
       </Card>
       <p className="mb-4 text-xs text-sub">방산 기업은 항상 위에 정렬됩니다. 국내 대기업·방산사는 공식 사이트가 자동 수집을 지원하지 않는 경우가 많아 <Link to="/explore" className="font-semibold text-brand">기업 탐색</Link>의 채용 페이지 링크와 변경 감지를 함께 사용하세요. 기술 일치율은 합격 가능성이 아닙니다.</p>

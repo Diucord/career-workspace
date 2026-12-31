@@ -53,3 +53,19 @@ export function logoUrl(companies: PubCompany[] | undefined, name: string): stri
   if (!c?.homepage) return ''
   try { return `https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=${encodeURIComponent(new URL(c.homepage).origin)}&size=128` } catch { return '' }
 }
+
+// 직무 분류(제목 기준, 위에서부터 먼저 맞는 것). 수집 데이터에 따로 저장하지 않고 화면에서 계산한다.
+export const JOB_CATS = ['AI·ML', '데이터', '백엔드·플랫폼', '프론트엔드', '인프라·클라우드', '보안', '로보틱스·임베디드', '연구', '인재풀·공채', '기타 개발'] as const
+export type JobCat = (typeof JOB_CATS)[number]
+const CAT_RULES: [JobCat, RegExp][] = [
+  ['인재풀·공채', /인재\s*(pool|풀|db)|상시채용|수시채용|공채|경력사원/i],
+  ['로보틱스·임베디드', /robot|로봇|embedded|임베디드|firmware|펌웨어|autonom|자율|slam|제어|perception|영상처리/i],
+  ['보안', /security|보안|정보보호/i],
+  ['AI·ML', /(?<![a-z])(ai|ml|llm|nlp|mlops|llmops)(?![a-z])|machine learning|deep learning|agent|에이전트|머신러닝|딥러닝|인공지능|forward deployed|applied/i],
+  ['데이터', /data|데이터|analytics|분석/i],
+  ['인프라·클라우드', /devops|sre|infra|인프라|클라우드|cloud|network|네트워크/i],
+  ['프론트엔드', /front|프론트|react|웹|\bui\b|ios|android|모바일/i],
+  ['백엔드·플랫폼', /backend|back-end|백엔드|서버|platform|플랫폼|\bapi\b|software|소프트웨어|\bsw\b|developer|engineer|개발/i],
+  ['연구', /research|연구/i],
+]
+export const jobCat = (j: { title: string }): JobCat => CAT_RULES.find(([, re]) => re.test(j.title))?.[0] ?? '기타 개발'

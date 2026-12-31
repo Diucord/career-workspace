@@ -95,10 +95,17 @@ def techs(text):
 ROLE = re.compile(r'\b(software|backend|back-end|platform|infrastructure|developer|swe|sde|research|solutions? architect|forward deployed|ai|ml|llm|agent\w*|machine learning|data scientist|data engineer)\b', re.I)
 SKIP = re.compile(r'\b(sales|recruit\w*|marketing|legal|counsel|finance|account(ant|ing)?|payroll|people|communications|intern|facilities|executive assistant|business development|procurement|supply chain|security guard|mechanical|manufactur\w*|technician|welder|electrician|equipment|environmental|data center|incident|hardware|electrical|construction|operations engineer|customer success|support engineer|program manager)\b', re.I)
 STRONG = re.compile(r'\b(ai|ml|llm|agent\w*|robot\w*|autonom\w*|machine learning|deep learning|applied|forward deployed|computer vision|perception|mlops|llmops)\b', re.I)
-def wanted(title: str, location: str = '') -> bool:
-    # 한국 근무는 SW/백엔드/플랫폼까지 넓게, 해외 근무는 AI·로보틱스 계열 직무만 남긴다
+KR_DEV = re.compile(r'개발|엔지니어|소프트웨어|인공지능|머신러닝|딥러닝|데이터|백엔드|프론트|서버|클라우드|인프라|알고리즘|로봇|자율|임베디드|펌웨어|보안|정보보호|연구원|연구개발|플랫폼|시스템|영상처리|제어|(?<![A-Za-z])(AI|ML|LLM|SW|NLP|MLOps|DevOps|SRE|R&D)(?![A-Za-z])', re.I)
+SKIP_KR = re.compile(r'부동산|영업(?!지원시스템)|경영지원|인사|노무|총무|법무|회계|재무|세무|구매|마케팅|홍보|물류|건축|설비|시공|공사|보건|안전관리|생산직|조립|용접|정비|간호|상담|배송|우편|사무보조|아르바이트|인턴|사업개발|사업관리|보훈|캠밀|공정')
+POOL = re.compile(r'인재\s*(pool|풀|db)|상시채용|수시채용|공채|경력사원', re.I)
+def wanted(title: str, location: str = '', pool: bool = False) -> bool:
+    # 개발 직무 위주: 한국 근무는 SW·AI·데이터·플랫폼·보안·로보틱스, 해외 근무는 AI·로보틱스 계열만 남긴다
+    # pool=True(방산 대기업 등): 직무가 정해지지 않은 인재풀·상시·공채 공고는 유지
+    if pool and POOL.search(title) and not SKIP_KR.search(title): return True
     if SKIP.search(title): return False
-    return bool(ROLE.search(title)) if is_kr(location) else bool(STRONG.search(title))
+    if is_kr(location):
+        return not SKIP_KR.search(title) and bool(ROLE.search(title) or KR_DEV.search(title))
+    return bool(STRONG.search(title))
 def is_kr(loc: str) -> bool:
     return bool(re.search(r'korea|seoul|서울|한국|대한민국|pangyo|판교', loc or '', re.I))
 def strip_html(s: str) -> str:
@@ -294,7 +301,7 @@ def collect_jobs(companies, prev_jobs):
         try:
             seen = set()
             for r in FETCH[js['type']](c):
-                if not js.get('keepAll') and not wanted(r['title'], r['location']): continue   # keepAll: 방산 등 직무 필터 없이 전부 수집
+                if not wanted(r['title'], r['location'], bool(js.get('keepPool'))): continue
                 jid = f"{c['id']}:{r['src_id']}"; seen.add(jid)
                 desc = r['desc'][:(2500 if is_kr(r['location']) else 1200)]
                 h = hashlib.sha1((r['title'] + r['location'] + desc).encode()).hexdigest()[:12]

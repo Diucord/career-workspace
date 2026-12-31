@@ -1,6 +1,6 @@
 {
  "last": {
-  "at": "2026-12-31T13:01:14+09:00",
+  "at": "2026-12-31T13:35:22+09:00",
   "jobs": {
    "airbnb": {
     "count": 16,
@@ -23,7 +23,7 @@
     "ok": true
    },
    "daangn": {
-    "count": 18,
+    "count": 19,
     "ok": true
    },
    "databricks": {
@@ -55,11 +55,11 @@
     "ok": true
    },
    "hanwha-aerospace": {
-    "count": 1,
+    "count": 0,
     "ok": true
    },
    "hanwha-ocean": {
-    "count": 11,
+    "count": 0,
     "ok": true
    },
    "hanwha-systems": {
@@ -71,7 +71,7 @@
     "ok": true
    },
    "hyundai-motor": {
-    "count": 4,
+    "count": 28,
     "ok": true
    },
    "hyundai-rotem": {
@@ -83,7 +83,7 @@
     "ok": true
    },
    "kakao": {
-    "count": 8,
+    "count": 7,
     "ok": true
    },
    "krafton": {
@@ -91,11 +91,11 @@
     "ok": true
    },
    "kt": {
-    "count": 0,
+    "count": 4,
     "ok": true
    },
    "lg": {
-    "count": 4,
+    "count": 41,
     "ok": true
    },
    "lig-da": {
@@ -111,7 +111,7 @@
     "ok": true
    },
    "naver": {
-    "count": 0,
+    "count": 2,
     "ok": true
    },
    "notion": {
@@ -135,7 +135,7 @@
     "ok": true
    },
    "sk": {
-    "count": 23,
+    "count": 51,
     "ok": true
    },
    "snowflake": {
@@ -145,18 +145,332 @@
   },
   "mode": "jobs",
   "reviews": {},
-  "seconds": 121.9,
+  "seconds": 121.4,
   "talent": {},
   "totals": {
    "changed": 0,
-   "closed": 0,
-   "kr": 129,
-   "new": 5,
-   "open": 998
+   "closed": 2,
+   "kr": 212,
+   "new": 0,
+   "open": 1081
   },
   "watch": {}
  },
  "runs": [
+  {
+   "at": "2026-12-31T13:35:22+09:00",
+   "jobs": {
+    "airbnb": {
+     "count": 16,
+     "ok": true
+    },
+    "amazon": {
+     "count": 5,
+     "ok": true
+    },
+    "anduril": {
+     "count": 134,
+     "ok": true
+    },
+    "anthropic": {
+     "count": 109,
+     "ok": true
+    },
+    "cohere": {
+     "count": 25,
+     "ok": true
+    },
+    "daangn": {
+     "count": 19,
+     "ok": true
+    },
+    "databricks": {
+     "count": 102,
+     "ok": true
+    },
+    "datadog": {
+     "count": 16,
+     "ok": true
+    },
+    "elastic": {
+     "count": 14,
+     "ok": true
+    },
+    "elevenlabs": {
+     "count": 6,
+     "ok": true
+    },
+    "figma": {
+     "count": 17,
+     "ok": true
+    },
+    "furiosaai": {
+     "count": 17,
+     "ok": true
+    },
+    "gitlab": {
+     "count": 17,
+     "ok": true
+    },
+    "hanwha-aerospace": {
+     "count": 0,
+     "ok": true
+    },
+    "hanwha-ocean": {
+     "count": 0,
+     "ok": true
+    },
+    "hanwha-systems": {
+     "count": 2,
+     "ok": true
+    },
+    "harvey": {
+     "count": 14,
+     "ok": true
+    },
+    "hyundai-motor": {
+     "count": 28,
+     "ok": true
+    },
+    "hyundai-rotem": {
+     "count": 0,
+     "ok": true
+    },
+    "kai": {
+     "count": 1,
+     "ok": true
+    },
+    "kakao": {
+     "count": 7,
+     "ok": true
+    },
+    "krafton": {
+     "count": 0,
+     "ok": true
+    },
+    "kt": {
+     "count": 4,
+     "ok": true
+    },
+    "lg": {
+     "count": 41,
+     "ok": true
+    },
+    "lig-da": {
+     "count": 2,
+     "ok": true
+    },
+    "moloco": {
+     "count": 9,
+     "ok": true
+    },
+    "mongodb": {
+     "count": 19,
+     "ok": true
+    },
+    "naver": {
+     "count": 2,
+     "ok": true
+    },
+    "notion": {
+     "count": 14,
+     "ok": true
+    },
+    "openai": {
+     "count": 191,
+     "ok": true
+    },
+    "palantir": {
+     "count": 76,
+     "ok": true
+    },
+    "sendbird": {
+     "count": 2,
+     "ok": true
+    },
+    "sierra": {
+     "count": 74,
+     "ok": true
+    },
+    "sk": {
+     "count": 51,
+     "ok": true
+    },
+    "snowflake": {
+     "count": 47,
+     "ok": true
+    }
+   },
+   "mode": "jobs",
+   "reviews": {},
+   "seconds": 121.4,
+   "talent": {},
+   "totals": {
+    "changed": 0,
+    "closed": 2,
+    "kr": 212,
+    "new": 0,
+    "open": 1081
+   },
+   "watch": {}
+  },
+  {
+   "at": "2026-12-31T13:33:05+09:00",
+   "jobs": {
+    "airbnb": {
+     "count": 16,
+     "ok": true
+    },
+    "amazon": {
+     "count": 5,
+     "ok": true
+    },
+    "anduril": {
+     "count": 134,
+     "ok": true
+    },
+    "anthropic": {
+     "count": 109,
+     "ok": true
+    },
+    "cohere": {
+     "count": 25,
+     "ok": true
+    },
+    "daangn": {
+     "count": 20,
+     "ok": true
+    },
+    "databricks": {
+     "count": 102,
+     "ok": true
+    },
+    "datadog": {
+     "count": 16,
+     "ok": true
+    },
+    "elastic": {
+     "count": 14,
+     "ok": true
+    },
+    "elevenlabs": {
+     "count": 6,
+     "ok": true
+    },
+    "figma": {
+     "count": 17,
+     "ok": true
+    },
+    "furiosaai": {
+     "count": 17,
+     "ok": true
+    },
+    "gitlab": {
+     "count": 17,
+     "ok": true
+    },
+    "hanwha-aerospace": {
+     "count": 0,
+     "ok": true
+    },
+    "hanwha-ocean": {
+     "count": 0,
+     "ok": true
+    },
+    "hanwha-systems": {
+     "count": 2,
+     "ok": true
+    },
+    "harvey": {
+     "count": 14,
+     "ok": true
+    },
+    "hyundai-motor": {
+     "count": 28,
+     "ok": true
+    },
+    "hyundai-rotem": {
+     "count": 0,
+     "ok": true
+    },
+    "kai": {
+     "count": 1,
+     "ok": true
+    },
+    "kakao": {
+     "count": 7,
+     "ok": true
+    },
+    "krafton": {
+     "count": 0,
+     "ok": true
+    },
+    "kt": {
+     "count": 5,
+     "ok": true
+    },
+    "lg": {
+     "count": 41,
+     "ok": true
+    },
+    "lig-da": {
+     "count": 2,
+     "ok": true
+    },
+    "moloco": {
+     "count": 9,
+     "ok": true
+    },
+    "mongodb": {
+     "count": 19,
+     "ok": true
+    },
+    "naver": {
+     "count": 2,
+     "ok": true
+    },
+    "notion": {
+     "count": 14,
+     "ok": true
+    },
+    "openai": {
+     "count": 191,
+     "ok": true
+    },
+    "palantir": {
+     "count": 76,
+     "ok": true
+    },
+    "sendbird": {
+     "count": 2,
+     "ok": true
+    },
+    "sierra": {
+     "count": 74,
+     "ok": true
+    },
+    "sk": {
+     "count": 51,
+     "ok": true
+    },
+    "snowflake": {
+     "count": 47,
+     "ok": true
+    }
+   },
+   "mode": "jobs",
+   "reviews": {},
+   "seconds": 126.0,
+   "talent": {},
+   "totals": {
+    "changed": 0,
+    "closed": 18,
+    "kr": 214,
+    "new": 103,
+    "open": 1083
+   },
+   "watch": {}
+  },
   {
    "at": "2026-12-31T13:01:14+09:00",
    "jobs": {
