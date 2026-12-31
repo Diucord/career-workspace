@@ -1,6 +1,6 @@
 {
  "last": {
-  "at": "2026-12-30T11:26:50+09:00",
+  "at": "2026-12-31T11:09:48+09:00",
   "jobs": {
    "airbnb": {
     "count": 16,
@@ -11,7 +11,7 @@
     "ok": true
    },
    "anduril": {
-    "count": 135,
+    "count": 134,
     "ok": true
    },
    "anthropic": {
@@ -27,7 +27,7 @@
     "ok": true
    },
    "databricks": {
-    "count": 102,
+    "count": 101,
     "ok": true
    },
    "datadog": {
@@ -55,16 +55,16 @@
     "ok": true
    },
    "hanwha-aerospace": {
-    "count": 0,
-    "ok": true
+    "error": "Page.goto: Timeout 40000ms exceeded.\nCall log:\n  - navigating to \"https://www.hanwhain.com/portal/apply/recruit\", waitin",
+    "ok": false
    },
    "hanwha-ocean": {
-    "count": 0,
-    "ok": true
+    "error": "Page.goto: Timeout 40000ms exceeded.\nCall log:\n  - navigating to \"https://www.hanwhain.com/portal/apply/recruit\", waitin",
+    "ok": false
    },
    "hanwha-systems": {
-    "count": 1,
-    "ok": true
+    "error": "Page.goto: Timeout 40000ms exceeded.\nCall log:\n  - navigating to \"https://www.hanwhain.com/portal/apply/recruit\", waitin",
+    "ok": false
    },
    "harvey": {
     "count": 14,
@@ -108,50 +108,218 @@
    }
   },
   "mode": "all",
-  "seconds": 92.2,
+  "seconds": 431.0,
   "talent": {
    "hanwha-aerospace": {
-    "ok": true
+    "error": "HTTPSConnectionPool(host='www.hanwhaaerospace.com', port=443): Max retries exceeded with url: /kor/careers/talent.do (Ca",
+    "ok": false
    },
    "hanwha-ocean": {
-    "ok": true
+    "error": "HTTPSConnectionPool(host='www.hanwhaocean.com', port=443): Max retries exceeded with url: /careers/tal/ (Caused by Conne",
+    "ok": false
    },
    "hanwha-systems": {
-    "ok": true
+    "error": "HTTPSConnectionPool(host='www.hanwhasystems.com', port=443): Max retries exceeded with url: /kr/recruit/recruit1.do (Cau",
+    "ok": false
    },
    "kai": {
     "ok": true
    },
    "lig-da": {
-    "ok": true
+    "error": "HTTPSConnectionPool(host='www.ligdefenseaerospace.com', port=443): Max retries exceeded with url: /people/talent.do (Cau",
+    "ok": false
    },
    "sk": {
     "ok": true
    }
   },
   "totals": {
-   "changed": 0,
-   "closed": 4,
+   "changed": 3,
+   "closed": 2,
    "kr": 73,
    "new": 0,
-   "open": 944
+   "open": 942
   },
   "watch": {
    "hanwha-aerospace": {
-    "ok": true
+    "error": "HTTPSConnectionPool(host='www.hanwhaaerospace.com', port=443): Max retries exceeded with url: /kor/careers/recruit.do (C",
+    "ok": false
    },
    "hanwha-ocean": {
-    "ok": true
+    "error": "HTTPSConnectionPool(host='www.hanwhaocean.com', port=443): Max retries exceeded with url: /careers/ri/ (Caused by Connec",
+    "ok": false
    },
    "hanwha-systems": {
-    "ok": true
+    "error": "HTTPSConnectionPool(host='www.hanwhasystems.com', port=443): Max retries exceeded with url: /kr/recruit/recruit3.do (Cau",
+    "ok": false
    },
    "lig-da": {
-    "ok": true
+    "error": "HTTPSConnectionPool(host='www.ligdefenseaerospace.com', port=443): Max retries exceeded with url: /people/jobs.do (Cause",
+    "ok": false
    }
   }
  },
  "runs": [
+  {
+   "at": "2026-12-31T11:09:48+09:00",
+   "jobs": {
+    "airbnb": {
+     "count": 16,
+     "ok": true
+    },
+    "amazon": {
+     "count": 5,
+     "ok": true
+    },
+    "anduril": {
+     "count": 134,
+     "ok": true
+    },
+    "anthropic": {
+     "count": 109,
+     "ok": true
+    },
+    "cohere": {
+     "count": 25,
+     "ok": true
+    },
+    "daangn": {
+     "count": 18,
+     "ok": true
+    },
+    "databricks": {
+     "count": 101,
+     "ok": true
+    },
+    "datadog": {
+     "count": 16,
+     "ok": true
+    },
+    "elastic": {
+     "count": 14,
+     "ok": true
+    },
+    "elevenlabs": {
+     "count": 6,
+     "ok": true
+    },
+    "figma": {
+     "count": 17,
+     "ok": true
+    },
+    "furiosaai": {
+     "count": 17,
+     "ok": true
+    },
+    "gitlab": {
+     "count": 17,
+     "ok": true
+    },
+    "hanwha-aerospace": {
+     "error": "Page.goto: Timeout 40000ms exceeded.\nCall log:\n  - navigating to \"https://www.hanwhain.com/portal/apply/recruit\", waitin",
+     "ok": false
+    },
+    "hanwha-ocean": {
+     "error": "Page.goto: Timeout 40000ms exceeded.\nCall log:\n  - navigating to \"https://www.hanwhain.com/portal/apply/recruit\", waitin",
+     "ok": false
+    },
+    "hanwha-systems": {
+     "error": "Page.goto: Timeout 40000ms exceeded.\nCall log:\n  - navigating to \"https://www.hanwhain.com/portal/apply/recruit\", waitin",
+     "ok": false
+    },
+    "harvey": {
+     "count": 14,
+     "ok": true
+    },
+    "krafton": {
+     "count": 0,
+     "ok": true
+    },
+    "moloco": {
+     "count": 9,
+     "ok": true
+    },
+    "mongodb": {
+     "count": 19,
+     "ok": true
+    },
+    "notion": {
+     "count": 14,
+     "ok": true
+    },
+    "openai": {
+     "count": 191,
+     "ok": true
+    },
+    "palantir": {
+     "count": 76,
+     "ok": true
+    },
+    "sendbird": {
+     "count": 2,
+     "ok": true
+    },
+    "sierra": {
+     "count": 74,
+     "ok": true
+    },
+    "snowflake": {
+     "count": 47,
+     "ok": true
+    }
+   },
+   "mode": "all",
+   "seconds": 431.0,
+   "talent": {
+    "hanwha-aerospace": {
+     "error": "HTTPSConnectionPool(host='www.hanwhaaerospace.com', port=443): Max retries exceeded with url: /kor/careers/talent.do (Ca",
+     "ok": false
+    },
+    "hanwha-ocean": {
+     "error": "HTTPSConnectionPool(host='www.hanwhaocean.com', port=443): Max retries exceeded with url: /careers/tal/ (Caused by Conne",
+     "ok": false
+    },
+    "hanwha-systems": {
+     "error": "HTTPSConnectionPool(host='www.hanwhasystems.com', port=443): Max retries exceeded with url: /kr/recruit/recruit1.do (Cau",
+     "ok": false
+    },
+    "kai": {
+     "ok": true
+    },
+    "lig-da": {
+     "error": "HTTPSConnectionPool(host='www.ligdefenseaerospace.com', port=443): Max retries exceeded with url: /people/talent.do (Cau",
+     "ok": false
+    },
+    "sk": {
+     "ok": true
+    }
+   },
+   "totals": {
+    "changed": 3,
+    "closed": 2,
+    "kr": 73,
+    "new": 0,
+    "open": 942
+   },
+   "watch": {
+    "hanwha-aerospace": {
+     "error": "HTTPSConnectionPool(host='www.hanwhaaerospace.com', port=443): Max retries exceeded with url: /kor/careers/recruit.do (C",
+     "ok": false
+    },
+    "hanwha-ocean": {
+     "error": "HTTPSConnectionPool(host='www.hanwhaocean.com', port=443): Max retries exceeded with url: /careers/ri/ (Caused by Connec",
+     "ok": false
+    },
+    "hanwha-systems": {
+     "error": "HTTPSConnectionPool(host='www.hanwhasystems.com', port=443): Max retries exceeded with url: /kr/recruit/recruit3.do (Cau",
+     "ok": false
+    },
+    "lig-da": {
+     "error": "HTTPSConnectionPool(host='www.ligdefenseaerospace.com', port=443): Max retries exceeded with url: /people/jobs.do (Cause",
+     "ok": false
+    }
+   }
+  },
   {
    "at": "2026-12-30T11:26:50+09:00",
    "jobs": {
