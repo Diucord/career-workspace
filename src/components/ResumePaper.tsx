@@ -138,7 +138,7 @@ function ProjectDetail({ p, n }: { p: import('../lib/types').Project; n: number 
         <tr><td className="border border-[#98a2b3] bg-[#1d2433] px-4 py-3 text-center font-bold text-white" colSpan={4}>
           {CIRC[n] ?? n + 1} {p.name}{p.subtitle && <div className="mt-0.5">{p.subtitle}</div>}</td></tr>
         <tr>
-          <th className={SIDE}>진행 기간</th><td className={TD + ' whitespace-nowrap'}>{period}</td>
+          <th className={SIDE}>진행 기간</th><td className={TD}>{period}</td>
           <th className={SIDE}>소속·발주</th><td className={TD + ' whitespace-pre-line'}>{p.client ?? p.company}</td>
         </tr>
         {p.summary.trim() && <tr><th className={SIDE}>프로젝트 개요</th><td className={CELL} colSpan={3}>{paras(p.summary).map((x, i) => <p key={i} className={i ? 'mt-2' : ''}>{x}</p>)}</td></tr>}
