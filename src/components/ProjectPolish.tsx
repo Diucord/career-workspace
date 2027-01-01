@@ -28,7 +28,12 @@ export function ProjectPolish({ project, onClose }: { project: Project; onClose:
   const [verified, setVerified] = useState<Record<string, boolean>>({})
   const p = project
 
-  const tell = useMemo(() => FIELDS.map(([k, label]) => ({ k, label, r: checkAiTell(val(p, k)) })).filter((x) => val(p, x.k).trim()), [p])
+  // 기술 글에서는 줄머리 불릿(·)과 괄호 영어 병기(기술 용어)가 정상이라 검사에서 뺀다
+  const tell = useMemo(() => FIELDS.map(([k, label]) => {
+    const text = val(p, k); const r = checkAiTell(text)
+    const findings = r.findings.filter((f) => f.rule !== '괄호 영어 병기' && !(f.rule === '중간점(·)' && /(^|\n)\s*$/.test(text.slice(0, f.start))))
+    return { k, label, r: { ...r, findings } }
+  }).filter((x) => val(p, x.k).trim()), [p])
   const tellCount = tell.reduce((n, x) => n + x.r.findings.length, 0)
   const tellHigh = tell.reduce((n, x) => n + x.r.findings.filter((f) => f.severity === 'high').length, 0)
   const tellMid = tell.reduce((n, x) => n + x.r.findings.filter((f) => f.severity === 'mid').length, 0)
@@ -47,7 +52,7 @@ export function ProjectPolish({ project, onClose }: { project: Project; onClose:
       { t: '구조 (문제→해결→성과)', s: [p.problem, p.solution, p.achievements].filter((x) => x?.trim()).length * 6 + (p.lesson?.trim() ? 2 : 0), note: `${[p.problem, p.solution, p.achievements].filter((x) => x?.trim()).length}/3 칸 작성` },
       { t: '개인 기여 명확성', s: !p.contribution?.trim() ? 2 : /(직접|담당|제가|설계|구현|개발했|구축|도입)/.test(p.contribution) ? (p.contribution.length >= 40 ? 20 : 14) : 8, note: p.contribution?.trim() ? `${p.contribution.length}자` : '비어 있음' },
       { t: '증빙·재현 가능성', s: p.evidence?.trim() ? 18 : 6, note: p.evidence?.trim() ? '증빙 기재됨' : '증빙 링크·산출물 없음' },
-      { t: '문체 (AI 티·모호어)', s: Math.max(0, 20 - tellHigh * 4 - tellMid * 2 - Math.min(vague.length, 5)), note: `AI 티 ${tellCount}건 · 모호어 ${vague.length}개` },
+      { t: '문체 (AI 티·모호어)', s: Math.max(0, 20 - tellHigh * 3 - Math.min(tellMid, 8) - Math.min(vague.length, 4)), note: `AI 티 ${tellCount}건 · 모호어 ${vague.length}개` },
     ]
     return { items, total: items.reduce((a, x) => a + x.s, 0) }
   }, [p, tellHigh, tellMid, tellCount, vague])
