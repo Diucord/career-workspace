@@ -1,5 +1,6 @@
 import { Rich } from '../components/Rich'
 import { Artifacts } from '../components/Artifacts'
+import { ProjectDetail } from '../components/ResumePaper'
 import { useState } from 'react'
 import { PageHeader, Tabs, Badge, Card, Btn } from '../components/ui'
 import { ProjectPolish } from '../components/ProjectPolish'
@@ -9,6 +10,16 @@ import { EntityForm, type FieldSpec } from '../components/EntityForm'
 import { useCollection, useDoc } from '../lib/store'
 import { assembleOneLine, checkOneLine } from '../lib/skills/oneLine'
 import type { Education, Employment, Extra, Language, Profile, Project } from '../lib/types'
+
+function DetailToggle({ p }: { p: Project }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <div className="mt-3">
+      <button className="cursor-pointer text-sm font-semibold text-brand" onClick={() => setOpen((v) => !v)}>{open ? '프로젝트 상세 접기' : '프로젝트 상세 보기 (경력기술서 양식)'}</button>
+      {open && <div className="mt-3 text-sm"><ProjectDetail p={p} n={-1} /><p className="-mt-6 text-xs text-sub">바꾸려면 오른쪽 연필(수정)을 누르세요. 칸 이름이 위 표와 같은 순서로 나옵니다.</p></div>}
+    </div>
+  )
+}
 
 const TABS = ['기본정보', '재직', '프로젝트', '학력', '어학', '수상·자격·교육'] as const
 
@@ -120,6 +131,7 @@ export default function Career() {
             })()}
             {p.techStack.length > 0 && <div className="mt-2 flex flex-wrap gap-1">{p.techStack.map((t) => <Badge key={t} tone="blue">{t}</Badge>)}</div>}
             {p.summary && <div className="mt-2 text-sm leading-relaxed text-sub"><Rich text={p.summary} /></div>}
+            <DetailToggle p={p} />
             <Artifacts project={p} />
           </>)} />
       )}

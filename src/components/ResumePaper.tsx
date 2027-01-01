@@ -130,13 +130,13 @@ const BAR = 'border border-[#98a2b3] bg-[#f2f4f7] px-3 py-2 text-center font-bol
 const paras = (t: string) => t.split(/\n{2,}|\n/).map((x) => x.trim()).filter(Boolean)
 
 // 경력기술서 양식의 프로젝트 상세 표: 개요 · 기술 스택 · 담당 범위 · 핵심 성과 · 주요 업무 및 기술적 기여
-function ProjectDetail({ p, n }: { p: import('../lib/types').Project; n: number }) {
+export function ProjectDetail({ p, n }: { p: import('../lib/types').Project; n: number }) {
   const period = p.start || p.end ? `${dot(p.start) || '?'} - ${dot(p.end) || '진행중'}` : ''
   return (
     <section className="mb-10 break-inside-avoid-page">
       <table className="w-full table-fixed border-collapse"><tbody>
         <tr><td className="border border-[#98a2b3] bg-[#1d2433] px-4 py-3 text-center font-bold text-white" colSpan={4}>
-          {CIRC[n] ?? n + 1} {p.name}{p.subtitle && <div className="mt-0.5">{p.subtitle}</div>}</td></tr>
+          {n >= 0 && `${CIRC[n] ?? n + 1} `}{p.name}{p.subtitle && <div className="mt-0.5">{p.subtitle}</div>}</td></tr>
         <tr>
           <th className={SIDE}>진행 기간</th><td className={TD}>{period}</td>
           <th className={SIDE}>소속·발주</th><td className={TD + ' whitespace-pre-line'}>{p.client ?? p.company}</td>
