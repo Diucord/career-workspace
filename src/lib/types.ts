@@ -13,6 +13,7 @@ export interface Project extends Id {
   techStack: string[]; summary: string; contribution: string
   problem: string; solution: string; achievements: string; lesson?: string; evidence: string; isPublic: boolean
   oneDomain?: string; oneWhat?: string; oneResult?: string; oneLine?: string // 프로젝트 한 줄
+  subtitle?: string; client?: string; stackDetail?: string; coreSkills?: string; contributions?: string // 경력기술서 양식
 }
 export interface Education extends Id {
   school: string; major: string; degree: string; start: string; end: string; note?: string
@@ -47,7 +48,7 @@ export interface DocItem extends Id {
 export interface Resume extends Id {
   title: string; company: string; jobTitle: string; status: '작성 중' | '작성 완료' | '제출 완료'
   summary: string; projectIds: string[]; includeEdu: boolean; includeExtras: boolean
-  fontSize: number; updatedAt: string; snapshot: string
+  fontSize: number; updatedAt: string; snapshot: string; detail?: boolean
 }
 export interface CoverLetter extends Id {
   company: string; question: string; limit: number; answer: string; updatedAt: string

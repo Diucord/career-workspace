@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { HashRouter, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { HashRouter, Navigate, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { LayoutDashboard, Briefcase, Building2, KanbanSquare, UserRound, FileText, MessagesSquare, CalendarCheck, Settings as Cog, Search, Menu } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { Logo } from './components/Logo'
@@ -9,7 +9,6 @@ import Jobs from './pages/Jobs'
 import Companies from './pages/Companies'
 import Applications from './pages/Applications'
 import Career from './pages/Career'
-import Documents from './pages/Documents'
 import Resumes from './pages/Resumes'
 import ResumeEditor from './pages/ResumeEditor'
 import CoverLetters from './pages/CoverLetters'
@@ -37,7 +36,7 @@ const NAV_GROUPS: { label: string; items: readonly NavEntry[] }[] = [
     { label: '지원 현황', icon: KanbanSquare, tabs: [['/applications', '지원 현황']] },
   ] },
   { label: '내 커리어', items: [{ label: '커리어 마스터', icon: UserRound, tabs: [['/career', '커리어 마스터']] }] },
-  { label: '지원 서류', items: [{ label: '지원 서류', icon: FileText, tabs: [['/resume', '이력서'], ['/career-desc', '경력기술서'], ['/portfolio', '포트폴리오'], ['/cover-letters', '자기소개서'], ['/review', 'HR 평가·첨삭']] }] },
+  { label: '지원 서류', items: [{ label: '지원 서류', icon: FileText, tabs: [['/resume', '이력서·경력기술서'], ['/portfolio', '포트폴리오'], ['/cover-letters', '자기소개서'], ['/review', 'HR 평가·첨삭']] }] },
   { label: '준비', items: [
     { label: '면접·과제', icon: MessagesSquare, tabs: [['/interview', '면접 준비'], ['/assignment', '과제·PT 준비'], ['/data-dict', '데이터 사전']] },
     { label: '일정 및 할 일', icon: CalendarCheck, tabs: [['/tasks', '일정 및 할 일']] },
@@ -141,7 +140,7 @@ function Shell() {
             <Route path="/career" element={<Career />} />
             <Route path="/resume" element={<Resumes />} />
             <Route path="/resume/:id" element={<ResumeEditor />} />
-            <Route path="/career-desc" element={<Documents kind="career-desc" />} />
+            <Route path="/career-desc" element={<Navigate to="/resume" replace />} />
             <Route path="/portfolio" element={<Placeholder title="포트폴리오" stage="4단계" items={['프로젝트별 슬라이드 구성 (16:9)', '기업별 프로젝트 선정·순서 변경', 'HTML/PDF/PPTX 내보내기']} />} />
             <Route path="/cover-letters" element={<CoverLetters />} />
             <Route path="/review" element={<Placeholder title="HR 서류 평가·첨삭" stage="5단계" items={['채용담당자·현업 리더·기술 면접관 관점 모의 평가', '문장 Diff 편집, AI 문체 개선', '사실·수치 검증, 개인정보 노출 검사']} />} />

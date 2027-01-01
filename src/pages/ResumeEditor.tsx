@@ -104,6 +104,7 @@ export default function ResumeEditor() {
           <Card className="space-y-3">
             <label className="flex items-center gap-2 text-sm font-medium"><input type="checkbox" disabled={locked} checked={r.includeEdu} onChange={(e) => set({ includeEdu: e.target.checked })} />학력 포함</label>
             <label className="flex items-center gap-2 text-sm font-medium"><input type="checkbox" disabled={locked} checked={r.includeExtras} onChange={(e) => set({ includeExtras: e.target.checked })} />수상·자격·교육·어학 포함</label>
+            <label className="flex items-center gap-2 text-sm font-medium"><input type="checkbox" disabled={locked} checked={!!r.detail} onChange={(e) => set({ detail: e.target.checked })} />프로젝트 상세 포함 (경력기술서)</label>
             <div><Lab>글자 크기 {r.fontSize}px</Lab>
               <input type="range" min={12} max={18} step={1} className="w-full" disabled={locked} value={r.fontSize} onChange={(e) => set({ fontSize: Number(e.target.value) })} />
               <div className="flex justify-between text-xs text-sub"><span>작게</span><span>크게</span></div></div>

@@ -92,6 +92,8 @@ export function ResumePaper({ v, fontSize }: { v: ResumeView; fontSize: number }
           {x.description.trim() && <div className={BOX + ' !border-t-0'}><div className="mb-1 font-bold text-brand">주요 수행 내용 및 성과</div><Rich text={x.description} /></div>}
         </section>))}
 
+      {v.detail.length > 0 && <><H>프로젝트 상세</H>{v.detail.map((p, i) => <ProjectDetail key={p.id} p={p} n={i} />)}</>}
+
       {v.langs.length > 0 && <><H>어학</H>{v.langs.map((x) => (
         <div key={x.id} className="mb-1.5 grid gap-x-8 md:grid-cols-[170px_1fr]">
           <div className="text-[#667085]" style={{ fontSize: '0.92em' }}>{dot(x.date)}</div>
@@ -118,5 +120,38 @@ function ProjectBlock({ p }: { p: import('../lib/types').Project }) {
         {p.techStack.length > 0 && <li className="text-[#667085]">{p.techStack.join(', ')}</li>}
       </ul>
     </div>
+  )
+}
+
+const CIRC = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩', '⑪', '⑫', '⑬']
+const SIDE = 'w-28 border border-[#98a2b3] bg-[#f2f4f7] px-3 py-2 text-center align-middle font-bold'
+const CELL = 'border border-[#98a2b3] px-4 py-3 align-top'
+const BAR = 'border border-[#98a2b3] bg-[#f2f4f7] px-3 py-2 text-center font-bold'
+const paras = (t: string) => t.split(/\n{2,}|\n/).map((x) => x.trim()).filter(Boolean)
+
+// 경력기술서 양식의 프로젝트 상세 표: 개요 · 기술 스택 · 담당 범위 · 핵심 성과 · 주요 업무 및 기술적 기여
+function ProjectDetail({ p, n }: { p: import('../lib/types').Project; n: number }) {
+  const period = p.start || p.end ? `${dot(p.start) || '?'} - ${dot(p.end) || '진행중'}` : ''
+  return (
+    <section className="mb-10 break-inside-avoid-page">
+      <table className="w-full border-collapse"><tbody>
+        <tr>
+          <td className="border border-[#98a2b3] bg-[#1d2433] px-4 py-3 text-center font-bold text-white" style={{ width: '34%' }}>
+            {CIRC[n] ?? n + 1} {p.name}{p.subtitle && <div className="mt-0.5 font-bold">{p.subtitle}</div>}</td>
+          <th className={SIDE + ' w-24'}>진행 기간</th><td className={TD + ' whitespace-nowrap'}>{period}</td>
+          <th className={SIDE + ' w-24'}>소속·발주</th><td className={TD + ' whitespace-pre-line'}>{p.client ?? p.company}</td>
+        </tr>
+        {p.summary.trim() && <tr><th className={SIDE}>프로젝트 개요</th><td className={CELL} colSpan={4}>{paras(p.summary).map((x, i) => <p key={i} className={i ? 'mt-2' : ''}>{x}</p>)}</td></tr>}
+        {(p.stackDetail?.trim() || p.techStack.length > 0) && <tr><th className={SIDE}>기술 스택 및 환경</th><td className={CELL} colSpan={4}>
+          {p.stackDetail?.trim() ? <Rich text={p.stackDetail} /> : <p>{p.techStack.join(' · ')}</p>}</td></tr>}
+        {(p.contribution.trim() || p.coreSkills?.trim()) && <tr><th className={SIDE}>담당 범위</th><td className={CELL} colSpan={4}>
+          {paras(p.contribution).map((x, i) => <p key={i} className={i ? 'mt-2' : ''}>{x}</p>)}
+          {p.coreSkills?.trim() && <p className="mt-3"><b>핵심 기술 역량</b>: {p.coreSkills}</p>}</td></tr>}
+        {p.achievements.trim() && <><tr><td className={BAR} colSpan={5}>핵심 성과 (Key Results)</td></tr>
+          <tr><td className={CELL} colSpan={5}><Rich text={p.achievements} /></td></tr></>}
+        {p.contributions?.trim() && <><tr><td className={BAR} colSpan={5}>주요 업무 및 기술적 기여 (Core Contributions)</td></tr>
+          <tr><td className={CELL} colSpan={5}><Rich text={p.contributions} /></td></tr></>}
+      </tbody></table>
+    </section>
   )
 }
