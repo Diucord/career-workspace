@@ -10,7 +10,7 @@ const TABS = ['기본정보', '재직', '프로젝트', '학력', '어학', '수
 
 const profileFields: FieldSpec[] = [
   { key: 'name', label: '이름' }, { key: 'email', label: '이메일' }, { key: 'phone', label: '연락처' },
-  { key: 'links', label: '링크 (GitHub, 블로그 등)', wide: true },
+  { key: 'links', label: '포트폴리오·링크 (한 줄에 하나)', type: 'textarea', rows: 2, wide: true },
   { key: 'totalCareer', label: '총 경력 (이력서 표기)', placeholder: '예: 3년 1개월 (37개월)' },
   { key: 'summary', label: '한 줄 소개 / 요약', type: 'textarea', rows: 4 },
 ]
