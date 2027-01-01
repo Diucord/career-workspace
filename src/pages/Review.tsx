@@ -100,7 +100,7 @@ ${fl.slice(0, 15).map((f) => `- ${f.text} → ${f.why}`).join('\n') || '(없음)
                 {ord.rows.length === 0 ? <p className="text-sub">공고에서 2번 이상 반복된 단어가 없습니다.</p> : (
                   <ul className="space-y-1">{ord.rows.map((x) => (
                     <li key={x.word} className="flex flex-wrap items-center gap-2"><b>{x.word}</b><span className="text-xs text-sub">공고 {x.n}회</span>
-                      {x.pos === 0 ? <Badge tone="red">주요 업무 항목에 없음</Badge> : <><Badge tone={x.pos > x.total / 2 ? 'amber' : 'green'}>{x.pos}/{x.total}번째 항목</Badge><span className="text-xs text-sub">{x.title.slice(0, 40)}</span></>}</li>))}</ul>)}
+                      {x.pos === 0 ? <Badge tone="red">기여 항목(①②…)에 없음</Badge> : <><Badge tone={x.pos > x.total / 2 ? 'amber' : 'green'}>{x.pos}/{x.total}번째 항목</Badge><span className="text-xs text-sub">{x.title.slice(0, 40)}</span></>}</li>))}</ul>)}
                 <p className="mt-1 text-xs text-sub">공고가 자주 말한 단어가 뒤쪽 항목에서 처음 나오면 앞으로 옮기거나 제목에 넣는 것을 검토하세요.</p></div>
               <div><div className="mb-1 font-semibold">② 분량·성과 개수</div>
                 <ul className="space-y-1">{met.map((x) => (

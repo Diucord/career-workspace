@@ -1,9 +1,11 @@
 // 서류 평가: 경력기술서(프로젝트 상세)를 공고 기준으로 규칙 점검한다. 외부 전송 없음.
 // 점수는 "문서가 공고에 맞게 정리됐는지"를 센 모의 값이며 합격 확률이 아니다.
 import { checkAiTell } from './aiTell'
-import { tokens } from './jdAnalysis'
+import { tokens as rawTokens } from './jdAnalysis'
 import type { Project } from '../types'
 
+const GENERIC = new Set(['환경', '시스템', '구축', '설계', '구현', '방식', '서비스', '처리', '제공', '적용', '관리'])
+const tokens = (t: string) => rawTokens(t).filter((w) => !GENERIC.has(w))
 export const docText = (p: Project) => [p.name, p.subtitle, p.summary, p.contribution, p.coreSkills, p.achievements, p.contributions, p.stackDetail, p.solution, p.problem].filter(Boolean).join('\n')
 const lines = (s: string) => s.split(/\n+/).map((l) => l.replace(/^[\s\-•·*▪●○◦ㆍ\d.)]+/, '').trim()).filter((l) => l.length >= 4)
 
@@ -78,8 +80,8 @@ export function scores(projects: Project[], rows: FitRow[], fl: Flag[], m: Retur
     { t: '직무 적합성', s: clamp(fitPct * 100), note: rows.length ? `공고 항목 ${rows.length}개 중 "매우 적합·적합" ${rows.filter((r) => r.level === '매우 적합' || r.level === '적합').length}개` : '공고를 입력하세요' },
     { t: '정량 근거 밀도', s: clamp(numDensity * 12), note: `1,000자당 수치 ${numDensity.toFixed(1)}개` },
     { t: 'HR 가독성', s: clamp(100 - Math.max(0, avgKr - 5) * 8 - Math.max(0, totalChars / Math.max(1, projects.length) - 5000) / 120), note: `프로젝트당 핵심 성과 평균 ${avgKr.toFixed(1)}개 · 평균 ${Math.round(totalChars / Math.max(1, projects.length)).toLocaleString()}자` },
-    { t: '표현 검증', s: clamp(100 - fl.length * 4), note: `확인이 필요한 표현 ${fl.length}건` },
-    { t: '문체 (AI 티)', s: clamp(100 - tell * 5), note: `AI 티 ${tell}건` },
+    { t: '표현 검증', s: clamp(100 - (fl.length / Math.max(1, projects.length)) * 15), note: `확인이 필요한 표현 ${fl.length}건` },
+    { t: '문체 (AI 티)', s: clamp(100 - (tell / Math.max(1, projects.length)) * 10), note: `AI 티 ${tell}건 (프로젝트당 ${(tell / Math.max(1, projects.length)).toFixed(1)}건)` },
   ]
   return { items, total: Math.round(items.reduce((a, x) => a + x.s, 0) / items.length) }
 }
