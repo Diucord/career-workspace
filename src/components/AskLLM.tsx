@@ -4,7 +4,8 @@ import { Btn, Modal, inputCls } from './ui'
 import { askLLM, getKey, getModel } from '../lib/llm'
 
 // 외부 전송 전에 보낼 내용을 그대로 보여 주고, 동의해야만 전송한다.
-export function AskLLM({ title, prompt, onClose }: { title: string; prompt: string; onClose: () => void }) {
+export function AskLLM({ title, prompt, onClose, apply }: { title: string; prompt: string; onClose: () => void; apply?: { label: string; run: (out: string) => string } }) {
+  const [applied, setApplied] = useState('')
   const [text, setText] = useState(prompt)
   const [ok, setOk] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -33,6 +34,7 @@ export function AskLLM({ title, prompt, onClose }: { title: string; prompt: stri
         {out && <div className="rounded-2xl bg-bg p-4"><div className="mb-2 flex items-center justify-between text-sm font-semibold text-sub">응답
           <button className="cursor-pointer text-xs text-brand" onClick={() => navigator.clipboard.writeText(out)}>복사</button></div>
           <div className="whitespace-pre-wrap text-sm leading-7">{out}</div>
+          {apply && <div className="mt-3 flex items-center gap-3"><Btn kind="primary" onClick={() => setApplied(apply.run(out))}>{apply.label}</Btn>{applied && <span className="text-sm text-brand">{applied}</span>}</div>}
           <p className="mt-3 border-t border-line pt-2 text-xs text-sub">AI가 쓴 응답입니다. 사실 확인 없이 이력서에 그대로 옮기지 마세요. 합격 가능성 판단이 아닙니다.</p></div>}
       </div>
     </Modal>

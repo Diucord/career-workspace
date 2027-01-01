@@ -1,5 +1,7 @@
 import { useState } from 'react'
-import { PageHeader, Tabs, Badge, Card } from '../components/ui'
+import { PageHeader, Tabs, Badge, Card, Btn } from '../components/ui'
+import { ProjectPolish } from '../components/ProjectPolish'
+import { Wand2 } from 'lucide-react'
 import { CollectionManager } from '../components/CollectionManager'
 import { EntityForm, type FieldSpec } from '../components/EntityForm'
 import { useCollection, useDoc } from '../lib/store'
@@ -52,6 +54,9 @@ const period = (s: string, e: string, cur?: boolean) => (!s && !e && !cur) ? '�
 export default function Career() {
   const [tab, setTab] = useState<(typeof TABS)[number]>('기본정보')
   const { items: emps } = useCollection<Employment>('employments')
+  const { items: allProjects } = useCollection<Project>('projects')
+  const [polishId, setPolishId] = useState('')
+  const polish = allProjects.find((x) => x.id === polishId)
 
   const projFields: FieldSpec[] = [
     { key: 'name', label: '프로젝트명', required: true, wide: true },
@@ -92,6 +97,7 @@ export default function Career() {
         <CollectionManager<Project> storeKey="projects" label="프로젝트" fields={projFields}
           blank={{ name: '', company: '', start: '', end: '', role: '', techStack: [], summary: '', contribution: '', problem: '', solution: '', achievements: '', lesson: '', evidence: '', isPublic: true, oneDomain: '', oneWhat: '', oneResult: '', oneLine: '' }}
           sort={(a, b) => (b.start || '').localeCompare(a.start || '')}
+          extraActions={(p) => <Btn onClick={() => setPolishId(p.id)} aria-label="다듬기"><Wand2 size={14} />다듬기</Btn>}
           render={(p) => (<>
             <div className="flex flex-wrap items-center gap-2"><b>{p.name}</b>{!p.isPublic && <Badge tone="amber">비공개</Badge>}</div>
             <div className="text-xs text-sub">{[p.company, p.role, period(p.start, p.end)].filter(Boolean).join(' · ')}</div>
@@ -131,6 +137,7 @@ export default function Career() {
             <div className="text-xs text-sub">{[x.org, x.date].filter(Boolean).join(' · ')}</div>
             {x.description && <p className="mt-1 text-sm">{x.description}</p>}</>)} />
       )}
+      {polish && <ProjectPolish key={polish.id} project={polish} onClose={() => setPolishId('')} />}
     </div>
   )
 }
