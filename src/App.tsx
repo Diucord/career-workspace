@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { HashRouter, Navigate, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
-import { LayoutDashboard, Briefcase, Building2, KanbanSquare, UserRound, FileText, MessagesSquare, CalendarCheck, Settings as Cog, Search, Menu } from 'lucide-react'
+import { LayoutDashboard, Briefcase, Building2, KanbanSquare, UserRound, FileText, MessagesSquare, CalendarCheck, Settings as Cog, Search, Menu, ChevronDown, PanelLeftClose, PanelLeftOpen } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { Logo } from './components/Logo'
 import Dashboard from './pages/Dashboard'
@@ -86,8 +86,14 @@ function Search_() {
   )
 }
 
+const lsGet = <T,>(k: string, d: T): T => { try { return JSON.parse(localStorage.getItem(k) ?? '') as T } catch { return d } }
+
 function Shell() {
   const [open, setOpen] = useState(false)
+  const [closed, setClosed] = useState<string[]>(() => lsGet('cw-nav-closed', []))
+  const [fold, setFold] = useState<boolean>(() => lsGet('cw-nav-fold', false))
+  const toggleGroup = (l: string) => setClosed((c) => { const n = c.includes(l) ? c.filter((x) => x !== l) : [...c, l]; localStorage.setItem('cw-nav-closed', JSON.stringify(n)); return n })
+  const toggleFold = () => setFold((f) => { localStorage.setItem('cw-nav-fold', JSON.stringify(!f)); return !f })
   const loc = useLocation()
   const [ui] = useDoc<{ scale: number }>('ui', { scale: 100 })
   useEffect(() => { document.documentElement.style.fontSize = `${ui.scale}%` }, [ui.scale])
@@ -95,9 +101,10 @@ function Shell() {
     <nav className="space-y-6">
       {NAV_GROUPS.map((g) => (
         <div key={g.label || 'home'}>
-          {g.label && <div className="mb-1.5 px-3 text-[11px] font-bold tracking-wide text-[#98a2b3]">{g.label}</div>}
+          {g.label && <button className="mb-1.5 flex w-full cursor-pointer items-center justify-between px-3 text-[11px] font-bold tracking-wide text-[#98a2b3] hover:text-[#667085]" onClick={() => toggleGroup(g.label)} aria-expanded={!closed.includes(g.label)}>
+            {g.label}<ChevronDown size={13} className={`transition-transform ${closed.includes(g.label) ? '-rotate-90' : ''}`} /></button>}
           <div className="space-y-0.5">
-            {g.items.map(({ label, icon: Icon, tabs }) => (
+            {g.items.filter(({ label }) => !g.label || !closed.includes(g.label) || findEntry(loc.pathname)?.label === label).map(({ label, icon: Icon, tabs }) => (
               <NavLink key={tabs[0][0]} to={tabs[0][0]} end={tabs[0][0] === '/'} onClick={() => setOpen(false)}
                 className={() => `flex items-center gap-3 rounded-xl px-3 py-2 text-[13px] font-semibold transition-colors ${findEntry(loc.pathname)?.label === label ? 'bg-brand-soft text-brand' : 'text-[#475467] hover:bg-bg'}`}>
                 <Icon size={16} strokeWidth={2.1} />{label}
@@ -108,7 +115,7 @@ function Shell() {
   )
   return (
     <div className="min-h-screen bg-white">
-      <aside className="fixed inset-y-0 left-0 hidden w-[248px] overflow-y-auto border-r border-line bg-white px-4 py-6 lg:block">
+      <aside className={`fixed inset-y-0 left-0 hidden w-[248px] overflow-y-auto border-r border-line bg-white px-4 py-6 ${fold ? '' : 'lg:block'}`}>
         <NavLink to="/" className="mb-9 block px-3"><Logo /></NavLink>
         {nav}
       </aside>
@@ -118,11 +125,13 @@ function Shell() {
             <div className="mb-8 px-3"><Logo /></div>{nav}
           </aside>
         </div>)}
-      <div className="lg:pl-[248px]">
+      <div className={fold ? '' : 'lg:pl-[248px]'}>
         <header className="sticky top-0 z-30 border-b border-line bg-white/95 backdrop-blur">
           <div className="mx-auto flex h-16 max-w-[1120px] items-center gap-3 px-5 md:px-8">
             <button className="cursor-pointer lg:hidden" aria-label="메뉴" onClick={() => setOpen(true)}><Menu size={22} /></button>
-            <div className="lg:hidden"><Logo /></div>
+            <button className="hidden cursor-pointer text-sub hover:text-ink lg:block" aria-label={fold ? '목차 펼치기' : '목차 접기'} title={fold ? '목차 펼치기' : '목차 접기'} onClick={toggleFold}>
+              {fold ? <PanelLeftOpen size={20} /> : <PanelLeftClose size={20} />}</button>
+            <div className={fold ? '' : 'lg:hidden'}><Logo /></div>
             <div className="ml-auto w-full max-w-[360px]"><Search_ /></div>
           </div>
         </header>
