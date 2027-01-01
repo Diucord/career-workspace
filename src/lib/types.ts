@@ -66,3 +66,13 @@ export interface JdRow extends Id {
 export interface JdAnalysis extends Id {
   jobId: string; rows: JdRow[]; firstLine: string; updatedAt: string
 }
+
+export interface Assignment extends Id {
+  company: string; title: string; dueAt: string; status: '진행 중' | '제출 완료'; brief: string
+  rewrites: { id: string; phrase: string; myQ: string; todo: string }[]
+  problem: string; cause: string; solution: string; effect: string; risk: string; why: string
+  facts: { id: string; fact: string; interp: string }[]
+  checks: Record<string, boolean>
+  qa: { id: string; q: string; ack: string; reason: string; alt: string }[]
+  ptMinutes: number; notes: string; updatedAt: string
+}

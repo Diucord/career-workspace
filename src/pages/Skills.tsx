@@ -4,6 +4,7 @@ import { StructureReport } from '../components/StructureReport'
 import { fillPrompt } from '../lib/skills/prompts'
 import type { Company, Job, Project } from '../lib/types'
 import { checkOneLine } from '../lib/skills/oneLine'
+import { FirstSentenceReport } from '../components/FirstSentenceReport'
 import { AiTellReport } from '../components/AiTellReport'
 import { AskLLM } from '../components/AskLLM'
 import { useCollection } from '../lib/store'
@@ -83,6 +84,13 @@ export default function Skills() {
                 </div>)
             })()}
             {cur.key === 'resume_structure_checker' && <StructureReport />}
+            {cur.key === 'first_sentence_checker' && (
+              <div>
+                <div className="mb-1 text-sm font-medium text-sub">테스트 실행</div>
+                <textarea className={inputCls} rows={4} placeholder="자소서 답변을 붙여 넣으세요. 소제목은 맨 앞에 [소제목]" value={sample} onChange={(e) => setSample(e.target.value)} />
+                <div className="mt-3"><FirstSentenceReport answer={sample} /></div>
+              </div>)}
+            {cur.key === 'assignment_coach' && <p className="rounded-lg bg-bg p-3 text-sm text-sub">준비 &gt; <a className="font-semibold text-brand" href="#/assignment">과제·PT 준비</a> 화면에서 사용합니다.</p>}
             {cur.key === 'one_line_checker' && (
               <div>
                 <div className="mb-1 text-sm font-medium text-sub">테스트 실행</div>

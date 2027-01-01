@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { HashRouter, NavLink, Route, Routes, useNavigate } from 'react-router-dom'
-import { LayoutDashboard, Sparkles, Briefcase, Building2, KanbanSquare, UserRound, FileText, ScrollText, FolderKanban,
+import { Presentation, LayoutDashboard, Sparkles, Briefcase, Building2, KanbanSquare, UserRound, FileText, ScrollText, FolderKanban,
   PenLine, ClipboardCheck, MessagesSquare, CalendarCheck, Wrench, Clock, Settings as Cog, Search, Menu, Radar, Compass, ScanSearch, Database } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { Logo } from './components/Logo'
@@ -24,6 +24,7 @@ import Collected from './pages/Collected'
 import Batch from './pages/Batch'
 import JdAnalysis from './pages/JdAnalysis'
 import DataDict from './pages/DataDict'
+import AssignmentPage from './pages/Assignment'
 import { useCollection, useDoc } from './lib/store'
 import type { Company, Job } from './lib/types'
 
@@ -33,7 +34,7 @@ const NAV_GROUPS: { label: string; items: readonly NavItem[] }[] = [
   { label: '채용', items: [['/recommend', '맞춤 추천 공고', Sparkles], ['/collected', '수집 공고', Radar], ['/jobs', '채용 공고', Briefcase], ['/jd', 'JD 분석', ScanSearch], ['/explore', '기업 탐색', Compass], ['/companies', '회사 마스터', Building2], ['/applications', '지원 현황', KanbanSquare]] },
   { label: '내 커리어', items: [['/career', '커리어 마스터', UserRound]] },
   { label: '지원 서류', items: [['/resume', '이력서', FileText], ['/career-desc', '경력기술서', ScrollText], ['/portfolio', '포트폴리오', FolderKanban], ['/cover-letters', '자기소개서', PenLine], ['/review', 'HR 서류 평가·첨삭', ClipboardCheck]] },
-  { label: '준비', items: [['/interview', '면접 준비', MessagesSquare], ['/data-dict', '데이터 사전', Database], ['/tasks', '일정 및 할 일', CalendarCheck]] },
+  { label: '준비', items: [['/interview', '면접 준비', MessagesSquare], ['/assignment', '과제·PT 준비', Presentation], ['/data-dict', '데이터 사전', Database], ['/tasks', '일정 및 할 일', CalendarCheck]] },
   { label: '시스템', items: [['/skills', '스킬 관리', Wrench], ['/batch', '배치 관리', Clock], ['/settings', '환경 설정', Cog]] },
 ]
 
@@ -119,6 +120,7 @@ function Shell() {
             <Route path="/cover-letters" element={<CoverLetters />} />
             <Route path="/review" element={<Placeholder title="HR 서류 평가·첨삭" stage="5단계" items={['채용담당자·현업 리더·기술 면접관 관점 모의 평가', '문장 Diff 편집, AI 문체 개선', '사실·수치 검증, 개인정보 노출 검사']} />} />
             <Route path="/interview" element={<Interview />} />
+            <Route path="/assignment" element={<AssignmentPage />} />
             <Route path="/tasks" element={<Tasks />} />
             <Route path="/skills" element={<Skills />} />
             <Route path="/batch" element={<Batch />} />

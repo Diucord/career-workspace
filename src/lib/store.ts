@@ -71,7 +71,7 @@ export function useDoc<T extends object>(key: string, fallback: T) {
 
 export const COLLECTION_KEYS = [
   'employments', 'projects', 'education', 'extras', 'companies', 'jobs', 'applications',
-  'documents', 'coverLetters', 'interviewQs', 'tasks', 'profile', 'selfQA', 'skills', 'resumes', 'ui', 'jdAnalyses', 'dataWorksheet',
+  'documents', 'coverLetters', 'interviewQs', 'tasks', 'profile', 'selfQA', 'skills', 'resumes', 'ui', 'jdAnalyses', 'dataWorksheet', 'assignments',
 ]
 
 export function exportAll() {
