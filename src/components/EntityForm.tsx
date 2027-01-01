@@ -1,6 +1,18 @@
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { Btn, inputCls } from './ui'
 import { DateInput } from './DateInput'
+
+// 내용 길이에 맞춰 높이가 늘어나는 입력칸. 안쪽 스크롤이 생기지 않는다.
+function AutoTextarea({ value, rows, ...rest }: { value: string; rows: number } & Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, 'value' | 'rows'>) {
+  const ref = useRef<HTMLTextAreaElement>(null)
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    el.style.height = 'auto'
+    el.style.height = `${el.scrollHeight + 2}px`
+  }, [value])
+  return <textarea ref={ref} rows={rows} value={value} style={{ overflow: 'hidden', resize: 'none' }} {...rest} />
+}
 
 export type FieldSpec = {
   key: string; label: string; required?: boolean; placeholder?: string; wide?: boolean
@@ -39,7 +51,7 @@ export function EntityForm({ fields, initial, onSubmit, onCancel, submitLabel = 
             {t !== 'checkbox' && <span className="mb-1.5 block text-[13px] font-semibold text-sub">{f.label}{f.required && <b className="text-brand"> *</b>}</span>}
             {f.hint && t !== 'checkbox' && <span className="-mt-0.5 mb-1.5 block text-xs leading-relaxed text-[#98a2b3]">{f.hint}</span>}
             {t === 'textarea' ? (
-              <textarea className={inputCls} rows={f.rows ?? 3} required={f.required} placeholder={f.placeholder}
+              <AutoTextarea className={inputCls} rows={f.rows ?? 3} required={f.required} placeholder={f.placeholder}
                 value={(v[f.key] as string) ?? ''} onChange={(e) => set(f.key, e.target.value)} />
             ) : t === 'tags' ? (
               <input className={inputCls} placeholder={f.placeholder ?? '쉼표로 구분 (예: Python, FastAPI)'}
