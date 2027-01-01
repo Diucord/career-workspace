@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { DateInput } from '../components/DateInput'
 import { Trash2 } from 'lucide-react'
 import { SectionTitle } from '../components/SectionTitle'
 import { PageHeader, Card, Badge, Btn, Empty, inputCls, today, dday } from '../components/ui'
@@ -22,7 +23,7 @@ export default function Tasks() {
       <Card className="mb-10">
         <form className="flex flex-wrap gap-2" onSubmit={(e) => { e.preventDefault(); if (title.trim()) { add({ title: title.trim(), due, done: false }); setTitle(''); setDue('') } }}>
           <input className={inputCls + ' !w-auto flex-1'} placeholder="할 일" value={title} onChange={(e) => setTitle(e.target.value)} />
-          <input type="date" className={inputCls + ' !w-40'} value={due} onChange={(e) => setDue(e.target.value)} />
+          <DateInput className="w-48" value={due} onChange={setDue} />
           <Btn kind="primary" type="submit">추가</Btn>
         </form>
       </Card>

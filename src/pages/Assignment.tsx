@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { DateInput } from '../components/DateInput'
 import { Plus, Trash2, Check, AlertTriangle, Copy } from 'lucide-react'
 import { PageHeader, Card, Btn, Badge, Empty, Tabs, inputCls, today, dday } from '../components/ui'
 import { AskLLM } from '../components/AskLLM'
@@ -116,7 +117,7 @@ ${a.brief || '(미입력)'}
                   <div><Lab>회사</Lab><input className={inputCls} list="asg-co" value={a.company} onChange={(e) => set({ company: e.target.value })} />
                     <datalist id="asg-co">{companies.map((c) => <option key={c.id} value={c.name} />)}</datalist></div>
                   <div><Lab>과제명</Lab><input className={inputCls} value={a.title} onChange={(e) => set({ title: e.target.value })} /></div>
-                  <div><Lab>제출 마감</Lab><input type="date" className={inputCls} value={a.dueAt} onChange={(e) => set({ dueAt: e.target.value })} /></div>
+                  <div><Lab>제출 마감</Lab><DateInput value={a.dueAt} onChange={(x) => set({ dueAt: x })} /></div>
                   <div><Lab>상태</Lab><select className={inputCls} value={a.status} onChange={(e) => set({ status: e.target.value as Assignment['status'] })}><option>진행 중</option><option>제출 완료</option></select></div>
                 </div>
                 <div className="flex justify-end"><Btn kind="danger" onClick={() => { if (confirm('이 과제를 삭제할까요?')) { col.remove(a.id); setSel(null) } }}><Trash2 size={15} />삭제</Btn></div>

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Btn, inputCls } from './ui'
+import { DateInput } from './DateInput'
 
 export type FieldSpec = {
   key: string; label: string; required?: boolean; placeholder?: string; wide?: boolean
@@ -53,6 +54,8 @@ export function EntityForm({ fields, initial, onSubmit, onCancel, submitLabel = 
                 <input type="checkbox" checked={!!v[f.key]} onChange={(e) => set(f.key, e.target.checked)} />
                 <span className="font-medium text-sub">{f.label}</span>
               </span>
+            ) : t === 'date' || t === 'month' ? (
+              <DateInput value={(v[f.key] as string) ?? ''} required={f.required} onChange={(x) => set(f.key, x)} />
             ) : (
               <input className={inputCls} type={t === 'url' ? 'url' : t} required={f.required} placeholder={f.placeholder}
                 value={(v[f.key] as string | number) ?? ''}
