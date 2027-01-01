@@ -2,9 +2,11 @@ export type Id = { id: string }
 
 export interface Profile {
   name: string; email: string; phone: string; links: string; summary: string
+  totalCareer?: string // 이력서 '총 경력' 표기 (예: 3년 1개월)
 }
 export interface Employment extends Id {
   company: string; title: string; start: string; end: string; current: boolean; summary: string
+  corp?: string; dept?: string; salary?: string; leaveReason?: string; kind?: '경력' | '사외 경력'
 }
 export interface Project extends Id {
   name: string; company: string; start: string; end: string; role: string
@@ -17,6 +19,7 @@ export interface Education extends Id {
 }
 export interface Extra extends Id {
   kind: string; title: string; org: string; date: string; description: string
+  award?: string; affiliation?: string; host?: string; period?: string
 }
 export interface Language extends Id {
   lang: string; exam: string; score: string; date: string; expires: string; note?: string

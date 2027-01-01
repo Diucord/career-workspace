@@ -11,13 +11,19 @@ const TABS = ['기본정보', '재직', '프로젝트', '학력', '어학', '수
 const profileFields: FieldSpec[] = [
   { key: 'name', label: '이름' }, { key: 'email', label: '이메일' }, { key: 'phone', label: '연락처' },
   { key: 'links', label: '링크 (GitHub, 블로그 등)', wide: true },
+  { key: 'totalCareer', label: '총 경력 (이력서 표기)', placeholder: '예: 3년 1개월 (37개월)' },
   { key: 'summary', label: '한 줄 소개 / 요약', type: 'textarea', rows: 4 },
 ]
 const empFields: FieldSpec[] = [
   { key: 'company', label: '회사', required: true }, { key: 'title', label: '직책·직급' },
   { key: 'start', label: '입사', type: 'month' }, { key: 'end', label: '퇴사', type: 'month' },
   { key: 'current', label: '재직 중', type: 'checkbox' },
-  { key: 'summary', label: '담당 업무 요약', type: 'textarea' },
+  { key: 'corp', label: '법인명 (이력서 표기)', placeholder: '예: ㈜휴트리온' }, { key: 'dept', label: '부서명' },
+  { key: 'kind', label: '구분', type: 'select', options: ['경력', '사외 경력'], hint: '학습조교·연구실 등은 "사외 경력"으로 두면 이력서에 따로 표시됩니다.' },
+  { key: 'salary', label: '연봉', placeholder: '예: 4,300만 (상여금 포함)' },
+  { key: 'summary', label: '주요 업무', type: 'textarea', rows: 12, wide: true,
+    hint: '이력서에 그대로 표시됩니다. 줄 머리 기호: "# " 큰 제목, "## " 프로젝트, "### " 소제목, "- " 항목, "  - " 하위 항목. 기호 없는 줄은 일반 문장.' },
+  { key: 'leaveReason', label: '퇴사 사유', type: 'textarea', rows: 2, wide: true },
 ]
 const eduFields: FieldSpec[] = [
   { key: 'school', label: '학교', required: true }, { key: 'major', label: '전공' },
@@ -35,7 +41,10 @@ const langFields: FieldSpec[] = [
 const extraFields: FieldSpec[] = [
   { key: 'kind', label: '구분', type: 'select', options: ['수상', '자격증', '교육', '연구·논문', '기타'] },
   { key: 'title', label: '제목', required: true }, { key: 'org', label: '기관' },
-  { key: 'date', label: '일자', type: 'month' }, { key: 'description', label: '설명', type: 'textarea' },
+  { key: 'date', label: '일자', type: 'month' },
+  { key: 'award', label: '수상명 (수상일 때)' }, { key: 'affiliation', label: '소속 (수상 당시)' },
+  { key: 'host', label: '주최·주관' }, { key: 'period', label: '교육 기간 (교육일 때)', placeholder: '예: 2025.01 - 2025.03' },
+  { key: 'description', label: '설명 / 주요 수행 내용', type: 'textarea', rows: 10, wide: true, hint: '줄 머리 기호: "# " 큰 제목, "## " 프로젝트, "### " 소제목, "- " 항목.' },
 ]
 
 const period = (s: string, e: string, cur?: boolean) => (!s && !e && !cur) ? '기간은 개요 참고' : `${s || '?'} ~ ${cur ? '현재' : e || '?'}`
@@ -71,10 +80,10 @@ export default function Career() {
       {tab === '기본정보' && <ProfileForm />}
       {tab === '재직' && (
         <CollectionManager<Employment> storeKey="employments" label="재직 정보" fields={empFields}
-          blank={{ company: '', title: '', start: '', end: '', current: false, summary: '' }}
+          blank={{ company: '', title: '', start: '', end: '', current: false, summary: '', kind: '경력' }}
           sort={(a, b) => (b.start || '').localeCompare(a.start || '')}
           render={(e) => (<>
-            <div className="flex items-center gap-2"><b>{e.company}</b>{e.title && <span className="text-sub">{e.title}</span>}{e.current && <Badge tone="blue">재직 중</Badge>}</div>
+            <div className="flex items-center gap-2"><b>{e.corp || e.company}</b>{(e.dept || e.title) && <span className="text-sub">{[e.dept, e.title].filter(Boolean).join(' / ')}</span>}{e.kind === '사외 경력' && <Badge>사외 경력</Badge>}{e.current && <Badge tone="blue">재직 중</Badge>}</div>
             <div className="text-xs text-sub">{period(e.start, e.end, e.current)}</div>
             {e.summary && <p className="mt-2 whitespace-pre-wrap text-sm">{e.summary}</p>}
           </>)} />

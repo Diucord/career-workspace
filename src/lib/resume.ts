@@ -4,6 +4,7 @@ export interface ResumeView {
   name: string; contact: string[]; summary: string
   careers: { emp: Employment; projects: Project[] }[]; others: Project[]
   edu: Education[]; extras: Extra[]; langs: Language[]; skills: string[]
+  company: string; position: string; phone: string; links: string; totalCareer: string
 }
 const desc = (a: { start: string }, b: { start: string }) => (b.start || '').localeCompare(a.start || '')
 
@@ -15,6 +16,7 @@ export function buildView(r: Resume, profile: Profile, emps: Employment[], proje
   return {
     name: profile.name, contact: [profile.email, profile.phone, profile.links].filter(Boolean), summary: r.summary,
     careers, others, edu: r.includeEdu ? edu : [], extras: r.includeExtras ? extras : [], langs: r.includeExtras ? langs : [], skills,
+    company: r.company, position: r.jobTitle, phone: profile.phone, links: profile.links, totalCareer: profile.totalCareer ?? '',
   }
 }
 
