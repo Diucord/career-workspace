@@ -37,7 +37,8 @@ function load<T>(key: string, fallback: T): T {
 }
 function save(key: string, v: unknown) {
   cache.set(key, v)
-  localStorage.setItem(PREFIX + key, JSON.stringify(v))
+  try { localStorage.setItem(PREFIX + key, JSON.stringify(v)) }
+  catch { window.alert('브라우저 저장소에 쓰지 못했습니다(시크릿 모드이거나 용량 초과). 설정 > 백업·복원에서 내보내기로 보관하세요.') }
   listeners.get(key)?.forEach((f) => f())
 }
 function subscribe(key: string) {
@@ -90,3 +91,10 @@ export function importAll(text: string) {
 export function clearAll() {
   for (const k of COLLECTION_KEYS) { localStorage.removeItem(PREFIX + k); cache.delete(k); listeners.get(k)?.forEach((f) => f()) }
 }
+
+// 브라우저가 저장소를 임의로 정리하지 않도록 영구 저장 요청
+if (typeof navigator !== 'undefined' && navigator.storage?.persist) navigator.storage.persist().catch(() => {})
+// 다른 탭에서 바뀐 값 반영
+if (typeof window !== 'undefined') window.addEventListener('storage', (e) => {
+  if (e.key?.startsWith(PREFIX)) { const k = e.key.slice(PREFIX.length); cache.delete(k); listeners.get(k)?.forEach((f) => f()) }
+})
