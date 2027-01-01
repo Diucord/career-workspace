@@ -147,6 +147,8 @@ function ProjectDetail({ p, n }: { p: import('../lib/types').Project; n: number 
         {(p.contribution.trim() || p.coreSkills?.trim()) && <tr><th className={SIDE}>담당 범위</th><td className={CELL} colSpan={3}>
           {paras(p.contribution).map((x, i) => <p key={i} className={i ? 'mt-2' : ''}>{x}</p>)}
           {p.coreSkills?.trim() && <p className="mt-3"><b>핵심 기술 역량</b>: {p.coreSkills}</p>}</td></tr>}
+        {(p.artifacts?.length ?? 0) > 0 && <tr><th className={SIDE}>산출물</th><td className={CELL} colSpan={3}>
+          {p.artifacts!.map((a) => <div key={a.id}>• {a.kind === 'link' ? <a className="text-brand underline" href={a.url} target="_blank" rel="noreferrer">{a.name}</a> : a.name}</div>)}</td></tr>}
         {p.achievements.trim() && <><tr><td className={BAR} colSpan={4}>핵심 성과 (Key Results)</td></tr>
           <tr><td className={CELL} colSpan={4}><Rich text={p.achievements} /></td></tr></>}
         {p.contributions?.trim() && <><tr><td className={BAR} colSpan={4}>주요 업무 및 기술적 기여 (Core Contributions)</td></tr>

@@ -1,4 +1,5 @@
 import { Rich } from '../components/Rich'
+import { Artifacts } from '../components/Artifacts'
 import { useState } from 'react'
 import { PageHeader, Tabs, Badge, Card, Btn } from '../components/ui'
 import { ProjectPolish } from '../components/ProjectPolish'
@@ -119,6 +120,7 @@ export default function Career() {
             })()}
             {p.techStack.length > 0 && <div className="mt-2 flex flex-wrap gap-1">{p.techStack.map((t) => <Badge key={t} tone="blue">{t}</Badge>)}</div>}
             {p.summary && <div className="mt-2 text-sm leading-relaxed text-sub"><Rich text={p.summary} /></div>}
+            <Artifacts project={p} />
           </>)} />
       )}
       {tab === '학력' && (

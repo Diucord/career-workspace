@@ -14,7 +14,9 @@ export interface Project extends Id {
   problem: string; solution: string; achievements: string; lesson?: string; evidence: string; isPublic: boolean
   oneDomain?: string; oneWhat?: string; oneResult?: string; oneLine?: string // 프로젝트 한 줄
   subtitle?: string; client?: string; stackDetail?: string; coreSkills?: string; contributions?: string // 경력기술서 양식
+  artifacts?: Artifact[]
 }
+export interface Artifact { id: string; kind: 'file' | 'link'; name: string; url?: string; size?: number; mime?: string }
 export interface Education extends Id {
   school: string; major: string; degree: string; start: string; end: string; note?: string
 }
