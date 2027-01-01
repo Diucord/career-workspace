@@ -88,7 +88,19 @@ export function exportAll() {
 export function importAll(text: string) {
   const parsed = JSON.parse(text)
   if (!parsed?.data || typeof parsed.data !== 'object') throw new Error('형식이 올바르지 않습니다')
-  for (const k of COLLECTION_KEYS) if (k in parsed.data) save(k, parsed.data[k])
+  for (const k of COLLECTION_KEYS) {
+    if (!(k in parsed.data)) continue
+    const inc = parsed.data[k]
+    // merge: true 이면 같은 id의 항목에 들어온 칸만 덮어쓰고, 나머지 칸·항목은 그대로 둔다
+    if (parsed.merge && Array.isArray(inc)) {
+      const cur = load<{ id: string }[]>(k, []).slice()
+      for (const it of inc as { id: string }[]) {
+        const i = cur.findIndex((x) => x.id === it.id)
+        if (i >= 0) cur[i] = { ...cur[i], ...it }; else cur.push(it)
+      }
+      save(k, cur)
+    } else save(k, inc)
+  }
 }
 export function clearAll() {
   for (const k of COLLECTION_KEYS) { localStorage.removeItem(PREFIX + k); cache.delete(k); listeners.get(k)?.forEach((f) => f()) }
