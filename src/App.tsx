@@ -16,6 +16,7 @@ import Interview from './pages/Interview'
 import Tasks from './pages/Tasks'
 import Settings from './pages/Settings'
 import Placeholder from './pages/Placeholder'
+import Review from './pages/Review'
 import Skills from './pages/Skills'
 import Explore from './pages/Explore'
 import Collected from './pages/Collected'
@@ -152,7 +153,7 @@ function Shell() {
             <Route path="/career-desc" element={<Navigate to="/resume" replace />} />
             <Route path="/portfolio" element={<Placeholder title="포트폴리오" stage="4단계" items={['프로젝트별 슬라이드 구성 (16:9)', '기업별 프로젝트 선정·순서 변경', 'HTML/PDF/PPTX 내보내기']} />} />
             <Route path="/cover-letters" element={<CoverLetters />} />
-            <Route path="/review" element={<Placeholder title="HR 서류 평가·첨삭" stage="5단계" items={['채용담당자·현업 리더·기술 면접관 관점 모의 평가', '문장 Diff 편집, AI 문체 개선', '사실·수치 검증, 개인정보 노출 검사']} />} />
+            <Route path="/review" element={<Review />} />
             <Route path="/interview" element={<Interview />} />
             <Route path="/assignment" element={<AssignmentPage />} />
             <Route path="/tasks" element={<Tasks />} />
