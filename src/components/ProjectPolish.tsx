@@ -28,10 +28,10 @@ export function ProjectPolish({ project, onClose }: { project: Project; onClose:
   const [verified, setVerified] = useState<Record<string, boolean>>({})
   const p = project
 
-  // 기술 글에서는 줄머리 불릿(·)과 괄호 영어 병기(기술 용어)가 정상이라 검사에서 뺀다
+  // 기술 글에서는 중간점(수집·정규화)과 괄호 영어 병기(기술 용어)가 정상이라 검사에서 뺀다
   const tell = useMemo(() => FIELDS.map(([k, label]) => {
     const text = val(p, k); const r = checkAiTell(text)
-    const findings = r.findings.filter((f) => f.rule !== '괄호 영어 병기' && !(f.rule === '중간점(·)' && /(^|\n)\s*$/.test(text.slice(0, f.start))))
+    const findings = r.findings.filter((f) => f.rule !== '괄호 영어 병기' && f.rule !== '중간점(·)')
     return { k, label, r: { ...r, findings } }
   }).filter((x) => val(p, x.k).trim()), [p])
   const tellCount = tell.reduce((n, x) => n + x.r.findings.length, 0)
