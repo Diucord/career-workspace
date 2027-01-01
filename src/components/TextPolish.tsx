@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react'
 import { Badge, Btn, Modal, inputCls } from './ui'
+import { AutoTextarea } from './AutoTextarea'
 import { AskLLM } from './AskLLM'
 import { checkAiTell } from '../lib/skills/aiTell'
 
 // 글 한 칸을 다듬는 도구. 검사(AI 티·모호어·수치) → 재작성(LLM 또는 직접 붙여넣기) → 이전/이후 비교 → 적용.
-const NUM = /\d[\d,.]*\s*(%|배|건|개|명|원|만|억|초|ms|분|시간|일|개월|회|곳|종|MB|GB|토큰|장|점)?/g
+const NUM = /(?<![A-Za-z0-9-])\d[\d,.]*\s*(%|배|건|개|명|원|만|억|초|ms|분|시간|일|개월|회|곳|종|MB|GB|토큰|장|점)?/g
 const VAGUE = /(다양한|여러|많은|상당한|크게|대폭|원활|효과적|효율적|최적화|고도화|적극|성공적)/g
 
 const nums = (t: string) => [...new Set([...t.matchAll(NUM)].map((m) => m[0].trim()).filter((s) => /\d/.test(s) && s.length > 1))]
@@ -76,7 +77,7 @@ ${value}`
       <div className="mt-0.5 font-bold">{a}{b !== undefined && <> <span className="text-sub">→</span> <span className={good ? 'text-emerald-700' : 'text-amber-700'}>{b}</span></>}</div></div>)
 
   return (
-    <Modal title={`다듬기 · ${label}`} onClose={onClose}>
+    <Modal title={`다듬기 · ${label}`} onClose={onClose} wide>
       <div className="space-y-6">
         <section>
           <h3 className="mb-2 font-bold">1. 검사</h3>
@@ -109,7 +110,7 @@ ${value}`
 
         <section>
           <h3 className="mb-2 font-bold">3. 최종 제안 <span className="text-xs font-normal text-sub">이전과 이후 비교</span></h3>
-          <textarea className={inputCls} rows={6} value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="재작성 결과가 여기에 들어옵니다. 직접 고쳐도 됩니다." />
+          <AutoTextarea className={inputCls} rows={6} value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="재작성 결과가 여기에 들어옵니다. 직접 고쳐도 됩니다." />
           {d && after && (<>
             <div className="mt-3 grid gap-3 md:grid-cols-2">
               <div className="rounded-2xl border border-line p-4"><div className="mb-2 flex items-center gap-2 text-xs font-bold text-sub">이전 <Badge>{sentences(value).length}문장</Badge></div>

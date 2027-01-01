@@ -38,10 +38,10 @@ export function Empty({ children }: { children: ReactNode }) {
   return <div className="rounded-2xl bg-bg p-14 leading-relaxed text-center text-sm text-sub">{children}</div>
 }
 
-export function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+export function Modal({ title, onClose, children, wide }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean }) {
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/40 p-4" onMouseDown={onClose}>
-      <div className="my-8 w-full max-w-2xl rounded-3xl bg-white p-8 shadow-xl" onMouseDown={(e) => e.stopPropagation()}>
+      <div className={`my-8 w-full ${wide ? 'max-w-4xl' : 'max-w-2xl'} rounded-3xl bg-white p-8 shadow-xl`} onMouseDown={(e) => e.stopPropagation()}>
         <div className="mb-6 flex items-center justify-between">
           <h2 className="text-lg font-bold">{title}</h2>
           <button className="cursor-pointer text-sub hover:text-ink" onClick={onClose} aria-label="닫기"><X size={20} /></button>
