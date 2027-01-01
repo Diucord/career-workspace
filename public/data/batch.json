@@ -1,6 +1,6 @@
 {
  "last": {
-  "at": "2026-12-31T13:35:22+09:00",
+  "at": "2027-01-01T11:29:57+09:00",
   "jobs": {
    "airbnb": {
     "count": 16,
@@ -63,7 +63,7 @@
     "ok": true
    },
    "hanwha-systems": {
-    "count": 2,
+    "count": 0,
     "ok": true
    },
    "harvey": {
@@ -71,7 +71,7 @@
     "ok": true
    },
    "hyundai-motor": {
-    "count": 28,
+    "count": 26,
     "ok": true
    },
    "hyundai-rotem": {
@@ -95,11 +95,11 @@
     "ok": true
    },
    "lg": {
-    "count": 41,
+    "count": 36,
     "ok": true
    },
    "lig-da": {
-    "count": 2,
+    "count": 1,
     "ok": true
    },
    "moloco": {
@@ -107,7 +107,7 @@
     "ok": true
    },
    "mongodb": {
-    "count": 19,
+    "count": 16,
     "ok": true
    },
    "naver": {
@@ -135,7 +135,7 @@
     "ok": true
    },
    "sk": {
-    "count": 51,
+    "count": 42,
     "ok": true
    },
    "snowflake": {
@@ -143,20 +143,251 @@
     "ok": true
    }
   },
-  "mode": "jobs",
-  "reviews": {},
-  "seconds": 121.4,
-  "talent": {},
-  "totals": {
-   "changed": 0,
-   "closed": 2,
-   "kr": 212,
-   "new": 0,
-   "open": 1081
+  "mode": "all",
+  "reviews": {
+   "_": {
+    "error": "API 키 없음(NAVER_CLIENT_ID/SECRET, KAKAO_REST_API_KEY) - 건너뜀",
+    "ok": false
+   }
   },
-  "watch": {}
+  "seconds": 128.8,
+  "talent": {
+   "hanwha-aerospace": {
+    "ok": true
+   },
+   "hanwha-ocean": {
+    "ok": true
+   },
+   "hanwha-systems": {
+    "ok": true
+   },
+   "kai": {
+    "ok": true
+   },
+   "lig-da": {
+    "ok": true
+   },
+   "sk": {
+    "ok": true
+   }
+  },
+  "totals": {
+   "changed": 2,
+   "closed": 22,
+   "kr": 193,
+   "new": 0,
+   "open": 1059
+  },
+  "watch": {
+   "hanwha-aerospace": {
+    "ok": true
+   },
+   "hanwha-ocean": {
+    "ok": true
+   },
+   "hanwha-systems": {
+    "ok": true
+   },
+   "lig-da": {
+    "ok": true
+   }
+  }
  },
  "runs": [
+  {
+   "at": "2027-01-01T11:29:57+09:00",
+   "jobs": {
+    "airbnb": {
+     "count": 16,
+     "ok": true
+    },
+    "amazon": {
+     "count": 5,
+     "ok": true
+    },
+    "anduril": {
+     "count": 134,
+     "ok": true
+    },
+    "anthropic": {
+     "count": 109,
+     "ok": true
+    },
+    "cohere": {
+     "count": 25,
+     "ok": true
+    },
+    "daangn": {
+     "count": 19,
+     "ok": true
+    },
+    "databricks": {
+     "count": 102,
+     "ok": true
+    },
+    "datadog": {
+     "count": 16,
+     "ok": true
+    },
+    "elastic": {
+     "count": 14,
+     "ok": true
+    },
+    "elevenlabs": {
+     "count": 6,
+     "ok": true
+    },
+    "figma": {
+     "count": 17,
+     "ok": true
+    },
+    "furiosaai": {
+     "count": 17,
+     "ok": true
+    },
+    "gitlab": {
+     "count": 17,
+     "ok": true
+    },
+    "hanwha-aerospace": {
+     "count": 0,
+     "ok": true
+    },
+    "hanwha-ocean": {
+     "count": 0,
+     "ok": true
+    },
+    "hanwha-systems": {
+     "count": 0,
+     "ok": true
+    },
+    "harvey": {
+     "count": 14,
+     "ok": true
+    },
+    "hyundai-motor": {
+     "count": 26,
+     "ok": true
+    },
+    "hyundai-rotem": {
+     "count": 0,
+     "ok": true
+    },
+    "kai": {
+     "count": 1,
+     "ok": true
+    },
+    "kakao": {
+     "count": 7,
+     "ok": true
+    },
+    "krafton": {
+     "count": 0,
+     "ok": true
+    },
+    "kt": {
+     "count": 4,
+     "ok": true
+    },
+    "lg": {
+     "count": 36,
+     "ok": true
+    },
+    "lig-da": {
+     "count": 1,
+     "ok": true
+    },
+    "moloco": {
+     "count": 9,
+     "ok": true
+    },
+    "mongodb": {
+     "count": 16,
+     "ok": true
+    },
+    "naver": {
+     "count": 2,
+     "ok": true
+    },
+    "notion": {
+     "count": 14,
+     "ok": true
+    },
+    "openai": {
+     "count": 191,
+     "ok": true
+    },
+    "palantir": {
+     "count": 76,
+     "ok": true
+    },
+    "sendbird": {
+     "count": 2,
+     "ok": true
+    },
+    "sierra": {
+     "count": 74,
+     "ok": true
+    },
+    "sk": {
+     "count": 42,
+     "ok": true
+    },
+    "snowflake": {
+     "count": 47,
+     "ok": true
+    }
+   },
+   "mode": "all",
+   "reviews": {
+    "_": {
+     "error": "API 키 없음(NAVER_CLIENT_ID/SECRET, KAKAO_REST_API_KEY) - 건너뜀",
+     "ok": false
+    }
+   },
+   "seconds": 128.8,
+   "talent": {
+    "hanwha-aerospace": {
+     "ok": true
+    },
+    "hanwha-ocean": {
+     "ok": true
+    },
+    "hanwha-systems": {
+     "ok": true
+    },
+    "kai": {
+     "ok": true
+    },
+    "lig-da": {
+     "ok": true
+    },
+    "sk": {
+     "ok": true
+    }
+   },
+   "totals": {
+    "changed": 2,
+    "closed": 22,
+    "kr": 193,
+    "new": 0,
+    "open": 1059
+   },
+   "watch": {
+    "hanwha-aerospace": {
+     "ok": true
+    },
+    "hanwha-ocean": {
+     "ok": true
+    },
+    "hanwha-systems": {
+     "ok": true
+    },
+    "lig-da": {
+     "ok": true
+    }
+   }
+  },
   {
    "at": "2026-12-31T13:35:22+09:00",
    "jobs": {
@@ -1706,42 +1937,6 @@
     "kr": 20,
     "new": 516,
     "open": 516
-   },
-   "watch": {}
-  },
-  {
-   "at": "2026-12-30T00:59:37+09:00",
-   "jobs": {
-    "amazon": {
-     "count": 35,
-     "ok": true
-    },
-    "anduril": {
-     "count": 148,
-     "ok": true
-    },
-    "anthropic": {
-     "count": 110,
-     "ok": true
-    },
-    "openai": {
-     "count": 220,
-     "ok": true
-    },
-    "palantir": {
-     "count": 79,
-     "ok": true
-    }
-   },
-   "mode": "jobs",
-   "seconds": 37.6,
-   "talent": {},
-   "totals": {
-    "changed": 0,
-    "closed": 0,
-    "kr": 50,
-    "new": 592,
-    "open": 592
    },
    "watch": {}
   }

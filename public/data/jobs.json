@@ -2903,9 +2903,9 @@
   "closedAt": "",
   "company": "Anthropic",
   "companyId": "anthropic",
-  "description": "About Anthropic Anthropic’s mission is to create reliable, interpretable, and steerable AI systems. We want AI to be safe and beneficial for our users and for society as a whole. Our team is a quickly growing group of committed researchers, engineers, policy experts, and business leaders working together to build beneficial AI systems. Applications are now open for our January cohort - apply here by October 30. Anthropic Fellows Program overview The Anthropic Fellows Program is designed to foster AI research and engineering talent. We provide funding and mentorship to promising technical talent - regardless of previous experience. Fellows will primarily use external infrastructure (e.g. open-source models, public APIs) to work on an empirical project aligned with our research priorities, with the goal of producing a public output (e.g. a paper submission). In one of our earlier cohorts, over 80% of fellows produced papers. We run multiple cohorts of Fellows each year and review applications on a rolling basis. What to expect 4 months of full-time research Direct mentorship from Anthropic researchers Access to a shared workspace (in either Bay Area, California, Toronto, Canada, or L",
+  "description": "About Anthropic Anthropic’s mission is to create reliable, interpretable, and steerable AI systems. We want AI to be safe and beneficial for our users and for society as a whole. Our team is a quickly growing group of committed researchers, engineers, policy experts, and business leaders working together to build beneficial AI systems. Anthropic Fellows Program overview The Anthropic Fellows Program is designed to foster AI research and engineering talent. We provide funding and mentorship to promising technical talent - regardless of previous experience. Fellows will primarily use external infrastructure (e.g. open-source models, public APIs) to work on an empirical project aligned with our research priorities, with the goal of producing a public output (e.g. a paper submission). In one of our earlier cohorts, over 80% of fellows produced papers. We run multiple cohorts of Fellows each year and review applications on a rolling basis. Apply at the bottom of this page. We are accepting applications on a rolling basis for upcoming cohorts. What to expect 4 months of full-time research Direct mentorship from Anthropic researchers Access to a shared workspace Connection to the broader ",
   "firstSeen": "2026-12-30",
-  "hash": "005a0088e429",
+  "hash": "5a7dec0a8989",
   "id": "anthropic:5183044008",
   "kr": false,
   "location": "London, UK; Ontario, CAN; Remote-Friendly, United States; San Francisco, CA",
@@ -2913,7 +2913,7 @@
   "status": "open",
   "techStack": [],
   "title": "Anthropic Fellows Program, AI Safety & Security",
-  "updatedAt": "",
+  "updatedAt": "2027-01-01",
   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5183044008"
  },
  {
@@ -3306,7 +3306,7 @@
   "companyId": "anthropic",
   "description": "About Anthropic Anthropic’s mission is to create reliable, interpretable, and steerable AI systems. We want AI to be safe and beneficial for our users and for society as a whole. Our team is a quickly growing group of committed researchers, engineers, policy experts, and business leaders working together to build beneficial AI systems. About the role As a Staff Software Engineer on the GTM AI Engineering (Claudification) team, you will build the agents and AI systems that run Anthropic's own go-to-market work. Our sellers already work alongside agents every day. You will take things to the next step and build agents that run complete autonomous motions across areas like inbound, outbound, and pipeline management. In addition, you’ll build eval frameworks that prove those agents are ready for customer-facing work and are driving value. This is a senior role where you’ll drive technical direction for agents and evals across our team. Working closely with sellers, RevOps, and our platform engineering partners, you'll own projects from first prototype through production operation. You'll combine full-stack engineering (MCP servers, agentic systems, web applications, etc.) with hands-on",
   "firstSeen": "2026-12-30",
-  "hash": "432feeb332f3",
+  "hash": "1fb8199214ed",
   "id": "anthropic:5390966008",
   "kr": false,
   "location": "Remote-Friendly (Travel-Required) | San Francisco, CA | Seattle, WA",
@@ -3315,8 +3315,8 @@
   "techStack": [
    "Go"
   ],
-  "title": "Staff Software Engineer, GTM AI Engineering ",
-  "updatedAt": "",
+  "title": "Staff Software Engineer, GTM AI Engineering",
+  "updatedAt": "2027-01-01",
   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5390966008"
  },
  {
@@ -9177,7 +9177,7 @@
   "url": "https://www.hanwhain.com/portal/apply/recruit"
  },
  {
-  "closedAt": "",
+  "closedAt": "2027-01-01",
   "company": "한화시스템",
   "companyId": "hanwha-systems",
   "description": "한화시스템/ICT · 접수 2025.12.24 00:00 ~ 2026.12.31 23:59",
@@ -9187,14 +9187,14 @@
   "kr": true,
   "location": "대한민국",
   "postedAt": "2025-12-24",
-  "status": "open",
+  "status": "closed",
   "techStack": [],
   "title": "[한화시스템/ICT] AI 인재Pool 등록",
   "updatedAt": "",
   "url": "https://www.hanwhain.com/portal/apply/recruit"
  },
  {
-  "closedAt": "",
+  "closedAt": "2027-01-01",
   "company": "한화시스템",
   "companyId": "hanwha-systems",
   "description": "한화시스템/ICT · 접수 2026.03.27 00:00 ~ 2026.12.31 23:59",
@@ -9204,7 +9204,7 @@
   "kr": true,
   "location": "대한민국",
   "postedAt": "2026-03-27",
-  "status": "open",
+  "status": "closed",
   "techStack": [],
   "title": "[한화시스템/ICT] 인재 Pool 등록_경력",
   "updatedAt": "",
@@ -9466,7 +9466,7 @@
   "url": "https://talent.hyundai.com/apply/applyList.hc"
  },
  {
-  "closedAt": "",
+  "closedAt": "2027-01-01",
   "company": "현대자동차",
   "companyId": "hyundai-motor",
   "description": "현대 연구개발 차량시스템개발 경력 접수 ~20261231",
@@ -9476,7 +9476,7 @@
   "kr": true,
   "location": "대한민국 판교",
   "postedAt": "2026-06-15",
-  "status": "open",
+  "status": "closed",
   "techStack": [],
   "title": "차량 사이버보안 기술",
   "updatedAt": "",
@@ -9704,7 +9704,7 @@
   "url": "https://talent.hyundai.com/apply/applyList.hc"
  },
  {
-  "closedAt": "",
+  "closedAt": "2027-01-01",
   "company": "현대자동차",
   "companyId": "hyundai-motor",
   "description": "현대 IT SW Development 경력 접수 ~20261231",
@@ -9714,7 +9714,7 @@
   "kr": true,
   "location": "대한민국 양재본사",
   "postedAt": "2026-10-15",
-  "status": "open",
+  "status": "closed",
   "techStack": [],
   "title": "[ICT] Backend Developer",
   "updatedAt": "",
@@ -10192,7 +10192,7 @@
   "url": "https://kt.recruiter.co.kr/career/jobs/137955"
  },
  {
-  "closedAt": "",
+  "closedAt": "2027-01-01",
   "company": "LG",
   "companyId": "lg",
   "description": "신입/경력 상시 고객서비스 마감 2026.12.31 23:00 ",
@@ -10202,7 +10202,7 @@
   "kr": true,
   "location": "대한민국 전국",
   "postedAt": "",
-  "status": "open",
+  "status": "closed",
   "techStack": [],
   "title": "[하이엠솔루텍] [하이엠솔루텍] 장애인 특별 채용_시스템에어컨 서비스엔지니어 모집(2026년 상시)",
   "updatedAt": "",
@@ -10328,7 +10328,7 @@
   "url": "https://careers.lg.com/"
  },
  {
-  "closedAt": "",
+  "closedAt": "2027-01-01",
   "company": "LG",
   "companyId": "lg",
   "description": "경력 상시 고객서비스 마감 2026.12.31 23:00 ",
@@ -10338,7 +10338,7 @@
   "kr": true,
   "location": "대한민국 서울특별시",
   "postedAt": "",
-  "status": "open",
+  "status": "closed",
   "techStack": [],
   "title": "[하이엠솔루텍] [정규직] 해외 BMS(빌딩자동제어) 엔지니어 모집 _인재 Pool",
   "updatedAt": "",
@@ -10668,7 +10668,7 @@
   "url": "https://careers.lg.com/"
  },
  {
-  "closedAt": "",
+  "closedAt": "2027-01-01",
   "company": "LG",
   "companyId": "lg",
   "description": "신입/경력 수시 고객서비스 마감 2026.12.31 23:00 ",
@@ -10678,7 +10678,7 @@
   "kr": true,
   "location": "대한민국 강원도",
   "postedAt": "",
-  "status": "open",
+  "status": "closed",
   "techStack": [],
   "title": "[하이엠솔루텍] [정규직] 시스템에어컨 서비스엔지니어 채용(전국)",
   "updatedAt": "",
@@ -10804,7 +10804,7 @@
   "url": "https://careers.lg.com/"
  },
  {
-  "closedAt": "",
+  "closedAt": "2027-01-01",
   "company": "LG",
   "companyId": "lg",
   "description": "경력 수시 생산/품질 마감 2026.12.31 18:00 ",
@@ -10814,14 +10814,14 @@
   "kr": true,
   "location": "대한민국 전라남도",
   "postedAt": "",
-  "status": "open",
+  "status": "closed",
   "techStack": [],
   "title": "[TW바이오매스에너지] [티더블유바이오매스에너지] 제어부문 경력사원 모집",
   "updatedAt": "",
   "url": "https://careers.lg.com/"
  },
  {
-  "closedAt": "",
+  "closedAt": "2027-01-01",
   "company": "LG",
   "companyId": "lg",
   "description": "경력 수시 생산/품질 마감 2026.12.31 18:00 ",
@@ -10831,7 +10831,7 @@
   "kr": true,
   "location": "대한민국 전라남도",
   "postedAt": "",
-  "status": "open",
+  "status": "closed",
   "techStack": [],
   "title": "[TW바이오매스에너지] [티더블유바이오매스에너지] 제어부문 전문기술직 경력사원 모집",
   "updatedAt": "",
@@ -11008,7 +11008,7 @@
   "url": "https://ligdna.recruiter.co.kr/career/jobs/137717"
  },
  {
-  "closedAt": "",
+  "closedAt": "2027-01-01",
   "company": "LIG디펜스&에어로스페이스 (구 LIG넥스원)",
   "companyId": "lig-da",
   "description": "신입\n\n26.01.15~26.12.31 23:59 본문 바로가기 LIG Defense&Aerospace LIG D&A People Jobs SNS Apply MY 지원하기로 바로가기 2026 LIG D&A 상시채용 인재DB(R&D/사업/관리) 본 공고는 채용 소요 발생시 전형이 진행되는 인재DB 접수 공고입니다. 이에 따라 발표 기한이 정해져 있지 않으며 마감일까지 전형이 진행되지 않을 수 있는 점 참고 바랍니다. ※ 2025년 상시채용 인재DB 지원서는 추가 서류 검토 진행을 하지 않습니다. (2025년 상시채용 인재DB 지원자 中 2026년 인재DB 등록 희망자는 본 공고 재지원 필요) 지원하기 채용 구분 상시 채용 형태 상시채용 신입/경력 신입 마감일 2026.12.31 오후 11:59 지원하기 지원서 수정 마이페이지 개인정보 처리방침 이메일무단수집거부",
@@ -11018,7 +11018,7 @@
   "kr": true,
   "location": "대한민국",
   "postedAt": "",
-  "status": "open",
+  "status": "closed",
   "techStack": [],
   "title": "2026 LIG D&A 상시채용 인재DB(R&D/사업/관리)",
   "updatedAt": "2026-12-31",
@@ -11378,7 +11378,7 @@
   "url": "https://www.mongodb.com/careers/job/?gh_jid=8328176"
  },
  {
-  "closedAt": "",
+  "closedAt": "2027-01-01",
   "company": "MongoDB",
   "companyId": "mongodb",
   "description": "MongoDB’s Application Modernization Platform (AMP) helps organizations modernize legacy applications and move their workloads and associated data from relational databases to MongoDB. Our customers need a dependable way to bring analysis, transformation, testing, and migration capabilities into their modernization workflows. The Agentic Integrations team builds the interfaces that let AMP capabilities be discovered, invoked, and orchestrated from AI agents and development environments. We expose product services through consistent, well-specified tool and API surfaces, keep authentication and execution context correct across every boundary, and make each integration observable and safe to operate. Our work is what makes AMP usable from the assistants and coding agents our customers already run. We are looking for a Software Engineer 3 to build and operate these integrations. You will design tool and API surfaces for AMP services, implement them end to end, and work with product and platform engineers so that they behave predictably when a model calls them. Your impact will be measured by how reliably agents and developers can invoke AMP capabilities, and by how much integration wor",
@@ -11388,7 +11388,7 @@
   "kr": false,
   "location": "New York City",
   "postedAt": "2026-11-11",
-  "status": "open",
+  "status": "closed",
   "techStack": [
    "MongoDB"
   ],
@@ -11481,7 +11481,7 @@
   "url": "https://www.mongodb.com/careers/job/?gh_jid=8366703"
  },
  {
-  "closedAt": "",
+  "closedAt": "2027-01-01",
   "company": "MongoDB",
   "companyId": "mongodb",
   "description": "MongoDB’s Application Modernization Platform (AMP) helps organizations modernize legacy applications and move their workloads and associated data from relational databases to MongoDB. Our customers need a dependable way to bring analysis, transformation, testing, and migration capabilities into their modernization workflows. The Agentic Integrations team builds the interfaces that let AMP capabilities be discovered, invoked, and orchestrated from AI agents and development environments. We expose product services through consistent, well-specified tool and API surfaces, keep authentication and execution context correct across every boundary, and make each integration observable and safe to operate. Our work is what makes AMP usable from the assistants and coding agents our customers already run. We are looking for a Software Engineer 3 to build and operate these integrations. You will design tool and API surfaces for AMP services, implement them end to end, and work with product and platform engineers so that they behave predictably when a model calls them. Your impact will be measured by how reliably agents and developers can invoke AMP capabilities, and by how much integration wor",
@@ -11491,7 +11491,7 @@
   "kr": false,
   "location": "United States",
   "postedAt": "2026-11-20",
-  "status": "open",
+  "status": "closed",
   "techStack": [
    "MongoDB"
   ],
@@ -11500,7 +11500,7 @@
   "url": "https://www.mongodb.com/careers/job/?gh_jid=8406812"
  },
  {
-  "closedAt": "",
+  "closedAt": "2027-01-01",
   "company": "MongoDB",
   "companyId": "mongodb",
   "description": "MongoDB’s Application Modernization Platform (AMP) helps organizations modernize legacy applications and move their workloads and associated data from relational databases to MongoDB. Our customers need a dependable way to bring analysis, transformation, testing, and migration capabilities into their modernization workflows. The Agentic Integrations team builds the interfaces that let AMP capabilities be discovered, invoked, and orchestrated from AI agents and development environments. We expose product services through consistent, well-specified tool and API surfaces, keep authentication and execution context correct across every boundary, and make each integration observable and safe to operate. Our work is what makes AMP usable from the assistants and coding agents our customers already run. We are looking for a Software Engineer 3 to build and operate these integrations. You will design tool and API surfaces for AMP services, implement them end to end, and work with product and platform engineers so that they behave predictably when a model calls them. Your impact will be measured by how reliably agents and developers can invoke AMP capabilities, and by how much integration wor",
@@ -11510,7 +11510,7 @@
   "kr": false,
   "location": "Ontario",
   "postedAt": "2026-11-20",
-  "status": "open",
+  "status": "closed",
   "techStack": [
    "MongoDB"
   ],
@@ -17787,7 +17787,7 @@
   "url": "https://www.skcareers.com/Recruit"
  },
  {
-  "closedAt": "",
+  "closedAt": "2027-01-01",
   "company": "SK (SK주식회사)",
   "companyId": "sk",
   "description": "Infra/Infra 설계/구축,Infra 운용/관리/최적화 경력 정규 2026년 10월 26일(월) ~ 2026년 12월 31일(목)",
@@ -17797,7 +17797,7 @@
   "kr": true,
   "location": "대한민국 경기/인천,충청,해외",
   "postedAt": "",
-  "status": "open",
+  "status": "closed",
   "techStack": [],
   "title": "[SK주식회사(AX)] SK하이닉스 데이터센터 및 인프라 구축 전문가 영입 (네트워크/시스템/DB)",
   "updatedAt": "",
@@ -17821,7 +17821,7 @@
   "url": "https://www.skcareers.com/Recruit"
  },
  {
-  "closedAt": "",
+  "closedAt": "2027-01-01",
   "company": "SK (SK주식회사)",
   "companyId": "sk",
   "description": "Tech R&D/Software Engineering 경력 정규 2026년 11월 10일(화) ~ 2026년 12월 31일(목)",
@@ -17831,14 +17831,14 @@
   "kr": true,
   "location": "대한민국 경기/인천",
   "postedAt": "",
-  "status": "open",
+  "status": "closed",
   "techStack": [],
   "title": "[SK주식회사(AX)] 반도체 Utility AX 시스템 전문가 영입",
   "updatedAt": "",
   "url": "https://www.skcareers.com/Recruit"
  },
  {
-  "closedAt": "",
+  "closedAt": "2027-01-01",
   "company": "SK (SK주식회사)",
   "companyId": "sk",
   "description": "Tech R&D/Data Engineering 경력 정규 2026년 11월 10일(화) ~ 2026년 12월 31일(목)",
@@ -17848,14 +17848,14 @@
   "kr": true,
   "location": "대한민국 경기/인천",
   "postedAt": "",
-  "status": "open",
+  "status": "closed",
   "techStack": [],
   "title": "[SK주식회사(AX)] 제조 AI · Data 분야 AI Studio(AI/ML DevOps 플랫폼) 개발/운영 PL 영입",
   "updatedAt": "",
   "url": "https://www.skcareers.com/Recruit"
  },
  {
-  "closedAt": "",
+  "closedAt": "2027-01-01",
   "company": "SK (SK주식회사)",
   "companyId": "sk",
   "description": "IT/구축/운영/최적화 경력 정규 2026년 11월 11일(수) ~ 2026년 12월 31일(목)",
@@ -17865,14 +17865,14 @@
   "kr": true,
   "location": "대한민국 경기/인천",
   "postedAt": "",
-  "status": "open",
+  "status": "closed",
   "techStack": [],
   "title": "[SK주식회사(AX)] 반도체 R&D 시스템 어플리케이션 설계 및 리딩 전문가 영입",
   "updatedAt": "",
   "url": "https://www.skcareers.com/Recruit"
  },
  {
-  "closedAt": "",
+  "closedAt": "2027-01-01",
   "company": "SK (SK주식회사)",
   "companyId": "sk",
   "description": "제조 경력 정규 2026년 12월 01일(화) ~ 2026년 12월 31일(목)",
@@ -17882,7 +17882,7 @@
   "kr": true,
   "location": "대한민국 대전",
   "postedAt": "",
-  "status": "open",
+  "status": "closed",
   "techStack": [],
   "title": "[SK온] SK온 제조장비 제어/지능화 Engineer 채용",
   "updatedAt": "",
@@ -18059,7 +18059,7 @@
   "url": "https://www.skcareers.com/Recruit"
  },
  {
-  "closedAt": "",
+  "closedAt": "2027-01-01",
   "company": "SK (SK주식회사)",
   "companyId": "sk",
   "description": "제조 경력 정규 2026년 12월 01일(화) ~ 2026년 12월 31일(목)",
@@ -18069,14 +18069,14 @@
   "kr": true,
   "location": "대한민국 서울",
   "postedAt": "",
-  "status": "open",
+  "status": "closed",
   "techStack": [],
   "title": "[SK온] SK온 제조 AI / ML Ops Engineer 채용 (MLOps / DevOps)",
   "updatedAt": "",
   "url": "https://www.skcareers.com/Recruit"
  },
  {
-  "closedAt": "",
+  "closedAt": "2027-01-01",
   "company": "SK (SK주식회사)",
   "companyId": "sk",
   "description": "제조 경력 정규 2026년 12월 01일(화) ~ 2026년 12월 31일(목)",
@@ -18086,14 +18086,14 @@
   "kr": true,
   "location": "대한민국 대전",
   "postedAt": "",
-  "status": "open",
+  "status": "closed",
   "techStack": [],
   "title": "[SK온] SK온 Vision 검사/측정 장비개발 경력사원 채용",
   "updatedAt": "",
   "url": "https://www.skcareers.com/Recruit"
  },
  {
-  "closedAt": "",
+  "closedAt": "2027-01-01",
   "company": "SK (SK주식회사)",
   "companyId": "sk",
   "description": "IT/IT 보안 경력 정규 2026년 12월 01일(화) ~ 2026년 12월 31일(목)",
@@ -18103,7 +18103,7 @@
   "kr": true,
   "location": "대한민국 서울",
   "postedAt": "",
-  "status": "open",
+  "status": "closed",
   "techStack": [],
   "title": "[SK온] SK온 시스템 보안 경력 채용",
   "updatedAt": "",
@@ -18161,7 +18161,7 @@
   "url": "https://www.skcareers.com/Recruit"
  },
  {
-  "closedAt": "",
+  "closedAt": "2027-01-01",
   "company": "SK (SK주식회사)",
   "companyId": "sk",
   "description": "IT/IT 보안 경력 정규 2026년 12월 04일(금) ~ 2026년 12월 31일(목)",
@@ -18171,7 +18171,7 @@
   "kr": true,
   "location": "대한민국 서울",
   "postedAt": "",
-  "status": "open",
+  "status": "closed",
   "techStack": [],
   "title": "[SK텔레콤] 보안탐지대응팀장 채용",
   "updatedAt": "",
