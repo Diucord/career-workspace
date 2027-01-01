@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import { X } from 'lucide-react'
 import { logoUrl, usePublicData } from '../lib/publicData'
 
@@ -49,6 +49,19 @@ export function Modal({ title, onClose, children, wide }: { title: string; onClo
         {children}
       </div>
     </div>
+  )
+}
+
+// 입력 폼용 모달: 수정한 내용이 있으면 저장 없이 닫을 때 확인 팝업을 띄운다
+export function FormModal({ title, onClose, wide, children }: { title: string; onClose: () => void; wide?: boolean; children: (requestClose: () => void) => ReactNode }) {
+  const dirty = useRef(false)
+  const requestClose = () => {
+    if (!dirty.current || window.confirm('저장하지 않은 변경 내용이 있습니다.\n저장하지 않고 나가면 입력한 내용이 사라집니다. 나갈까요?')) onClose()
+  }
+  return (
+    <Modal title={title} wide={wide} onClose={requestClose}>
+      <div onInput={() => { dirty.current = true }} onChange={() => { dirty.current = true }}>{children(requestClose)}</div>
+    </Modal>
   )
 }
 

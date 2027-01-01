@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { Plus, Pencil, Trash2 } from 'lucide-react'
-import { Btn, Card, Empty, Modal } from './ui'
+import { Btn, Card, Empty, FormModal } from './ui'
 import { EntityForm, type FieldSpec } from './EntityForm'
 import { useCollection } from '../lib/store'
 
@@ -39,18 +39,18 @@ export function CollectionManager<T extends Rec>({ storeKey, label, fields, blan
         </div>
       )}
       {editing && (
-        <Modal wide={!!renderForm} title={`${label} ${editing === 'new' ? '추가' : '수정'}`} onClose={() => setEditing(null)}>
-          {(() => {
+        <FormModal wide={!!renderForm} title={`${label} ${editing === 'new' ? '추가' : '수정'}`} onClose={() => setEditing(null)}>
+          {(close) => {
             const initial = (editing === 'new' ? blank : editing) as Record<string, unknown>
             const onSubmit = (v: Record<string, unknown>) => {
               if (editing === 'new') add(v as Omit<T, 'id'>)
               else update(editing.id, v as Partial<T>)
               setEditing(null)
             }
-            return renderForm ? renderForm({ initial, onSubmit, onCancel: () => setEditing(null) })
-              : <EntityForm fields={fields} initial={initial} onCancel={() => setEditing(null)} onSubmit={onSubmit} />
-          })()}
-        </Modal>
+            return renderForm ? renderForm({ initial, onSubmit, onCancel: close })
+              : <EntityForm fields={fields} initial={initial} onCancel={close} onSubmit={onSubmit} />
+          }}
+        </FormModal>
       )}
     </div>
   )

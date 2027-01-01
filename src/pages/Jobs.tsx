@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Plus, Pencil, Trash2, Star, ExternalLink, Send } from 'lucide-react'
-import { PageHeader, Tabs, Card, Badge, Btn, CompanyThumb, Empty, Modal, dday, today, searchCls } from '../components/ui'
+import { PageHeader, Tabs, Card, Badge, Btn, CompanyThumb, Empty, Modal, FormModal, dday, today, searchCls } from '../components/ui'
 import { EntityForm, type FieldSpec } from '../components/EntityForm'
 import { useCollection } from '../lib/store'
 import { techMatch } from '../lib/match'
@@ -134,11 +134,11 @@ export default function Jobs() {
         </Modal>
       )}
       {editing && (
-        <Modal title={editing === 'new' ? '공고 등록' : '공고 수정'} onClose={() => setEditing(null)}>
-          <EntityForm fields={fields.map((f) => f.key === 'company' ? { ...f, placeholder: '목록에 없으면 회사 마스터에 자동 등록' } : f)}
+        <FormModal title={editing === 'new' ? '공고 등록' : '공고 수정'} onClose={() => setEditing(null)}>
+          {(close) => <EntityForm fields={fields.map((f) => f.key === 'company' ? { ...f, placeholder: '목록에 없으면 회사 마스터에 자동 등록' } : f)}
             initial={(editing === 'new' ? draft : editing) as unknown as Record<string, unknown>}
-            onCancel={() => setEditing(null)} onSubmit={save} />
-        </Modal>
+            onCancel={close} onSubmit={save} />}
+        </FormModal>
       )}
     </div>
   )

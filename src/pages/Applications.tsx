@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Plus, Trash2, Pencil } from 'lucide-react'
-import { PageHeader, Tabs, Card, Badge, Btn, Empty, Modal, inputCls, today } from '../components/ui'
+import { PageHeader, Tabs, Card, Badge, Btn, Empty, FormModal, inputCls, today } from '../components/ui'
 import { EntityForm, type FieldSpec } from '../components/EntityForm'
 import { useCollection } from '../lib/store'
 import { STAGES, type Application } from '../lib/types'
@@ -81,8 +81,8 @@ export default function Applications() {
           </Card>
         )}
       {editing && (
-        <Modal title={editing === 'new' ? '지원 건 추가' : '지원 건 수정'} onClose={() => setEditing(null)}>
-          <EntityForm fields={fields} onCancel={() => setEditing(null)}
+        <FormModal title={editing === 'new' ? '지원 건 추가' : '지원 건 수정'} onClose={() => setEditing(null)}>
+          {(close) => <EntityForm fields={fields} onCancel={close}
             initial={(editing === 'new' ? { jobId: '', company: '', title: '', stage: '지원 검토', appliedAt: '', nextDate: '', nextNote: '', notes: '', history: [{ stage: '지원 검토', at: today() }] } : editing) as unknown as Record<string, unknown>}
             onSubmit={(v) => {
               if (editing === 'new') add(v as unknown as Omit<Application, 'id'>)
@@ -92,8 +92,8 @@ export default function Applications() {
                 update(editing.id, { ...patch, history: hist })
               }
               setEditing(null)
-            }} />
-        </Modal>
+            }} />}
+        </FormModal>
       )}
     </div>
   )
