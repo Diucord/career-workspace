@@ -1,3 +1,4 @@
+import { Rich } from '../components/Rich'
 import { useState } from 'react'
 import { PageHeader, Tabs, Badge, Card, Btn } from '../components/ui'
 import { ProjectPolish } from '../components/ProjectPolish'
@@ -90,7 +91,7 @@ export default function Career() {
           render={(e) => (<>
             <div className="flex items-center gap-2"><b>{e.corp || e.company}</b>{(e.dept || e.title) && <span className="text-sub">{[e.dept, e.title].filter(Boolean).join(' / ')}</span>}{e.kind === '사외 경력' && <Badge>사외 경력</Badge>}{e.current && <Badge tone="blue">재직 중</Badge>}</div>
             <div className="text-xs text-sub">{period(e.start, e.end, e.current)}</div>
-            {e.summary && <p className="mt-2 whitespace-pre-wrap text-sm">{e.summary}</p>}
+            {e.summary && <div className="mt-3 border-t border-line pt-3 text-sm leading-relaxed"><Rich text={e.summary} /></div>}
           </>)} />
       )}
       {tab === '프로젝트' && (
@@ -112,7 +113,7 @@ export default function Career() {
               </div>)
             })()}
             {p.techStack.length > 0 && <div className="mt-2 flex flex-wrap gap-1">{p.techStack.map((t) => <Badge key={t} tone="blue">{t}</Badge>)}</div>}
-            {p.summary && <p className="mt-2 text-sm text-sub line-clamp-2">{p.summary}</p>}
+            {p.summary && <div className="mt-2 text-sm leading-relaxed text-sub"><Rich text={p.summary} /></div>}
           </>)} />
       )}
       {tab === '학력' && (
