@@ -1,6 +1,8 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { Btn, inputCls } from './ui'
 import { DateInput } from './DateInput'
+import { TextPolish } from './TextPolish'
+import { Wand2 } from 'lucide-react'
 
 // 내용 길이에 맞춰 높이가 늘어나는 입력칸. 안쪽 스크롤이 생기지 않는다.
 function AutoTextarea({ value, rows, ...rest }: { value: string; rows: number } & Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, 'value' | 'rows'>) {
@@ -31,6 +33,7 @@ export function EntityForm({ fields, initial, onSubmit, onCancel, submitLabel = 
     for (const f of fields) if (f.type === 'tags') o[f.key] = ((initial[f.key] as string[]) ?? []).join(', ')
     return o
   })
+  const [polishKey, setPolishKey] = useState<string | null>(null)
   const set = (k: string, val: unknown) => setV((p) => ({ ...p, [k]: val }))
 
   function submit(e: React.FormEvent) {
@@ -48,7 +51,9 @@ export function EntityForm({ fields, initial, onSubmit, onCancel, submitLabel = 
         const wide = f.wide || t === 'textarea' || t === 'tags' || t === 'url'
         return (
           <label key={f.key} className={`block text-sm ${wide ? 'col-span-2' : 'col-span-2 sm:col-span-1'}`}>
-            {t !== 'checkbox' && <span className="mb-1.5 block text-[13px] font-semibold text-sub">{f.label}{f.required && <b className="text-brand"> *</b>}</span>}
+            {t !== 'checkbox' && <span className="mb-1.5 flex items-center justify-between gap-2 text-[13px] font-semibold text-sub"><span>{f.label}{f.required && <b className="text-brand"> *</b>}</span>
+              {t === 'textarea' && <button type="button" className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-brand-soft px-2.5 py-1 text-xs font-semibold text-brand-dark hover:bg-brand-soft/70"
+                onClick={(e) => { e.preventDefault(); setPolishKey(f.key) }}><Wand2 size={12} />다듬기</button>}</span>}
             {f.hint && t !== 'checkbox' && <span className="-mt-0.5 mb-1.5 block text-xs leading-relaxed text-[#98a2b3]">{f.hint}</span>}
             {t === 'textarea' ? (
               <AutoTextarea className={inputCls} rows={f.rows ?? 3} required={f.required} placeholder={f.placeholder}
@@ -76,6 +81,8 @@ export function EntityForm({ fields, initial, onSubmit, onCancel, submitLabel = 
           </label>
         )
       })}
+      {polishKey && <TextPolish label={fields.find((f) => f.key === polishKey)?.label ?? ''} value={(v[polishKey] as string) ?? ''}
+        onApply={(x) => set(polishKey, x)} onClose={() => setPolishKey(null)} />}
       <div className="col-span-2 mt-4 flex justify-end gap-2">
         <Btn onClick={onCancel}>취소</Btn>
         <Btn kind="primary" type="submit">{submitLabel}</Btn>
