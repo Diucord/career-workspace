@@ -7,10 +7,11 @@ import { useCollection } from '../lib/store'
 type Rec = { id: string }
 
 // 입력 폼 + 목록(수정/삭제)을 가진 범용 컬렉션 관리 UI
-export function CollectionManager<T extends Rec>({ storeKey, label, fields, blank, render, sort, emptyText, extraActions }: {
+export function CollectionManager<T extends Rec>({ storeKey, label, fields, blank, render, sort, emptyText, extraActions, renderForm }: {
   storeKey: string; label: string; fields: FieldSpec[]; blank: Omit<T, 'id'>
   render: (item: T) => ReactNode; sort?: (a: T, b: T) => number; emptyText?: string
   extraActions?: (item: T) => ReactNode
+  renderForm?: (p: { initial: Record<string, unknown>; onSubmit: (v: Record<string, unknown>) => void; onCancel: () => void }) => ReactNode
 }) {
   const { items, add, update, remove } = useCollection<T>(storeKey)
   const [editing, setEditing] = useState<T | 'new' | null>(null)
@@ -38,14 +39,17 @@ export function CollectionManager<T extends Rec>({ storeKey, label, fields, blan
         </div>
       )}
       {editing && (
-        <Modal title={`${label} ${editing === 'new' ? '추가' : '수정'}`} onClose={() => setEditing(null)}>
-          <EntityForm fields={fields} initial={(editing === 'new' ? blank : editing) as Record<string, unknown>}
-            onCancel={() => setEditing(null)}
-            onSubmit={(v) => {
+        <Modal wide={!!renderForm} title={`${label} ${editing === 'new' ? '추가' : '수정'}`} onClose={() => setEditing(null)}>
+          {(() => {
+            const initial = (editing === 'new' ? blank : editing) as Record<string, unknown>
+            const onSubmit = (v: Record<string, unknown>) => {
               if (editing === 'new') add(v as Omit<T, 'id'>)
               else update(editing.id, v as Partial<T>)
               setEditing(null)
-            }} />
+            }
+            return renderForm ? renderForm({ initial, onSubmit, onCancel: () => setEditing(null) })
+              : <EntityForm fields={fields} initial={initial} onCancel={() => setEditing(null)} onSubmit={onSubmit} />
+          })()}
         </Modal>
       )}
     </div>

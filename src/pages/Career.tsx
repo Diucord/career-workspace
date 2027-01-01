@@ -1,5 +1,6 @@
 import { Rich } from '../components/Rich'
 import { Artifacts } from '../components/Artifacts'
+import { ProjectForm } from '../components/ProjectForm'
 import { ProjectDetail } from '../components/ResumePaper'
 import { useState } from 'react'
 import { PageHeader, Tabs, Badge, Card, Btn } from '../components/ui'
@@ -115,6 +116,7 @@ export default function Career() {
         <CollectionManager<Project> storeKey="projects" label="프로젝트" fields={projFields}
           blank={{ name: '', company: '', start: '', end: '', role: '', techStack: [], summary: '', contribution: '', problem: '', solution: '', achievements: '', lesson: '', evidence: '', isPublic: true, oneDomain: '', oneWhat: '', oneResult: '', oneLine: '' }}
           sort={(a, b) => (b.start || '').localeCompare(a.start || '')}
+          renderForm={(f) => <ProjectForm {...f} companies={emps.map((e) => e.company)} />}
           extraActions={(p) => <Btn onClick={() => setPolishId(p.id)} aria-label="다듬기"><Wand2 size={14} />다듬기</Btn>}
           render={(p) => (<>
             <div className="flex flex-wrap items-center gap-2"><b>{p.name}</b>{!p.isPublic && <Badge tone="amber">비공개</Badge>}</div>
