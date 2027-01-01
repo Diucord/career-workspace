@@ -9,7 +9,7 @@ import { AiTellReport } from '../components/AiTellReport'
 import { buildView, toMarkdown } from '../lib/resume'
 import { checkStructure } from '../lib/skills/structure'
 import { useCollection, useDoc } from '../lib/store'
-import type { Company, Education, Employment, Extra, Job, Profile, Project, Resume } from '../lib/types'
+import type { Company, Education, Employment, Extra, Job, Language, Profile, Project, Resume } from '../lib/types'
 
 export default function ResumeEditor() {
   const { id } = useParams(); const nav = useNavigate()
@@ -20,12 +20,13 @@ export default function ResumeEditor() {
   const projects = useCollection<Project>('projects').items
   const edu = useCollection<Education>('education').items
   const extras = useCollection<Extra>('extras').items
+  const langs = useCollection<Language>('languages').items
   const companies = useCollection<Company>('companies').items
   const jobs = useCollection<Job>('jobs').items
   const [tell, setTell] = useState(false)
   const [check, setCheck] = useState(false)
 
-  const view = useMemo(() => r ? buildView(r, profile, emps, projects, edu, extras) : null, [r, profile, emps, projects, edu, extras])
+  const view = useMemo(() => r ? buildView(r, profile, emps, projects, edu, extras, langs) : null, [r, profile, emps, projects, edu, extras, langs])
   if (!r || !view) return <Empty>이력서를 찾을 수 없습니다. <Link to="/resume" className="font-semibold text-brand">목록으로</Link></Empty>
 
   const locked = r.status === '제출 완료'
@@ -102,7 +103,7 @@ export default function ResumeEditor() {
 
           <Card className="space-y-3">
             <label className="flex items-center gap-2 text-sm font-medium"><input type="checkbox" disabled={locked} checked={r.includeEdu} onChange={(e) => set({ includeEdu: e.target.checked })} />학력 포함</label>
-            <label className="flex items-center gap-2 text-sm font-medium"><input type="checkbox" disabled={locked} checked={r.includeExtras} onChange={(e) => set({ includeExtras: e.target.checked })} />수상·자격·교육 포함</label>
+            <label className="flex items-center gap-2 text-sm font-medium"><input type="checkbox" disabled={locked} checked={r.includeExtras} onChange={(e) => set({ includeExtras: e.target.checked })} />수상·자격·교육·어학 포함</label>
             <div><Lab>글자 크기 {r.fontSize}px</Lab>
               <input type="range" min={12} max={18} step={1} className="w-full" disabled={locked} value={r.fontSize} onChange={(e) => set({ fontSize: Number(e.target.value) })} />
               <div className="flex justify-between text-xs text-sub"><span>작게</span><span>크게</span></div></div>

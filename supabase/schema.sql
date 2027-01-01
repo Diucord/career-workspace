@@ -11,3 +11,5 @@ create policy "own rows select" on public.kv for select using (auth.uid() = user
 create policy "own rows insert" on public.kv for insert with check (auth.uid() = user_id);
 create policy "own rows update" on public.kv for update using (auth.uid() = user_id);
 create policy "own rows delete" on public.kv for delete using (auth.uid() = user_id);
+
+grant select, insert, update, delete on public.kv to authenticated;

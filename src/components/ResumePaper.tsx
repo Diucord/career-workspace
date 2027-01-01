@@ -37,6 +37,12 @@ export function ResumePaper({ v, fontSize }: { v: ResumeView; fontSize: number }
       {v.skills.length > 0 && <><H>스킬</H><div className="flex flex-wrap gap-2">{v.skills.map((s) => (
         <span key={s} className="rounded-full bg-bg px-3 py-1 font-medium" style={{ fontSize: '0.88em' }}>{s}</span>))}</div></>}
 
+      {v.langs.length > 0 && <><H>어학</H>{v.langs.map((x) => (
+        <div key={x.id} className="mb-2 grid gap-x-8 md:grid-cols-[170px_1fr]">
+          <div className="text-[#667085]" style={{ fontSize: '0.92em' }}>{x.date}</div>
+          <div><b>{x.exam}</b> {x.score && <b>{x.score}</b>} <span className="text-[#667085]">{x.lang}</span></div>
+        </div>))}</>}
+
       {v.extras.length > 0 && <><H>수상·자격·교육</H>{v.extras.map((x) => (
         <div key={x.id} className="mb-2 grid gap-x-8 md:grid-cols-[170px_1fr]">
           <div className="text-[#667085]" style={{ fontSize: '0.92em' }}>{x.date}</div>

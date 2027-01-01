@@ -18,6 +18,9 @@ export interface Education extends Id {
 export interface Extra extends Id {
   kind: string; title: string; org: string; date: string; description: string
 }
+export interface Language extends Id {
+  lang: string; exam: string; score: string; date: string; expires: string; note?: string
+}
 export interface Company extends Id {
   name: string; homepage: string; careersUrl: string; industry: string; size: string
   location: string; roles: string; interest: string; priority: string

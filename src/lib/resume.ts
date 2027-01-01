@@ -1,20 +1,20 @@
-import type { Education, Employment, Extra, Profile, Project, Resume } from './types'
+import type { Education, Employment, Extra, Language, Profile, Project, Resume } from './types'
 
 export interface ResumeView {
   name: string; contact: string[]; summary: string
   careers: { emp: Employment; projects: Project[] }[]; others: Project[]
-  edu: Education[]; extras: Extra[]; skills: string[]
+  edu: Education[]; extras: Extra[]; langs: Language[]; skills: string[]
 }
 const desc = (a: { start: string }, b: { start: string }) => (b.start || '').localeCompare(a.start || '')
 
-export function buildView(r: Resume, profile: Profile, emps: Employment[], projects: Project[], edu: Education[], extras: Extra[]): ResumeView {
+export function buildView(r: Resume, profile: Profile, emps: Employment[], projects: Project[], edu: Education[], extras: Extra[], langs: Language[] = []): ResumeView {
   const chosen = r.projectIds.map((id) => projects.find((p) => p.id === id)).filter((p): p is Project => !!p)
   const careers = [...emps].sort(desc).map((emp) => ({ emp, projects: chosen.filter((p) => p.company === emp.company) }))
   const others = chosen.filter((p) => !emps.some((e) => e.company === p.company))
   const skills = [...new Set(chosen.flatMap((p) => p.techStack))]
   return {
     name: profile.name, contact: [profile.email, profile.phone, profile.links].filter(Boolean), summary: r.summary,
-    careers, others, edu: r.includeEdu ? edu : [], extras: r.includeExtras ? extras : [], skills,
+    careers, others, edu: r.includeEdu ? edu : [], extras: r.includeExtras ? extras : [], langs: r.includeExtras ? langs : [], skills,
   }
 }
 
@@ -42,6 +42,7 @@ export function toMarkdown(v: ResumeView): string {
   if (v.others.length) { L.push('', '### 기타 프로젝트'); v.others.forEach(proj) }
   if (v.edu.length) { L.push('', '## 학력'); v.edu.forEach((e) => L.push(`- ${e.school} ${[e.major, e.degree].filter(Boolean).join(' ')} (${per(e.start, e.end)})${e.note ? '\n  ' + e.note.replace(/\n+/g, ' ') : ''}`)) }
   if (v.skills.length) L.push('', '## 스킬', v.skills.join(', '))
+  if (v.langs.length) { L.push('', '## 어학'); v.langs.forEach((x) => L.push(`- ${x.lang} ${x.exam}${x.score ? ' ' + x.score : ''}${x.date ? ' (' + x.date + ')' : ''}`)) }
   if (v.extras.length) { L.push('', '## 수상·자격·교육'); v.extras.forEach((x) => L.push(`- [${x.kind}] ${x.title}${x.org ? ' / ' + x.org : ''}${x.date ? ' (' + x.date + ')' : ''}`)) }
   return L.join('\n')
 }

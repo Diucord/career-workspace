@@ -4,9 +4,9 @@ import { CollectionManager } from '../components/CollectionManager'
 import { EntityForm, type FieldSpec } from '../components/EntityForm'
 import { useCollection, useDoc } from '../lib/store'
 import { assembleOneLine, checkOneLine } from '../lib/skills/oneLine'
-import type { Education, Employment, Extra, Profile, Project } from '../lib/types'
+import type { Education, Employment, Extra, Language, Profile, Project } from '../lib/types'
 
-const TABS = ['기본정보', '재직', '프로젝트', '학력', '수상·자격·교육'] as const
+const TABS = ['기본정보', '재직', '프로젝트', '학력', '어학', '수상·자격·교육'] as const
 
 const profileFields: FieldSpec[] = [
   { key: 'name', label: '이름' }, { key: 'email', label: '이메일' }, { key: 'phone', label: '연락처' },
@@ -24,6 +24,13 @@ const eduFields: FieldSpec[] = [
   { key: 'degree', label: '학위', type: 'select', options: ['학사', '석사', '박사', '수료', '기타'] },
   { key: 'start', label: '입학', type: 'month' }, { key: 'end', label: '졸업', type: 'month' },
   { key: 'note', label: '메모 (전과·편입 등 배경)', type: 'textarea', rows: 3, hint: '이력서 학력 아래에 함께 표시됩니다.' },
+]
+const langFields: FieldSpec[] = [
+  { key: 'lang', label: '언어', type: 'select', options: ['영어', '일본어', '중국어', '독일어', '프랑스어', '스페인어', '한국어', '기타'] },
+  { key: 'exam', label: '시험·증빙', required: true, placeholder: '예: TOEIC, TOEIC Speaking, OPIc, TOEFL, JLPT, HSK' },
+  { key: 'score', label: '점수·등급', placeholder: '예: 900 / IH / N2' },
+  { key: 'date', label: '취득일', type: 'month' }, { key: 'expires', label: '만료일', type: 'month', hint: '유효기간이 없으면 비워 두세요. 공고 지원 자격 확인에 쓰입니다.' },
+  { key: 'note', label: '메모', type: 'textarea', rows: 2 },
 ]
 const extraFields: FieldSpec[] = [
   { key: 'kind', label: '구분', type: 'select', options: ['수상', '자격증', '교육', '연구·논문', '기타'] },
@@ -98,6 +105,14 @@ export default function Career() {
           blank={{ school: '', major: '', degree: '', start: '', end: '', note: '' }}
           render={(e) => (<><b>{e.school}</b> <span className="text-sub">{[e.major, e.degree].filter(Boolean).join(' · ')}</span>
             <div className="text-xs text-sub">{period(e.start, e.end)}</div>{e.note && <p className="mt-2 whitespace-pre-wrap text-sm">{e.note}</p>}</>)} />
+      )}
+      {tab === '어학' && (
+        <CollectionManager<Language> storeKey="languages" label="어학" fields={langFields}
+          blank={{ lang: '영어', exam: '', score: '', date: '', expires: '', note: '' }}
+          sort={(a, b) => (b.date || '').localeCompare(a.date || '')}
+          render={(x) => (<><div className="flex items-center gap-2"><Badge>{x.lang}</Badge><b>{x.exam}</b>{x.score && <span className="font-semibold text-brand">{x.score}</span>}</div>
+            <div className="text-xs text-sub">{[x.date && `취득 ${x.date}`, x.expires && `만료 ${x.expires}`].filter(Boolean).join(' · ') || '일자 미입력'}</div>
+            {x.note && <p className="mt-1 text-sm">{x.note}</p>}</>)} />
       )}
       {tab === '수상·자격·교육' && (
         <CollectionManager<Extra> storeKey="extras" label="항목" fields={extraFields}

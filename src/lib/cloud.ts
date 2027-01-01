@@ -8,7 +8,7 @@ const DIRTY = 'cw-cloud-dirty' // 아직 올리지 못한 키 목록
 const PREFIX = 'cw:'
 export const KEYS = [
   'employments', 'projects', 'education', 'extras', 'companies', 'jobs', 'applications',
-  'documents', 'coverLetters', 'interviewQs', 'tasks', 'profile', 'selfQA', 'skills', 'resumes', 'ui', 'jdAnalyses', 'dataWorksheet', 'assignments',
+  'documents', 'coverLetters', 'interviewQs', 'tasks', 'profile', 'selfQA', 'skills', 'resumes', 'ui', 'jdAnalyses', 'dataWorksheet', 'assignments', 'languages',
 ]
 
 let session: Session | null = null
