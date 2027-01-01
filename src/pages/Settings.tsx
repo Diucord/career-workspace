@@ -2,12 +2,16 @@ import { useRef, useState } from 'react'
 import { Download, Upload, Trash2 } from 'lucide-react'
 import { PageHeader, Card, Btn, inputCls } from '../components/ui'
 import { DEFAULT_MODEL, getKey, getModel, setKey, setModel } from '../lib/llm'
+import { useSyncExternalStore } from 'react'
+import { cloudConfigured, cloudState, cloudSubscribe, pullAll, pushAll, signIn, signOut } from '../lib/cloud'
 import { exportAll, importAll, clearAll, useDoc } from '../lib/store'
 
 export default function Settings() {
   const file = useRef<HTMLInputElement>(null)
   const [msg, setMsg] = useState('')
   const [key, setKeyV] = useState(getKey()); const [model, setModelV] = useState(getModel() === DEFAULT_MODEL ? '' : getModel())
+  const cs = useSyncExternalStore(cloudSubscribe, cloudState)
+  const [em, setEm] = useState(''); const [pw, setPw] = useState(''); const [cmsg, setCmsg] = useState('')
   const [ui, setUi] = useDoc<{ scale: number }>('ui', { scale: 100 })
   return (
     <div>
@@ -17,6 +21,29 @@ export default function Settings() {
         <p className="mt-1 text-sm text-sub">앱 전체의 글자와 여백이 함께 커지거나 작아집니다. 이력서 글자 크기는 이력서 편집 화면에서 따로 조절해요.</p>
         <div className="mt-4 flex gap-2">{[[90, '작게'], [100, '보통'], [112, '크게'], [125, '아주 크게']].map(([v, l]) => (
           <Btn key={v} kind={ui.scale === v ? 'primary' : 'ghost'} onClick={() => setUi({ scale: v as number })}>{l}</Btn>))}</div>
+      </Card>
+      <Card className="mb-5">
+        <h3 className="text-[15px] font-bold">클라우드 저장 (Supabase)</h3>
+        {!cloudConfigured ? <p className="mt-1 text-sm text-sub">아직 연결되지 않았습니다. 지금은 이 브라우저에만 저장돼요. supabase/schema.sql 실행 후 cloudConfig.ts에 URL과 anon 키를 넣으면 켜집니다.</p> : cs.email ? (
+          <>
+            <p className="mt-1 text-sm text-sub">{cs.email} 로그인됨 · {cs.status === 'ok' ? `동기화됨 ${cs.at ?? ''}` : cs.status === 'syncing' ? '동기화 중…' : `오류: ${cs.msg ?? ''}`}. 저장하면 자동으로 클라우드에도 올라가고, 다른 브라우저에서 로그인하면 같은 데이터가 보여요.</p>
+            <div className="mt-3 flex gap-2">
+              <Btn onClick={async () => { await pushAll(); setCmsg('이 브라우저의 데이터를 클라우드에 올렸어요') }}>지금 올리기</Btn>
+              <Btn onClick={async () => { const n = await pullAll(true); setCmsg(`${n}개 항목을 클라우드에서 가져왔어요`); if (n) setTimeout(() => location.reload(), 600) }}>클라우드에서 덮어쓰기</Btn>
+              <Btn onClick={() => signOut()}>로그아웃</Btn>
+            </div>
+          </>
+        ) : (
+          <>
+            <p className="mt-1 text-sm text-sub">Supabase에서 만든 본인 계정으로 로그인하세요. 로그인 정보는 앱이 저장하지 않습니다.</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <input className={inputCls + ' max-w-[240px]'} placeholder="이메일" value={em} onChange={(e) => setEm(e.target.value)} />
+              <input className={inputCls + ' max-w-[200px]'} type="password" placeholder="비밀번호" value={pw} onChange={(e) => setPw(e.target.value)} />
+              <Btn kind="primary" onClick={async () => { setCmsg((await signIn(em, pw)) || ''); setPw('') }}>로그인</Btn>
+            </div>
+          </>
+        )}
+        {cmsg && <p className="mt-2 text-sm text-brand">{cmsg}</p>}
       </Card>
       <Card className="mb-5">
         <h3 className="text-[15px] font-bold">백업·복원</h3>
